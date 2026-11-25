@@ -275,7 +275,7 @@ a.footer-custom-nav-link:hover {
     if ($show_legal_links || $show_cookie_link): ?>
     <div class="footer-legal" style="<?= ($footer_layout === 'split_bar') ? 'justify-content:flex-start; margin:4px 0 0 0;' : '' ?>">
         <?php if ($show_legal_links): ?>
-        <a href="<?= url(($is_tr ? 'tr/aydinlatma-metni/' : 'en/privacy-notice/')) ?>" class="footer-legal-link"><?= site_t('Aydınlatma Metni', 'Privacy Notice') ?></a>
+        <a href="<?= url($lang . '/' . get_static_slug('privacy_notice', $lang) . '/') ?>" class="footer-legal-link"><?= site_t('Aydınlatma Metni', 'Privacy Notice') ?></a>
         <?php endif; ?>
         <?php if ($show_cookie_link): ?>
         <?php if ($show_legal_links): ?><span class="footer-legal-sep">·</span><?php endif; ?>
