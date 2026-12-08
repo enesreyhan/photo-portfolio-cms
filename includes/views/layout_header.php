@@ -1814,8 +1814,8 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header a.om-bar-lang-link.is-active:hover {
             opacity: 1 !important;
             font-weight: 800 !important;
-            background: var(--om-accent) !important;
-            color: var(--om-accent-fg) !important;
+            background: var(--om-pill-hover) !important;
+            color: var(--om-fg) !important;
         }
         img.lang-flag {
             display: inline-block;
