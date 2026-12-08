@@ -339,7 +339,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             : 'redirect_default';
         set_setting('disabled_lang_behavior', $disabled_beh);
 
-        $sw_format = in_array($_POST['lang_switcher_format'] ?? '', ['code', 'flag_code', 'native'], true)
+        $sw_format = in_array($_POST['lang_switcher_format'] ?? '', ['code', 'flag', 'flag_code', 'native'], true)
             ? $_POST['lang_switcher_format']
             : 'code';
         set_setting('lang_switcher_format', $sw_format);
@@ -792,6 +792,7 @@ dialog.lang-edit-dialog::backdrop {
                     <?php $curr_sw_fmt = get_setting('lang_switcher_format', 'code'); ?>
                     <select name="lang_switcher_format" class="form-control">
                         <option value="code" <?= $curr_sw_fmt === 'code' ? 'selected' : '' ?>><?= e(__a('fmt_code', 'Kısa ISO Kodu (EN / TR / HY)')) ?></option>
+                        <option value="flag" <?= $curr_sw_fmt === 'flag' ? 'selected' : '' ?>><?= e(__a('Yalnızca Bayrak (🇬🇧 / 🇹🇷)', 'Flag only (🇬🇧 / 🇹🇷)')) ?></option>
                         <option value="flag_code" <?= $curr_sw_fmt === 'flag_code' ? 'selected' : '' ?>><?= e(__a('fmt_flag_code', 'Bayrak + Kısa Kod (🇬🇧 EN / 🇹🇷 TR)')) ?></option>
                         <option value="native" <?= $curr_sw_fmt === 'native' ? 'selected' : '' ?>><?= e(__a('fmt_native', 'Tam Dil Adı (English / Türkçe / Հայերեն)')) ?></option>
                     </select>
