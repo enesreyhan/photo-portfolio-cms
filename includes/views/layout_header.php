@@ -1749,18 +1749,21 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             color: var(--om-fg) !important;
         }
         #om-site-header .om-bar-surface-btn {
-            width: 32px !important;
-            height: 32px !important;
-            border-radius: 50% !important;
+            width: 52px !important;
+            height: 28px !important;
+            border-radius: 999px !important;
             border: 1px solid var(--om-border-col) !important;
             background: transparent !important;
             color: var(--om-fg) !important;
             display: inline-flex !important;
             align-items: center !important;
-            justify-content: center !important;
+            justify-content: flex-start !important;
             cursor: pointer !important;
-            padding: 0 !important;
+            padding: 0 8px !important;
             transition: all 0.2s ease !important;
+        }
+        html:is(.dark, .hp-surface-dark, [data-surface-theme="dark"]) #om-site-header .om-bar-surface-btn {
+            justify-content: flex-end !important;
         }
         #om-site-header .om-bar-surface-btn svg {
             width: 14px !important;
