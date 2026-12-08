@@ -829,15 +829,17 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                                 <?php foreach ($nav_active_langs as $l_idx => $nl):
                                     $nl_code = $nl['code'];
                                     $nl_url = $GLOBALS['er_alternate_urls'][$nl_code] ?? ($nl_code === 'tr' ? url($tr_path) : ($nl_code === 'en' ? url($en_path) : url($nl_code . '/')));
-                                    $nl_label = lang_switcher_code($nl);
-                                    if ($sw_format === 'flag_code') {
-                                        $nl_label = trim(($nl["flag"] ?? "") . " " . $nl_label);
+                                    $nl_label = lang_switcher_code($nl); $nl_html = null;
+                                    if ($sw_format === 'flag') {
+                                        $nl_html = lang_flag_html($nl) ?: e($nl_label);
+                                    } elseif ($sw_format === 'flag_code') {
+                                        $nl_html = trim(lang_flag_html($nl) . ' ' . e($nl_label));
                                     } elseif ($sw_format === 'native') {
                                         $nl_label = $nl['name_native'] ?: strtoupper($nl_code);
                                     }
                                 ?>
                                     <?php if ($l_idx > 0): ?><span class="om-bar-lang-sep">/</span><?php endif; ?>
-                                    <a href="<?= e($nl_url) ?>" class="om-bar-lang-link <?= ($lang === $nl_code) ? 'is-active' : '' ?>" onclick="sessionStorage.setItem('lang-chosen',<?= e(json_encode($nl_code)) ?>)"><?= e($nl_label) ?></a>
+                                    <a href="<?= e($nl_url) ?>" class="om-bar-lang-link <?= ($lang === $nl_code) ? 'is-active' : '' ?>" title="<?= e($nl['name_native'] ?? '') ?>" aria-label="<?= e($nl['name_native'] ?: $nl_label) ?>" onclick="sessionStorage.setItem('lang-chosen',<?= e(json_encode($nl_code)) ?>)"><?= $nl_html ?? e($nl_label) ?></a>
                                 <?php endforeach; ?>
                             </div>
                         <?php endif; ?>
@@ -1815,6 +1817,14 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             background: var(--om-accent) !important;
             color: var(--om-accent-fg) !important;
         }
+        img.lang-flag {
+            display: inline-block;
+            width: 18px;
+            height: auto;
+            vertical-align: -2px;
+            border-radius: 2px;
+            box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.25);
+        }
         #om-site-header .om-bar-lang-sep {
             color: var(--om-fg) !important;
             opacity: 0.35 !important;
@@ -2286,15 +2296,17 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                     <?php foreach ($drawer_active_langs as $d_idx => $dl):
                         $dl_code = $dl['code'];
                         $dl_url = $GLOBALS['er_alternate_urls'][$dl_code] ?? ($dl_code === 'tr' ? url($tr_path) : ($dl_code === 'en' ? url($en_path) : url($dl_code . '/')));
-                        $dl_label = lang_switcher_code($dl);
-                        if ($drawer_sw_fmt === 'flag_code') {
-                            $dl_label = trim(($dl["flag"] ?? "") . " " . $dl_label);
+                        $dl_label = lang_switcher_code($dl); $dl_html = null;
+                        if ($drawer_sw_fmt === 'flag') {
+                            $dl_html = lang_flag_html($dl) ?: e($dl_label);
+                        } elseif ($drawer_sw_fmt === 'flag_code') {
+                            $dl_html = trim(lang_flag_html($dl) . ' ' . e($dl_label));
                         } elseif ($drawer_sw_fmt === 'native') {
                             $dl_label = $dl['name_native'] ?: strtoupper($dl_code);
                         }
                     ?>
                         <?php if ($d_idx > 0): ?><span class="hidokmeh-lang-pipe">/</span><?php endif; ?>
-                        <a href="<?= e($dl_url) ?>" class="hidokmeh-lang-link <?= ($lang === $dl_code) ? 'is-active' : '' ?>" onclick="sessionStorage.setItem('lang-chosen',<?= e(json_encode($dl_code)) ?>)"><?= e($dl_label) ?></a>
+                        <a href="<?= e($dl_url) ?>" class="hidokmeh-lang-link <?= ($lang === $dl_code) ? 'is-active' : '' ?>" title="<?= e($dl['name_native'] ?? '') ?>" aria-label="<?= e($dl['name_native'] ?: $dl_label) ?>" onclick="sessionStorage.setItem('lang-chosen',<?= e(json_encode($dl_code)) ?>)"><?= $dl_html ?? e($dl_label) ?></a>
                     <?php endforeach; ?>
                 </div>
                 <?php else: ?>

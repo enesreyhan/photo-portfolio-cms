@@ -311,6 +311,21 @@ function lang_switcher_code(array $l): string {
 }
 
 /**
+ * Dil seçicideki bayrak: emoji bir ülke bayrağıysa ve assets/flags/ içinde SVG'si varsa düz SVG, yoksa emoji (HTML-escaped).
+ */
+function lang_flag_html(array $l): string {
+    $flag = trim((string)($l['flag'] ?? ''));
+    if (preg_match('/^[\x{1F1E6}-\x{1F1FF}]{2}$/u', $flag)) {
+        $cc = '';
+        foreach (mb_str_split($flag) as $ch) $cc .= chr(mb_ord($ch) - 0x1F1E6 + 97);
+        if (is_file(dirname(__DIR__) . "/assets/flags/$cc.svg")) {
+            return '<img class="lang-flag" src="' . e(url("assets/flags/$cc.svg")) . '" alt="" width="20" height="15">';
+        }
+    }
+    return e($flag);
+}
+
+/**
  * Belirli bir dil kodunun detaylı bilgisini döndürür
  */
 function get_language_info(string $code): ?array {
