@@ -590,7 +590,7 @@ function design_choices(array $map): array {
 function design_listing_fields(string $p, string $section): array {
     $slides  = ['cinema_fullbleed', 'white_cube_gallery', 'monograph_split', 'museum_passepartout', 'editorial_magazine', 'filmstrip_stage'];
     $grids   = ['curatorial_grid', 'framed_masonry', 'thumb_grid', 'mosaic_wall'];
-    $shaded  = array_merge($slides, ['vertical_chapters', 'story_stream', 'curatorial_grid']);
+    $shaded  = array_merge($slides, ['vertical_chapters', 'story_stream', 'curatorial_grid', 'triptych']);
     $tplKey  = $p . '_template';
     $if      = fn(array $tpls, array $extra = []) => [$tplKey => $tpls] + $extra;
     $sizes   = design_choices(['compact' => ['Küçük', 'Small'], 'normal' => ['Orta', 'Medium'], 'large' => ['Büyük', 'Large'], 'monumental' => ['Çok büyük', 'Huge']]);
