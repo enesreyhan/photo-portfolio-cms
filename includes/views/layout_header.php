@@ -131,8 +131,11 @@ foreach ($active_site_langs as $asl) {
             if (!tone && defaultSurface === 'paper') tone = 'paper';
             // Temalar › Renkler › Özel zemin rengi (yalnızca açık zeminde; koyu tonlar kayıtta reddedilir)
             var customBg = <?= json_encode(preg_match('/^#[0-9a-f]{6}$/i', (string)get_setting('site_surface_custom', '')) ? get_setting('site_surface_custom') : '') ?>;
-            if (customBg && siteBase === 'white') { tone = 'custom'; root.style.setProperty('--er-tone-bg', customBg); }
+            if (customBg) { tone = 'custom'; root.style.setProperty('--er-tone-bg', customBg); }
             if (tone) root.classList.add('er-tone-' + tone);
+            // Temalar › Renkler › Koyu mod zemin rengi (yalnızca koyu modda; açık tonlar kayıtta reddedilir)
+            var darkBg = <?= json_encode(preg_match('/^#[0-9a-f]{6}$/i', (string)get_setting('site_surface_custom_dark', '')) ? get_setting('site_surface_custom_dark') : '') ?>;
+            if (darkBg) { root.classList.add('er-dark-custom'); root.style.setProperty('--er-dark-bg', darkBg); }
             // Ziyaretçi açık/koyu düğmesiyle zemini değiştirmediyse sitenin kendi renkleri (yazı rengi vb.) geçerli
             if (mode === siteBase) root.classList.add('er-site-surface');
             var meta = document.querySelector('meta[name="color-scheme"]');

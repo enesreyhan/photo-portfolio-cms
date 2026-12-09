@@ -477,6 +477,25 @@ html[class*="er-tone-"][data-surface-theme="white"]:not(#er-tone) .hp-tpl-white_
     }
 }
 
+/* ═══ Koyu mod zemin rengi (Temalar › Renkler) ═══
+   layout_header.php html'e er-dark-custom ve --er-dark-bg ekler; yalnızca koyu modda uygulanır. Kartlar zeminden biraz açık kalır. */
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone),
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) body,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .project-split-wrapper,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .project-dark-inner,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .project-split-dark,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .mono-container,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .hp-chapter-slide,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) #om-site-header.om-style-vertical_left {
+    background-color: var(--er-dark-bg) !important;
+}
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .about-contact-banner,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .about-portrait-card,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .about-portrait-caption,
+html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .story-nav-card {
+    background-color: color-mix(in srgb, var(--er-dark-bg), #fff 5%) !important;
+}
+
 /* ═══ Yatay şerit görünümleri (hp_/pf_panorama_style) ═══
    natural   : fotoğraflar eşit yükseklikte, kırpmadan; başlık fotoğrafın altında, gölgesiz
    fullheight: ekran yüksekliğinde, kırpmadan, aralıksız; başlık fotoğrafın üzerinde kalır */

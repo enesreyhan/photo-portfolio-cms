@@ -707,7 +707,7 @@ foreach (design_editor_fields() as $fk => $f) {
         'section' => $f['section'], 'sub' => $f['sub'], 'type' => $f['type'], 'ui' => $f['ui'] ?? '', 'pics' => $f['pics'] ?? '',
         'label' => __a($f['tr'], $f['en']), 'help' => isset($f['help_tr']) ? __a($f['help_tr'], $f['help_en']) : '',
         'default' => (string)$f['default'], 'show_if' => $f['show_if'] ?? (object)[],
-        'auto' => isset($f['auto_tr']) ? __a($f['auto_tr'], $f['auto_en']) : '', 'light' => !empty($f['light_only']), 'noAuto' => !empty($f['no_auto']),
+        'auto' => isset($f['auto_tr']) ? __a($f['auto_tr'], $f['auto_en']) : '', 'light' => !empty($f['light_only']), 'dark' => !empty($f['dark_only']), 'noAuto' => !empty($f['no_auto']),
     ];
     if ($f['type'] === 'choice') {
         $row['choices'] = [];
@@ -1053,6 +1053,7 @@ foreach ($GLOBALS['site_settings_cache'] ?? [] as $sk => $sv) {
         basicColor: <?= json_encode(__a('Sitenin ana renklerini tek yerden hızlıca değiştirin.', 'Change the main colours of your site quickly, in one place.'), JSON_UNESCAPED_UNICODE) ?>,
         basicType: <?= json_encode(__a('Sitedeki bütün yazı tiplerini tek yerden hızlıca değiştirin.', 'Change all the fonts on your site quickly, in one place.'), JSON_UNESCAPED_UNICODE) ?>,
         badUrl: <?= json_encode(__a('Geçerli bir bağlantı yazın: https://…, /sayfa/ ya da mailto:…', 'Enter a valid link: https://…, /page/ or mailto:…'), JSON_UNESCAPED_UNICODE) ?>,
+        tooLight: <?= json_encode(__a('Bu ton çok açık; üzerindeki açık renk yazılar okunmaz. Koyu bir ton seçin.', 'This tone is too light for the light text on it. Pick a dark tone.'), JSON_UNESCAPED_UNICODE) ?>,
         tooDark: <?= json_encode(__a('Bu ton çok koyu. Açık bir ton seçin ya da koyu zemin için “Siyah”ı kullanın.', 'This tone is too dark. Pick a light tone, or use “Black” for a dark site.'), JSON_UNESCAPED_UNICODE) ?>,
         sample: <?= json_encode((string)get_setting('header_logo_text', site_owner_name()), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?>,
         scopeLabel: <?= json_encode(__a('Hangi sayfa', 'Which page'), JSON_UNESCAPED_UNICODE) ?>,
@@ -1342,7 +1343,7 @@ foreach ($GLOBALS['site_settings_cache'] ?? [] as $sk => $sv) {
             case 'color':
                 if (f.noAuto) return row('<div class="de-inline">' + head + '<span class="de-color"><input type="color" id="' + id + '" value="' + esc(v || '#000000') + '" ' + attr + '></span></div>' + h.box);
                 var auto = v === '';
-                return row('<div class="de-inline">' + head + '<span class="de-color' + (auto ? ' is-auto' : '') + '"><input type="color" id="' + id + '" value="' + esc(auto ? '#111111' : v) + '" ' + attr + '><button type="button" class="de-auto" data-auto="' + k + '" aria-pressed="' + (auto ? 'true' : 'false') + '">' + esc(f.auto || T.auto) + '</button></span></div>' + h.box + '<div class="de-error" data-error="' + k + '" hidden></div>');
+                return row('<div class="de-inline">' + head + '<span class="de-color' + (auto ? ' is-auto' : '') + '"><input type="color" id="' + id + '" value="' + esc(auto ? (f.light ? '#f0f0f0' : '#111111') : v) + '" ' + attr + '><button type="button" class="de-auto" data-auto="' + k + '" aria-pressed="' + (auto ? 'true' : 'false') + '">' + esc(f.auto || T.auto) + '</button></span></div>' + h.box + '<div class="de-error" data-error="' + k + '" hidden></div>');
             case 'font':
                 var stack = (f.choices.filter(function (c) { return c.v === v; })[0] || f.choices[0]).stack;
                 return row(head + h.box + '<select class="de-input" id="' + id + '" ' + attr + '>' + f.choices.map(function (c) { return '<option value="' + esc(c.v) + '"' + (c.v === v ? ' selected' : '') + '>' + esc(c.label) + '</option>'; }).join('') + '</select><div class="de-font-sample" data-sample="' + k + '" style="font-family:' + esc(stack) + '">' + esc(T.sample) + '</div>');
@@ -1558,7 +1559,7 @@ foreach ($GLOBALS['site_settings_cache'] ?? [] as $sk => $sv) {
         if (au) {
             var k = au.getAttribute('data-auto'), wasAuto = au.getAttribute('aria-pressed') === 'true';
             var inp = modal.querySelector('input[data-field="' + k + '"]');
-            if (wasAuto && FIELDS[k].light && luminance(inp.value) < 0.6) return;
+            if (wasAuto && (FIELDS[k].light ? luminance(inp.value) < 0.6 : FIELDS[k].dark && luminance(inp.value) > 0.1)) return;
             var er0 = modal.querySelector('[data-error="' + k + '"]'); if (er0) er0.hidden = true;
             state.values[k] = wasAuto ? inp.value : '';
             au.setAttribute('aria-pressed', wasAuto ? 'false' : 'true');
@@ -1581,10 +1582,10 @@ foreach ($GLOBALS['site_settings_cache'] ?? [] as $sk => $sv) {
             if (ue) { ue.textContent = T.badUrl; ue.hidden = okUrl; }
             if (!okUrl) return;
         }
-        if (f.type === 'color' && f.light) {
-            var er = modal.querySelector('[data-error="' + k + '"]'), dark = luminance(inp.value) < 0.6;
-            if (er) { er.textContent = T.tooDark; er.hidden = !dark; }
-            if (dark) return;
+        if (f.type === 'color' && (f.light || f.dark)) {
+            var er = modal.querySelector('[data-error="' + k + '"]'), bad = f.light ? luminance(inp.value) < 0.6 : luminance(inp.value) > 0.1;
+            if (er) { er.textContent = f.light ? T.tooDark : T.tooLight; er.hidden = !bad; }
+            if (bad) return;
         }
         state.values[vk(k)] = f.type === 'toggle' ? (inp.checked ? '1' : '0') : inp.value;
         if (f.type === 'slider') { var out = inp.parentNode.querySelector('output'); if (out) out.textContent = inp.value + f.unit; }
