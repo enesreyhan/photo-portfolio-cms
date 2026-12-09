@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => '写真を右に',
     'Photo on the left' => '写真を左に',
     'Title, photo, text' => 'タイトル、写真、テキスト',
+    'Title, text, photo' => 'タイトル、テキスト、写真',
     'Centred (museum)' => '中央揃え（ミュージアム）',
     'Photo first' => '写真を先に',
     'Framed box' => '枠付きボックス',

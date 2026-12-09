@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => '照片在右',
     'Photo on the left' => '照片在左',
     'Title, photo, text' => '标题、照片、文字',
+    'Title, text, photo' => '标题、文字、照片',
     'Centred (museum)' => '居中（博物馆）',
     'Photo first' => '照片在前',
     'Framed box' => '带框方块',

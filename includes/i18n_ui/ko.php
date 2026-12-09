@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => '사진 오른쪽',
     'Photo on the left' => '사진 왼쪽',
     'Title, photo, text' => '제목, 사진, 텍스트',
+    'Title, text, photo' => '제목, 텍스트, 사진',
     'Centred (museum)' => '가운데 (뮤지엄)',
     'Photo first' => '사진 먼저',
     'Framed box' => '프레임 상자',

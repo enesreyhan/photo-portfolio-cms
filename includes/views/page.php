@@ -492,8 +492,8 @@ $wrapper_style_vars = sprintf(
         introSlot.style.display = "none";
     }
 
-    var usesLeadVisual = ["spread_right", "spread_left", "title_photo_text", "cinema_hero", "photo_first", "white_cube"].indexOf(openingLayout) !== -1;
-    var forceLeadEvenWithoutIntro = ["title_photo_text", "cinema_hero", "photo_first", "white_cube"].indexOf(openingLayout) !== -1;
+    var usesLeadVisual = ["spread_right", "spread_left", "title_photo_text", "title_text_photo", "cinema_hero", "photo_first", "white_cube"].indexOf(openingLayout) !== -1;
+    var forceLeadEvenWithoutIntro = ["title_photo_text", "title_text_photo", "cinema_hero", "photo_first", "white_cube"].indexOf(openingLayout) !== -1;
 
     function populateLeadVisualSlot() {
         if (!leadVisualSlot) return false;
@@ -574,6 +574,9 @@ $wrapper_style_vars = sprintf(
             if (openingLayout === "title_photo_text" && editorialBox) {
                 // Başlık -> Görünüm Barı -> Açılış Fotoğrafı -> Giriş Metni
                 editorialBox.insertBefore(leadVisualSlot, introSlot);
+            } else if (openingLayout === "title_text_photo" && editorialBox) {
+                // Başlık -> Görünüm Barı -> Giriş Metni -> Açılış Fotoğrafı
+                editorialBox.appendChild(leadVisualSlot);
             } else if (openingLayout === "cinema_hero" && headBlock) {
                 // Sinematik Hero: Fotoğraf üstünde Başlık & Künye, altında Görünüm Barı & Giriş Metni
                 var heroStage = document.createElement("div");

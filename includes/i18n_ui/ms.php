@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => 'Foto di kanan',
     'Photo on the left' => 'Foto di kiri',
     'Title, photo, text' => 'Tajuk, foto, teks',
+    'Title, text, photo' => 'Tajuk, teks, foto',
     'Centred (museum)' => 'Berpusat (muzium)',
     'Photo first' => 'Foto dahulu',
     'Framed box' => 'Kotak berbingkai',

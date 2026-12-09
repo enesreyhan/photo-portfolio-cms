@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => 'Foto a la derecha',
     'Photo on the left' => 'Foto a la izquierda',
     'Title, photo, text' => 'Título, foto, texto',
+    'Title, text, photo' => 'Título, texto, foto',
     'Centred (museum)' => 'Centrado (museo)',
     'Photo first' => 'Primero la foto',
     'Framed box' => 'Caja enmarcada',
