@@ -995,7 +995,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         /* Aydınlık / Kitap Kağıdı İç Sayfalarda Gradyan Modu */
         html.light:not(.hp-page):not(.mono-page):not(.field-map-page) #om-site-header.om-header-bar.om-bg-gradient:not(.is-scrolled),
         html.gallery-paper:not(.hp-page):not(.mono-page):not(.field-map-page) #om-site-header.om-header-bar.om-bg-gradient:not(.is-scrolled) {
-            background: linear-gradient(180deg, rgba(242,240,235,0.96) 0%, rgba(242,240,235,0.62) 68%, transparent 100%) !important;
+            background: linear-gradient(180deg, color-mix(in srgb, var(--er-tone-bg, #f2f0eb) 96%, transparent) 0%, color-mix(in srgb, var(--er-tone-bg, #f2f0eb) 62%, transparent) 68%, transparent 100%) !important; /* seçilen açık zemin rengi; yoksa eski krem */
         }
 
         #om-site-header.om-header-bar.om-bg-glass,
@@ -1010,7 +1010,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         html.gallery-paper:not(.hp-page):not(.mono-page):not(.field-map-page) #om-site-header.om-header-bar.om-bg-glass,
         html.light:not(.hp-page):not(.mono-page):not(.field-map-page) #om-site-header.om-header-bar.om-scroll-glass_on_scroll.is-scrolled,
         html.gallery-paper:not(.hp-page):not(.mono-page):not(.field-map-page) #om-site-header.om-header-bar.om-scroll-glass_on_scroll.is-scrolled {
-            background: rgba(242, 240, 235, 0.88) !important;
+            background: color-mix(in srgb, var(--er-tone-bg, #f2f0eb) 88%, transparent) !important;
             border-bottom: 1px solid rgba(0, 0, 0, 0.09) !important;
         }
 
