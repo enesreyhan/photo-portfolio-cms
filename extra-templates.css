@@ -635,6 +635,10 @@ html[data-surface-theme="dark"] .xt-ss-framed .xt-ss-title { color: var(--er-acc
 .xt-tp-item picture { display: block; width: 100%; height: 100%; }
 .xt-tp-img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s cubic-bezier(.16,1,.3,1), filter .4s ease; filter: brightness(.72); }
 a.xt-tp-item:hover .xt-tp-img { transform: scale(1.03); filter: brightness(.85); }
+/* Karartma "Fotoğraf üstü karartma" ayarına uyar; varsayılan %75'te parlaklık .72 (üzerine gelince .85) */
+.xt-tp-img { filter: brightness(calc(1 - var(--hp-overlay-alpha, .75) * .373)); }
+a.xt-tp-item:hover .xt-tp-img { filter: brightness(calc(1.13 - var(--hp-overlay-alpha, .75) * .373)); }
+.hp-overlay-none .xt-tp-img, .hp-overlay-none a.xt-tp-item:hover .xt-tp-img { filter: none; }
 .xt-tp-cap { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; text-align: center; color: #fff; }
 .xt-tp-title { font: 600 clamp(.85rem, 1.1vw, 1.05rem)/1.3 var(--font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; text-shadow: 0 1px 12px rgba(0,0,0,.5); }
 .xt-tp-meta { font-size: .78rem; opacity: .8; }

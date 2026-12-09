@@ -11321,6 +11321,14 @@ html.hp-page:has(.hp-tpl-vertical_chapters) {
     overflow: hidden;
 }
 
+/* Kapak ızgarası karartması "Fotoğraf üstü karartma" ayarına uyar; varsayılan %75'te eskisiyle aynı */
+.hp-grid-card-overlay {
+    opacity: min(1, calc(var(--hp-overlay-alpha, 0.75) / 0.75));
+}
+.hp-overlay-none .hp-grid-card-overlay {
+    display: none;
+}
+
 /* Kapak ızgarası çerçevesi (Temalar › Özelleştir › Fotoğraf çerçevesi): çerçevesiz | ince çizgi | paspartu */
 .hp-card-frame-none .hp-grid-card {
     border: 0;
