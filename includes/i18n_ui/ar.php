@@ -2531,6 +2531,8 @@ return [
     'Top left' => 'أعلى اليسار',
     'Wide' => 'عريض',
     'Thin line' => 'خط رفيع',
+    'Passe-partout' => 'باسبارتو',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'باسبارتو: يترك هامشًا بلون الخلفية حول كل صورة.',
     'Photo on the right' => 'الصورة على اليمين',
     'Photo on the left' => 'الصورة على اليسار',
     'Title, photo, text' => 'العنوان، الصورة، النص',

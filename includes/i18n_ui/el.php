@@ -2531,6 +2531,8 @@ return [
     'Top left' => 'Πάνω αριστερά',
     'Wide' => 'Φαρδύ',
     'Thin line' => 'Λεπτή γραμμή',
+    'Passe-partout' => 'Πασπαρτού',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'Πασπαρτού: αφήνει ένα περιθώριο στο χρώμα του φόντου γύρω από κάθε φωτογραφία.',
     'Photo on the right' => 'Φωτογραφία δεξιά',
     'Photo on the left' => 'Φωτογραφία αριστερά',
     'Title, photo, text' => 'Τίτλος, φωτογραφία, κείμενο',

@@ -2531,6 +2531,8 @@ return [
     'Top left' => '左上',
     'Wide' => 'ワイド',
     'Thin line' => '細線',
+    'Passe-partout' => 'マット',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'マット：各写真のまわりに背景色の余白を入れます。',
     'Photo on the right' => '写真を右に',
     'Photo on the left' => '写真を左に',
     'Title, photo, text' => 'タイトル、写真、テキスト',

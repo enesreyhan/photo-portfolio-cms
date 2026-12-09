@@ -11321,6 +11321,29 @@ html.hp-page:has(.hp-tpl-vertical_chapters) {
     overflow: hidden;
 }
 
+/* Kapak ızgarası çerçevesi (Temalar › Özelleştir › Fotoğraf çerçevesi): çerçevesiz | ince çizgi | paspartu */
+.hp-card-frame-none .hp-grid-card {
+    border: 0;
+}
+.hp-card-frame-passepartout .hp-grid-card {
+    padding: clamp(10px, 1.3vw, 18px);
+    background: #1c1e23;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+html:is(.hp-surface-paper, .hp-surface-white) .hp-card-frame-passepartout .hp-grid-card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.hp-card-frame-passepartout .hp-grid-card-media {
+    position: relative;
+    overflow: hidden;
+}
+/* Genel "main a" alt çizgisi normalde kartın dışında kırpılır; paspartu payında görünmesin */
+#hp-container.hp-card-frame-passepartout .hp-grid-card-link {
+    border-bottom: 0 !important;
+}
+
 /* ══════════════════════════════════════════════════════════════════
    ŞABLON 8: MİNİMALİST TİPOGRAFİK İNDEKS (MINIMAL INDEX)
    ══════════════════════════════════════════════════════════════════ */

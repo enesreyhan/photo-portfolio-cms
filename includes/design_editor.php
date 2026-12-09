@@ -613,6 +613,13 @@ function design_listing_fields(string $p, string $section): array {
         'choices' => design_choices(['2' => ['2 (büyük kartlar)', '2 (large cards)'], '3' => ['3', '3']]),
         'show_if' => $if(['curatorial_grid']),
     ];
+    $f[$p . '_grid_frame'] = [
+        'section' => $section, 'sub' => 'options', 'type' => 'choice', 'default' => 'subtle_border',
+        'tr' => 'Fotoğraf çerçevesi', 'en' => 'Photo frame',
+        'help_tr' => 'Paspartu: fotoğrafın çevresinde zemin rengi bir pay bırakır.', 'help_en' => 'Passe-partout: leaves a margin in the background colour around each photo.',
+        'choices' => design_choices(['none' => ['Çerçevesiz', 'None'], 'subtle_border' => ['İnce çizgi', 'Thin line'], 'passepartout' => ['Paspartu', 'Passe-partout']]),
+        'show_if' => $if(['curatorial_grid']),
+    ];
     $f[$p . '_hover_zoom'] = ['section' => $section, 'sub' => 'options', 'type' => 'toggle', 'default' => '1', 'tr' => 'Üzerine gelince yakınlaşsın', 'en' => 'Zoom on hover', 'show_if' => $if($grids)];
     $f[$p . '_panorama_style'] = [
         'section' => $section, 'sub' => 'options', 'type' => 'choice', 'default' => 'cards',

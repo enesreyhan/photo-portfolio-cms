@@ -2531,6 +2531,8 @@ return [
     'Top left' => 'Em cima à esquerda',
     'Wide' => 'Largo',
     'Thin line' => 'Linha fina',
+    'Passe-partout' => 'Passe-partout',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'Passe-partout: deixa uma margem na cor de fundo à volta de cada foto.',
     'Photo on the right' => 'Foto à direita',
     'Photo on the left' => 'Foto à esquerda',
     'Title, photo, text' => 'Título, foto, texto',

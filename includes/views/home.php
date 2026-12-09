@@ -167,6 +167,7 @@ $container_classes = [
 $hp_pano_style = in_array(get_setting('hp_panorama_style', 'cards'), ['cards', 'natural', 'fullheight'], true) ? get_setting('hp_panorama_style', 'cards') : 'cards';
 $container_classes[] = 'hp-pano-' . $hp_pano_style;
 if ($hp_hover_zoom) $container_classes[] = 'hp-has-hover-zoom';
+$container_classes[] = 'hp-card-frame-' . (in_array(get_setting('hp_grid_frame', 'subtle_border'), ['none', 'subtle_border', 'passepartout'], true) ? get_setting('hp_grid_frame', 'subtle_border') : 'subtle_border');
 if ($hp_show_filmstrip) $container_classes[] = 'hp-has-filmstrip';
 if (get_setting('hp_banners_top', 'below_header') === 'top') $container_classes[] = 'xt-flush-top';
 
