@@ -606,6 +606,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
     $h_top_shade        = (int)get_setting('header_top_shade', 1);
     if (!$h_top_shade && $h_bg_style === 'gradient') $h_bg_style = 'transparent';
     $h_panel            = get_setting('header_menu_panel', 'none'); // none | glass | color
+    $h_panel_radius     = ['pill' => '999px', 'rounded' => '10px', 'square' => '0px'][get_setting('header_menu_panel_shape', 'pill')] ?? '999px';
     $h_panel_color      = get_setting('header_menu_panel_color', '#111111');
     if (!preg_match('/^#[0-9a-fA-F]{6}$/', $h_panel_color)) $h_panel_color = '#111111';
     $h_panel_light      = (0.299 * hexdec(substr($h_panel_color, 1, 2)) + 0.587 * hexdec(substr($h_panel_color, 3, 2)) + 0.114 * hexdec(substr($h_panel_color, 5, 2))) > 145;
@@ -1730,8 +1731,9 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         /* Menü ve araçların arkasında yuvarlak zemin (buzlu cam / renk) */
         #om-site-header.om-panel .om-horiz-nav,
         #om-site-header.om-panel .om-horiz-tools {
+            --om-panel-r: <?= $h_panel_radius ?>;
             padding: 6px 14px !important;
-            border-radius: 999px !important;
+            border-radius: var(--om-panel-r) !important;
             border: 0 !important;
             box-sizing: border-box !important;
             /* İki parça aynı yükseklikte olsun ki birleşince basamak oluşmasın */
@@ -1766,13 +1768,13 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                 margin-right: 0 !important;
                 padding-right: calc(var(--om-nav-gap) / 2) !important;
                 border-right: 0 !important;
-                border-radius: 999px 0 0 999px !important;
+                border-radius: var(--om-panel-r) 0 0 var(--om-panel-r) !important;
             }
             #om-site-header.om-panel .om-right-nav { gap: 0 !important; }
             #om-site-header.om-panel .om-horiz-tools {
                 padding-left: calc(var(--om-nav-gap) / 2) !important;
                 border-left: 0 !important;
-                border-radius: 0 999px 999px 0 !important;
+                border-radius: 0 var(--om-panel-r) var(--om-panel-r) 0 !important;
             }
             #om-site-header.om-panel nav.site-nav { column-gap: 0 !important; }
         }
