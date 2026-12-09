@@ -494,8 +494,9 @@ function site_templates(): array {
  */
 function site_template_options(): array {
     $surfaces = [];
-    foreach (['dark' => ['Siyah', 'Black', '#0b0b0c'], 'white' => ['Beyaz', 'White', '#ffffff'], 'paper' => ['Kâğıt', 'Paper', '#f4f1ea'], 'gray' => ['Gri', 'Gray', '#e6e5e2']] as $v => $l) {
-        $surfaces[$v] = ['tr' => $l[0], 'en' => $l[1], 'swatch' => $l[2], 'writes' => site_template_surface($v)];
+    // Panelde yalnızca mod seçilir; rengi altındaki Karanlık/Aydınlık mod zemin rengi verir (o yüzden seçim özel rengi silmez)
+    foreach (['dark' => ['Karanlık mod', 'Dark mode', '#0b0b0c'], 'white' => ['Aydınlık mod', 'Light mode', '#ffffff']] as $v => $l) {
+        $surfaces[$v] = ['tr' => $l[0], 'en' => $l[1], 'swatch' => $l[2], 'writes' => array_diff_key(site_template_surface($v), ['site_surface_custom' => 1])];
     }
     $menu_writes = function (string $style): array {
         $layout = ['horizontal' => 'classic_split', 'horizontal_center' => 'classic_center', 'stacked_center' => 'classic_center', 'horizontal_left' => 'horizontal_left', 'hamburger' => 'hamburger', 'vertical_left' => 'vertical_left'][$style];
@@ -610,9 +611,8 @@ function site_template_option_value_from(string $opt, callable $get): string {
     if ($opt === 'surface') {
         $tone = (string)$get(SITE_SURFACE_TONE_KEY, '');
         $page = (string)$get('hp_default_surface', 'dark');
-        if ($tone === 'gray') return 'gray';
-        if ($tone === 'paper' || $page === 'paper') return 'paper';
-        return $page === 'white' ? 'white' : 'dark';
+        // Kâğıt/gri tonlu eski kayıtlar da açık zemindir
+        return ($tone === 'gray' || $tone === 'paper' || in_array($page, ['white', 'paper'], true)) ? 'white' : 'dark';
     }
     $key = $def['key'] ?? ($def['read'] ?? '');
     $val = $key === '' ? '' : (string)$get($key, $def['default'] ?? ($def['type'] === 'toggle' ? '0' : ''));
