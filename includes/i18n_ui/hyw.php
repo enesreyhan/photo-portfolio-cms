@@ -2605,6 +2605,8 @@ return [
     'Top left' => 'Վերը ձախին',
     'Wide' => 'Լայն',
     'Thin line' => 'Բարակ գիծ',
+    'Passe-partout' => 'Պասպարթու',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'Պասպարթու. իւրաքանչիւր լուսանկարին շուրջ ետնանկարի գոյնով եզր մը կը ձգէ։',
     'Photo on the right' => 'Լուսանկարը աջին',
     'Photo on the left' => 'Լուսանկարը ձախին',
     'Title, photo, text' => 'Խորագիր, լուսանկար, բնագիր',

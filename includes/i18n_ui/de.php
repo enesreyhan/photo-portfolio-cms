@@ -2530,6 +2530,8 @@ return [
     'Top left' => 'Oben links',
     'Wide' => 'Breit',
     'Thin line' => 'Dünne Linie',
+    'Passe-partout' => 'Passepartout',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'Passepartout: lässt um jedes Foto einen Rand in der Hintergrundfarbe.',
     'Photo on the right' => 'Foto rechts',
     'Photo on the left' => 'Foto links',
     'Title, photo, text' => 'Titel, Foto, Text',

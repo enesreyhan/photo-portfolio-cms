@@ -2531,6 +2531,8 @@ return [
     'Top left' => '왼쪽 위',
     'Wide' => '넓게',
     'Thin line' => '얇은 선',
+    'Passe-partout' => '매트',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => '매트: 각 사진 둘레에 배경색 여백을 둡니다.',
     'Photo on the right' => '사진 오른쪽',
     'Photo on the left' => '사진 왼쪽',
     'Title, photo, text' => '제목, 사진, 텍스트',

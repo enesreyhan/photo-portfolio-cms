@@ -2531,6 +2531,8 @@ return [
     'Top left' => 'Atas kiri',
     'Wide' => 'Lebar',
     'Thin line' => 'Garis nipis',
+    'Passe-partout' => 'Paspartu',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'Paspartu: meninggalkan jidar berwarna latar di sekeliling setiap foto.',
     'Photo on the right' => 'Foto di kanan',
     'Photo on the left' => 'Foto di kiri',
     'Title, photo, text' => 'Tajuk, foto, teks',

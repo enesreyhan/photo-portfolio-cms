@@ -2531,6 +2531,8 @@ return [
     'Top left' => 'اوپر بائیں',
     'Wide' => 'چوڑا',
     'Thin line' => 'باریک لکیر',
+    'Passe-partout' => 'پاسپارتو',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'پاسپارتو: ہر تصویر کے گرد پس منظر کے رنگ کا حاشیہ چھوڑتا ہے۔',
     'Photo on the right' => 'تصویر دائیں',
     'Photo on the left' => 'تصویر بائیں',
     'Title, photo, text' => 'عنوان، تصویر، متن',

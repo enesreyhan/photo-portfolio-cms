@@ -2531,6 +2531,8 @@ return [
     'Top left' => 'ऊपर बाएँ',
     'Wide' => 'चौड़ा',
     'Thin line' => 'पतली रेखा',
+    'Passe-partout' => 'पासपार्टू',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'पासपार्टू: हर फ़ोटो के चारों ओर पृष्ठभूमि के रंग का हाशिया छोड़ता है।',
     'Photo on the right' => 'तस्वीर दाईं ओर',
     'Photo on the left' => 'तस्वीर बाईं ओर',
     'Title, photo, text' => 'शीर्षक, तस्वीर, पाठ',

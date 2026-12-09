@@ -2531,6 +2531,8 @@ return [
     'Top left' => 'Вверху слева',
     'Wide' => 'Широкий',
     'Thin line' => 'Тонкая линия',
+    'Passe-partout' => 'Паспарту',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => 'Паспарту: оставляет вокруг каждой фотографии поле цвета фона.',
     'Photo on the right' => 'Фото справа',
     'Photo on the left' => 'Фото слева',
     'Title, photo, text' => 'Заголовок, фото, текст',

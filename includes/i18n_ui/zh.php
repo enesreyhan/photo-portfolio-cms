@@ -2531,6 +2531,8 @@ return [
     'Top left' => '左上',
     'Wide' => '宽',
     'Thin line' => '细线',
+    'Passe-partout' => '卡纸',
+    'Passe-partout: leaves a margin in the background colour around each photo.' => '卡纸：在每张照片周围留出背景色的边距。',
     'Photo on the right' => '照片在右',
     'Photo on the left' => '照片在左',
     'Title, photo, text' => '标题、照片、文字',
