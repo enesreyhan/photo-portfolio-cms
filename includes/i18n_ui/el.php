@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => 'Φωτογραφία δεξιά',
     'Photo on the left' => 'Φωτογραφία αριστερά',
     'Title, photo, text' => 'Τίτλος, φωτογραφία, κείμενο',
+    'Title, text, photo' => 'Τίτλος, κείμενο, φωτογραφία',
     'Centred (museum)' => 'Στο κέντρο (μουσείο)',
     'Photo first' => 'Πρώτα η φωτογραφία',
     'Framed box' => 'Πλαισιωμένο κουτί',

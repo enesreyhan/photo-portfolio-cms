@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => 'الصورة على اليمين',
     'Photo on the left' => 'الصورة على اليسار',
     'Title, photo, text' => 'العنوان، الصورة، النص',
+    'Title, text, photo' => 'العنوان، النص، الصورة',
     'Centred (museum)' => 'في الوسط (متحفي)',
     'Photo first' => 'الصورة أولًا',
     'Framed box' => 'صندوق مؤطَّر',

@@ -9759,6 +9759,19 @@ html.mono-inner-page .mono-inner-wrapper.inner-opening-title_photo_text .mono-ex
     margin: 1.5rem 0 2.5rem 0 !important;
 }
 
+/* 5D2. Başlık -> Yazı -> Açılış Fotoğrafı -> Galeri (title_text_photo) */
+html.mono-inner-page .mono-inner-wrapper.inner-opening-title_text_photo .mono-exhibition-spread {
+    display: block !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    transform: none !important;
+}
+.mono-inner-wrapper.inner-opening-title_text_photo:not(.is-contact-sheet) .mono-spread-visual {
+    float: none !important;
+    width: 100% !important;
+    margin: 2.5rem 0 0 0 !important;
+}
+
 /* 5E. Önce Açılış Fotoğrafı, Altında Başlık & Yazı (photo_first) */
 html.mono-inner-page .mono-inner-wrapper.inner-opening-photo_first:not(.is-contact-sheet) .mono-exhibition-spread {
     display: flex !important;

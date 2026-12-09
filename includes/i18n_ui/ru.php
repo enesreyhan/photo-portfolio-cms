@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => 'Фото справа',
     'Photo on the left' => 'Фото слева',
     'Title, photo, text' => 'Заголовок, фото, текст',
+    'Title, text, photo' => 'Заголовок, текст, фото',
     'Centred (museum)' => 'По центру (музей)',
     'Photo first' => 'Сначала фото',
     'Framed box' => 'Рамка-блок',

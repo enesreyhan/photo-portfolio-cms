@@ -2533,6 +2533,7 @@ return [
     'Photo on the right' => 'Foto rechts',
     'Photo on the left' => 'Foto links',
     'Title, photo, text' => 'Titel, Foto, Text',
+    'Title, text, photo' => 'Titel, Text, Foto',
     'Centred (museum)' => 'Zentriert (Museum)',
     'Photo first' => 'Foto zuerst',
     'Framed box' => 'Gerahmte Box',

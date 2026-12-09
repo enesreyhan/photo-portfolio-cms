@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => 'तस्वीर दाईं ओर',
     'Photo on the left' => 'तस्वीर बाईं ओर',
     'Title, photo, text' => 'शीर्षक, तस्वीर, पाठ',
+    'Title, text, photo' => 'शीर्षक, पाठ, तस्वीर',
     'Centred (museum)' => 'केंद्रित (म्यूज़ियम)',
     'Photo first' => 'पहले तस्वीर',
     'Framed box' => 'फ़्रेमयुक्त बॉक्स',

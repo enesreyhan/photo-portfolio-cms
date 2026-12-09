@@ -2609,6 +2609,7 @@ return [
     'Photo on the right' => 'Լուսանկարը աջում',
     'Photo on the left' => 'Լուսանկարը ձախում',
     'Title, photo, text' => 'Վերնագիր, լուսանկար, տեքստ',
+    'Title, text, photo' => 'Վերնագիր, տեքստ, լուսանկար',
     'Centred (museum)' => 'Կենտրոնացված (թանգարանային)',
     'Photo first' => 'Սկզբում լուսանկարը',
     'Framed box' => 'Շրջանակված տուփ',

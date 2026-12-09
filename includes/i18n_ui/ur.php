@@ -2534,6 +2534,7 @@ return [
     'Photo on the right' => 'تصویر دائیں',
     'Photo on the left' => 'تصویر بائیں',
     'Title, photo, text' => 'عنوان، تصویر، متن',
+    'Title, text, photo' => 'عنوان، متن، تصویر',
     'Centred (museum)' => 'درمیان میں (میوزیم)',
     'Photo first' => 'پہلے تصویر',
     'Framed box' => 'فریم شدہ خانہ',

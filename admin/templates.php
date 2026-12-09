@@ -1155,6 +1155,7 @@ foreach ($GLOBALS['site_settings_cache'] ?? [] as $sk => $sv) {
             spread_right:      pic([[8,16,34,8]].concat(lines(8,32,32,4),[[48,10,44,80,P]])),
             spread_left:       pic([[8,10,44,80,P],[58,16,34,8]].concat(lines(58,32,32,4))),
             title_photo_text:  pic([[8,6,50,8],[8,20,84,48,P]].concat(lines(8,74,70,2))),
+            title_text_photo:  pic([[8,6,50,8]].concat(lines(8,20,70,2),[[8,36,84,56,P]])),
             editorial_stacked: pic([[8,6,84,40,P],[8,52,60,10]].concat(lines(8,68,84,3))),
             sticky_split:      pic([[0,0,50,100,P],[56,12,34,8]].concat(lines(56,28,34,6))),
             cinema_hero:       pic([[0,0,100,100,P],[30,40,40,10],[36,56,28,4,M]]),
