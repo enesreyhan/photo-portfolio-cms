@@ -363,14 +363,25 @@ function design_editor_fields_base(): array {
             'show_if' => ['header_cta_enabled' => ['1']],
         ],
         // ── MENÜ › RENKLER ──
+        'header_menu_panel' => [
+            'section' => 'menu', 'sub' => 'colors', 'type' => 'choice', 'default' => 'none',
+            'tr' => 'Menü kutusu (yalnızca menü ve simgeler)', 'en' => 'Menu box (menu and icons only)',
+            'help_tr' => 'Yalnızca menü bağlantılarının (Projeler, Seriler…) ve yanındaki açık / koyu düğmesi, dil ve sosyal medya simgelerinin arkasına yuvarlak bir kutu koyar. Logo ve üst şeridin geri kalanı değişmez.', 'help_en' => 'Puts a rounded box behind only the menu links and the light / dark, language and social icons next to them. The logo and the rest of the top strip stay as they are.',
+            'choices' => ['none' => ['tr' => 'Yok', 'en' => 'None'], 'glass' => ['tr' => 'Buzlu cam', 'en' => 'Frosted'], 'color' => ['tr' => 'Renk', 'en' => 'Colour']],
+        ],
+        'header_menu_panel_color' => [
+            'section' => 'menu', 'sub' => 'colors', 'type' => 'color', 'default' => '#111111', 'no_auto' => true,
+            'tr' => 'Zemin rengi', 'en' => 'Backdrop colour',
+            'show_if' => ['header_menu_panel' => ['color']],
+        ],
         'header_bg_style' => [
             'section' => 'menu', 'sub' => 'colors', 'type' => 'choice', 'default' => 'transparent',
-            'tr' => 'Menü zemini', 'en' => 'Menu background',
+            'tr' => 'Üst şeridin zemini (tüm genişlik)', 'en' => 'Top strip background (full width)',
             'choices' => ['transparent' => ['tr' => 'Şeffaf', 'en' => 'Transparent'], 'gradient' => ['tr' => 'Geçişli', 'en' => 'Gradient'], 'glass' => ['tr' => 'Buzlu cam', 'en' => 'Frosted'], 'solid_dark' => ['tr' => 'Koyu', 'en' => 'Dark'], 'solid_light' => ['tr' => 'Açık', 'en' => 'Light'], 'custom' => ['tr' => 'Özel renk', 'en' => 'Custom']],
         ],
         'header_bg_color' => [
             'section' => 'menu', 'sub' => 'colors', 'type' => 'color', 'default' => '#0c0e12', 'no_auto' => true,
-            'tr' => 'Menü zemin rengi', 'en' => 'Menu background colour',
+            'tr' => 'Üst şerit rengi', 'en' => 'Top strip colour',
             'show_if' => ['header_bg_style' => ['custom']],
         ],
         'header_bg_opacity' => [
@@ -387,17 +398,6 @@ function design_editor_fields_base(): array {
             'section' => 'menu', 'sub' => 'colors', 'type' => 'toggle', 'default' => '1',
             'tr' => 'Sayfanın üstünde koyu gölge', 'en' => 'Dark shade at the top of the page',
             'help_tr' => 'Menünün fotoğraf üstünde okunması için üst kenara konan karartma.', 'help_en' => 'The darkening along the top edge that keeps the menu readable over photos.',
-        ],
-        'header_menu_panel' => [
-            'section' => 'menu', 'sub' => 'colors', 'type' => 'choice', 'default' => 'none',
-            'tr' => 'Menü ve simgelerin arkası', 'en' => 'Behind the menu and icons',
-            'help_tr' => 'Menü bağlantıları, açık / koyu düğmesi, dil seçici ve sosyal medya simgelerinin arkasına yuvarlak bir zemin koyar.', 'help_en' => 'Puts a rounded backdrop behind the menu links, light / dark button, language switcher and social icons.',
-            'choices' => ['none' => ['tr' => 'Yok', 'en' => 'None'], 'glass' => ['tr' => 'Buzlu cam', 'en' => 'Frosted'], 'color' => ['tr' => 'Renk', 'en' => 'Colour']],
-        ],
-        'header_menu_panel_color' => [
-            'section' => 'menu', 'sub' => 'colors', 'type' => 'color', 'default' => '#111111', 'no_auto' => true,
-            'tr' => 'Zemin rengi', 'en' => 'Backdrop colour',
-            'show_if' => ['header_menu_panel' => ['color']],
         ],
         'header_border_bottom' => [
             'section' => 'menu', 'sub' => 'colors', 'type' => 'toggle', 'default' => '0',
