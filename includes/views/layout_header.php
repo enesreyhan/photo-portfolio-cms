@@ -1761,6 +1761,16 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             --om-pill-hover: <?= $h_panel_light ? 'rgba(0, 0, 0, 0.07)' : 'rgba(255, 255, 255, 0.14)' ?>;
         }
         #om-site-header.om-panel .om-horiz-tools:empty { display: none !important; }
+        /* Telefonda menü hamburgere geçer; kutu boş bir parça olarak kalmasın */
+        @media (max-width: 960px) {
+            html #om-site-header.om-panel.om-collapses :is(.om-horiz-nav, .om-horiz-tools) {
+                background: none !important;
+                backdrop-filter: none !important;
+                -webkit-backdrop-filter: none !important;
+                padding: 0 !important;
+                height: auto !important;
+            }
+        }
         <?php if ($h_style === 'horizontal'): ?>
         /* Yan yana duran menü ve araçlar tek bir kapsül gibi birleşir */
         @media (min-width: 961px) {
