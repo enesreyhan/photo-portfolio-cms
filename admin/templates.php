@@ -1613,14 +1613,6 @@ foreach ($GLOBALS['site_settings_cache'] ?? [] as $sk => $sv) {
         });
         renderGroup(state.group); updateTop(); scheduleRefresh();
     });
-    // Zemin rengine tıklanınca (zaten seçili olana bile) özel zemin rengi bırakılır: seçilen ton görünsün
-    modal.addEventListener('click', function (e) {
-        var sw = e.target.closest('input[data-opt="surface"]');
-        if (!sw || !('site_surface_custom' in state.values) || state.values.site_surface_custom === '') return;
-        state.values.site_surface_custom = '';
-        if (sw.value === state.opts.surface) { updateTop(); scheduleRefresh(); }
-        if (state.group === 'color') { setTimeout(function () { renderGroup(state.group); }, 0); }
-    });
     modal.addEventListener('change', function (e) {
         var up = e.target.closest('[data-upload]');
         if (up) { uploadImage(up); return; }

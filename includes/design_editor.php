@@ -86,14 +86,16 @@ function design_editor_fields_base(): array {
     return [
         // ── RENKLER › TEMEL ──
         'site_surface_custom' => [
-            'section' => 'color', 'sub' => 'basic', 'type' => 'color', 'default' => '', 'light_only' => true, 'auto_tr' => 'Seçili ton', 'auto_en' => 'Selected tone',
-            'tr' => 'Açık mod zemin rengi', 'en' => 'Light mode background',
-            'help_tr' => 'Açık modda sayfaların zemini; ör. beyaz yerine açık gri. Boş bırakılırsa seçili ton kullanılır. Koyu tonlar kabul edilmez.', 'help_en' => 'Page background in light mode, e.g. a light gray instead of white. Leave empty to use the selected tone. Dark tones are not accepted.',
+            'section' => 'color', 'sub' => 'basic', 'type' => 'color', 'default' => '', 'light_only' => true, 'auto_tr' => 'Beyaz', 'auto_en' => 'White',
+            'tr' => 'Aydınlık mod zemin rengi', 'en' => 'Light mode background',
+            'help_tr' => 'Aydınlık modda sayfaların zemini; ör. beyaz yerine açık gri. Boş bırakılırsa beyaz. Koyu tonlar kabul edilmez.', 'help_en' => 'Page background in light mode, e.g. a light gray instead of white. Leave empty for white. Dark tones are not accepted.',
+            'show_if' => ['surface' => ['white']],
         ],
         'site_surface_custom_dark' => [
             'section' => 'color', 'sub' => 'basic', 'type' => 'color', 'default' => '', 'dark_only' => true, 'auto_tr' => 'Siyah', 'auto_en' => 'Black',
-            'tr' => 'Koyu mod zemin rengi', 'en' => 'Dark mode background',
-            'help_tr' => 'Koyu modda sayfaların zemini; ör. siyah yerine koyu gri. Boş bırakılırsa siyah. Açık tonlar kabul edilmez.', 'help_en' => 'Page background in dark mode, e.g. a dark gray instead of black. Leave empty for black. Light tones are not accepted.',
+            'tr' => 'Karanlık mod zemin rengi', 'en' => 'Dark mode background',
+            'help_tr' => 'Karanlık modda sayfaların zemini; ör. siyah yerine koyu gri. Boş bırakılırsa siyah. Açık tonlar kabul edilmez.', 'help_en' => 'Page background in dark mode, e.g. a dark gray instead of black. Leave empty for black. Light tones are not accepted.',
+            'show_if' => ['surface' => ['dark']],
         ],
         'site_text_color' => [
             'section' => 'color', 'sub' => 'basic', 'type' => 'color', 'default' => '',
