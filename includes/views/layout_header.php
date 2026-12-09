@@ -602,6 +602,13 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
     $h_bg_opacity       = max(0, min(100, (int)get_setting('header_bg_opacity', 85))) / 100;
     $h_blur_px          = max(0, min(40, (int)get_setting('header_blur_px', 14)));
     $h_border_bottom    = (int)get_setting('header_border_bottom', 0);
+    // Üst gölge kapalıysa "Geçişli" zemin şeffaf gibi davranır
+    $h_top_shade        = (int)get_setting('header_top_shade', 1);
+    if (!$h_top_shade && $h_bg_style === 'gradient') $h_bg_style = 'transparent';
+    $h_panel            = get_setting('header_menu_panel', 'none'); // none | glass | color
+    $h_panel_color      = get_setting('header_menu_panel_color', '#111111');
+    if (!preg_match('/^#[0-9a-fA-F]{6}$/', $h_panel_color)) $h_panel_color = '#111111';
+    $h_panel_light      = (0.299 * hexdec(substr($h_panel_color, 1, 2)) + 0.587 * hexdec(substr($h_panel_color, 3, 2)) + 0.114 * hexdec(substr($h_panel_color, 5, 2))) > 145;
 
     // Logo, Amblem & Marka Kimliği Ayarları
     $h_logo_type        = get_setting('header_logo_type', 'symbol'); // symbol | full | symbol_text | full_text | text_only | none
@@ -742,6 +749,8 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
     if ($h_scroll_shrink) $header_classes[] = 'om-shrink-enabled';
     $header_classes[] = 'om-scroll-' . ($h_scroll_effect ?: 'none');
     if ($h_border_bottom) $header_classes[] = 'om-has-border';
+    if (!$h_top_shade) $header_classes[] = 'om-no-shade';
+    if (in_array($h_panel, ['glass', 'color'], true) && !in_array($h_style, ['vertical_left', 'vertical_right', 'minimal_pill'], true)) $header_classes[] = 'om-panel om-panel-' . $h_panel;
     // Alt çubuk: yalnız ana sayfada, yatay menülerle; iç sayfalarda menü üstte kalır
     if (!empty($GLOBALS['is_homepage']) && get_setting('header_home_position', 'top') === 'bottom'
         && in_array($h_style, ['horizontal', 'horizontal_left', 'horizontal_left_logo_right', 'hamburger', 'hamburger_left'], true)) {
@@ -1718,6 +1727,58 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             color: var(--om-accent) !important;
             background: transparent !important;
         }
+        /* Menü ve araçların arkasında yuvarlak zemin (buzlu cam / renk) */
+        #om-site-header.om-panel .om-horiz-nav,
+        #om-site-header.om-panel .om-horiz-tools {
+            padding: 6px 14px !important;
+            border-radius: 999px !important;
+            border: 1px solid rgba(255, 255, 255, 0.14) !important;
+            --om-fg: #ffffff;
+            --om-pill-hover: rgba(255, 255, 255, 0.14);
+            color: var(--om-fg) !important;
+        }
+        #om-site-header.om-panel-glass .om-horiz-nav,
+        #om-site-header.om-panel-glass .om-horiz-tools {
+            background: rgba(14, 16, 22, 0.42) !important;
+            backdrop-filter: blur(14px) saturate(1.4) !important;
+            -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+        }
+        html:is(.light, .gallery-paper):not(.hp-page):not(.mono-page):not(.field-map-page) #om-site-header.om-panel-glass :is(.om-horiz-nav, .om-horiz-tools) {
+            background: rgba(255, 255, 255, 0.6) !important;
+            border-color: rgba(0, 0, 0, 0.08) !important;
+            --om-fg: #111111;
+            --om-pill-hover: rgba(0, 0, 0, 0.07);
+        }
+        #om-site-header.om-panel-color :is(.om-horiz-nav, .om-horiz-tools) {
+            background: <?= e($h_panel_color) ?> !important;
+            border-color: transparent !important;
+            <?php if ($h_panel_light): ?>
+            --om-fg: #111111;
+            --om-pill-hover: rgba(0, 0, 0, 0.07);
+            <?php endif; ?>
+        }
+        #om-site-header.om-panel .om-horiz-tools:empty { display: none !important; }
+        <?php if ($h_style === 'horizontal'): ?>
+        /* Yan yana duran menü ve araçlar tek bir kapsül gibi birleşir */
+        @media (min-width: 961px) {
+            #om-site-header.om-panel .om-horiz-nav {
+                margin-right: 0 !important;
+                padding-right: calc(var(--om-nav-gap) / 2) !important;
+                border-right: 0 !important;
+                border-radius: 999px 0 0 999px !important;
+            }
+            #om-site-header.om-panel .om-right-nav { gap: 0 !important; }
+            #om-site-header.om-panel .om-horiz-tools {
+                padding-left: calc(var(--om-nav-gap) / 2) !important;
+                border-left: 0 !important;
+                border-radius: 0 999px 999px 0 !important;
+            }
+            #om-site-header.om-panel nav.site-nav { column-gap: 0 !important; }
+        }
+        <?php endif; ?>
+        /* Üst gölge kapalı */
+        #om-site-header.om-no-shade::before { display: none !important; }
+
         #om-site-header.om-hover-pill a.om-horiz-link {
             padding: 5px 11px !important;
             border-radius: 999px !important;
