@@ -383,6 +383,22 @@ function design_editor_fields_base(): array {
             'tr' => 'Arka plan bulanıklığı', 'en' => 'Background blur',
             'show_if' => ['header_bg_style' => ['custom', 'glass']],
         ],
+        'header_top_shade' => [
+            'section' => 'menu', 'sub' => 'colors', 'type' => 'toggle', 'default' => '1',
+            'tr' => 'Sayfanın üstünde koyu gölge', 'en' => 'Dark shade at the top of the page',
+            'help_tr' => 'Menünün fotoğraf üstünde okunması için üst kenara konan karartma.', 'help_en' => 'The darkening along the top edge that keeps the menu readable over photos.',
+        ],
+        'header_menu_panel' => [
+            'section' => 'menu', 'sub' => 'colors', 'type' => 'choice', 'default' => 'none',
+            'tr' => 'Menü ve simgelerin arkası', 'en' => 'Behind the menu and icons',
+            'help_tr' => 'Menü bağlantıları, açık / koyu düğmesi, dil seçici ve sosyal medya simgelerinin arkasına yuvarlak bir zemin koyar.', 'help_en' => 'Puts a rounded backdrop behind the menu links, light / dark button, language switcher and social icons.',
+            'choices' => ['none' => ['tr' => 'Yok', 'en' => 'None'], 'glass' => ['tr' => 'Buzlu cam', 'en' => 'Frosted'], 'color' => ['tr' => 'Renk', 'en' => 'Colour']],
+        ],
+        'header_menu_panel_color' => [
+            'section' => 'menu', 'sub' => 'colors', 'type' => 'color', 'default' => '#111111', 'no_auto' => true,
+            'tr' => 'Zemin rengi', 'en' => 'Backdrop colour',
+            'show_if' => ['header_menu_panel' => ['color']],
+        ],
         'header_border_bottom' => [
             'section' => 'menu', 'sub' => 'colors', 'type' => 'toggle', 'default' => '0',
             'tr' => 'Menünün altında ince çizgi', 'en' => 'Thin line under the menu',
