@@ -496,6 +496,19 @@ html.er-dark-custom[data-surface-theme="dark"]:not(#er-tone) .story-nav-card {
     background-color: color-mix(in srgb, var(--er-dark-bg), #fff 5%) !important;
 }
 
+/* Hakkımda › Portre çerçevesi: Çerçevesiz — kart yok; portre ve altındaki bilgi doğrudan sayfa zemininde durur (her modda, özel zemin renklerini de geçer) */
+html[data-surface-theme] .about-frame-none.about-frame-none:not(#er-frame) .about-portrait-card {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+html[data-surface-theme] .about-frame-none.about-frame-none:not(#er-frame) .about-portrait-caption {
+    background: transparent !important;
+    border-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
 /* ═══ Yatay şerit görünümleri (hp_/pf_panorama_style) ═══
    natural   : fotoğraflar eşit yükseklikte, kırpmadan; başlık fotoğrafın altında, gölgesiz
    fullheight: ekran yüksekliğinde, kırpmadan, aralıksız; başlık fotoğrafın üzerinde kalır */
