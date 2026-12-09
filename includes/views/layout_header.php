@@ -1737,27 +1737,26 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             /* İki parça aynı yükseklikte olsun ki birleşince basamak oluşmasın */
             height: max(44px, calc(var(--om-nav-fs) * 1.3 + 24px)) !important;
             align-items: center !important;
-            --om-fg: #ffffff;
-            --om-pill-hover: rgba(255, 255, 255, 0.14);
             color: var(--om-fg) !important;
         }
+        /* Buzlu cam, düz zeminli sayfalarda: yazı rengiyle hafif tonlanır, koyu modda açık, açık modda koyu görünür */
         #om-site-header.om-panel-glass .om-horiz-nav,
         #om-site-header.om-panel-glass .om-horiz-tools {
-            background: rgba(14, 16, 22, 0.42) !important;
+            background: rgba(127, 127, 127, 0.14) !important;
+            background: color-mix(in srgb, var(--om-fg) 10%, transparent) !important;
             backdrop-filter: blur(14px) saturate(1.4) !important;
             -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
         }
-        html:is(.light, .gallery-paper):not(.hp-page):not(.mono-page):not(.field-map-page) #om-site-header.om-panel-glass :is(.om-horiz-nav, .om-horiz-tools) {
-            background: rgba(255, 255, 255, 0.6) !important;
-            --om-fg: #111111;
-            --om-pill-hover: rgba(0, 0, 0, 0.07);
+        /* Fotoğrafın üstünde (ana sayfa, kapak sayfaları): koyu cam, beyaz yazı */
+        html.hp-page #om-site-header.om-panel-glass :is(.om-horiz-nav, .om-horiz-tools) {
+            background: rgba(14, 16, 22, 0.42) !important;
+            --om-fg: #ffffff;
+            --om-pill-hover: rgba(255, 255, 255, 0.14);
         }
         #om-site-header.om-panel-color :is(.om-horiz-nav, .om-horiz-tools) {
             background: <?= e($h_panel_color) ?> !important;
-            <?php if ($h_panel_light): ?>
-            --om-fg: #111111;
-            --om-pill-hover: rgba(0, 0, 0, 0.07);
-            <?php endif; ?>
+            --om-fg: <?= $h_panel_light ? '#111111' : '#ffffff' ?>;
+            --om-pill-hover: <?= $h_panel_light ? 'rgba(0, 0, 0, 0.07)' : 'rgba(255, 255, 255, 0.14)' ?>;
         }
         #om-site-header.om-panel .om-horiz-tools:empty { display: none !important; }
         <?php if ($h_style === 'horizontal'): ?>
