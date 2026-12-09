@@ -87,9 +87,13 @@ function design_editor_fields_base(): array {
         // ── RENKLER › TEMEL ──
         'site_surface_custom' => [
             'section' => 'color', 'sub' => 'basic', 'type' => 'color', 'default' => '', 'light_only' => true, 'auto_tr' => 'Seçili ton', 'auto_en' => 'Selected tone',
-            'tr' => 'Özel zemin rengi', 'en' => 'Custom background colour',
-            'help_tr' => 'Beyaz, kâğıt ya da gri yerine kendi açık tonunuz. Koyu tonlar kabul edilmez; koyu zemin için “Siyah”ı seçin.', 'help_en' => 'Your own light tone instead of white, paper or gray. Dark tones are not accepted; choose “Black” for a dark site.',
-            'show_if' => ['surface' => ['white', 'paper', 'gray']],
+            'tr' => 'Açık mod zemin rengi', 'en' => 'Light mode background',
+            'help_tr' => 'Açık modda sayfaların zemini; ör. beyaz yerine açık gri. Boş bırakılırsa seçili ton kullanılır. Koyu tonlar kabul edilmez.', 'help_en' => 'Page background in light mode, e.g. a light gray instead of white. Leave empty to use the selected tone. Dark tones are not accepted.',
+        ],
+        'site_surface_custom_dark' => [
+            'section' => 'color', 'sub' => 'basic', 'type' => 'color', 'default' => '', 'dark_only' => true, 'auto_tr' => 'Siyah', 'auto_en' => 'Black',
+            'tr' => 'Koyu mod zemin rengi', 'en' => 'Dark mode background',
+            'help_tr' => 'Koyu modda sayfaların zemini; ör. siyah yerine koyu gri. Boş bırakılırsa siyah. Açık tonlar kabul edilmez.', 'help_en' => 'Page background in dark mode, e.g. a dark gray instead of black. Leave empty for black. Light tones are not accepted.',
         ],
         'site_text_color' => [
             'section' => 'color', 'sub' => 'basic', 'type' => 'color', 'default' => '',
@@ -987,6 +991,8 @@ function design_field_sanitize(string $key, $value): ?string {
             if (!preg_match('/^#[0-9a-fA-F]{6}$/', $v)) return null;
             // Açık zemin tonu: koyu bir renk açık zemin kurallarıyla okunaksız olur
             if (!empty($f['light_only']) && design_color_luminance($v) < 0.6) return null;
+            // Koyu zemin tonu: açık bir renkte üzerindeki açık yazılar okunmaz
+            if (!empty($f['dark_only']) && design_color_luminance($v) > 0.1) return null;
             return strtolower($v);
         case 'text':
             $v = (string)preg_replace('/[\x00-\x1F\x7F]/u', '', $v);
