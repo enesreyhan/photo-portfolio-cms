@@ -369,6 +369,12 @@ function design_editor_fields_base(): array {
             'help_tr' => 'Yalnızca menü bağlantılarının (Projeler, Seriler…) ve yanındaki açık / koyu düğmesi, dil ve sosyal medya simgelerinin arkasına yuvarlak bir kutu koyar. Logo ve üst şeridin geri kalanı değişmez.', 'help_en' => 'Puts a rounded box behind only the menu links and the light / dark, language and social icons next to them. The logo and the rest of the top strip stay as they are.',
             'choices' => ['none' => ['tr' => 'Yok', 'en' => 'None'], 'glass' => ['tr' => 'Buzlu cam', 'en' => 'Frosted'], 'color' => ['tr' => 'Renk', 'en' => 'Colour']],
         ],
+        'header_menu_panel_shape' => [
+            'section' => 'menu', 'sub' => 'colors', 'type' => 'choice', 'default' => 'pill',
+            'tr' => 'Kutunun köşeleri', 'en' => 'Box corners',
+            'choices' => ['pill' => ['tr' => 'Yuvarlak', 'en' => 'Round'], 'rounded' => ['tr' => 'Hafif yuvarlak', 'en' => 'Rounded'], 'square' => ['tr' => 'Köşeli', 'en' => 'Sharp']],
+            'show_if' => ['header_menu_panel' => ['glass', 'color']],
+        ],
         'header_menu_panel_color' => [
             'section' => 'menu', 'sub' => 'colors', 'type' => 'color', 'default' => '#111111', 'no_auto' => true,
             'tr' => 'Zemin rengi', 'en' => 'Backdrop colour',
