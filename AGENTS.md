@@ -1,0 +1,30 @@
+# Proje haritası
+
+Çok dilli fotoğrafçı portfolyosu + yönetim paneli. Düz PHP, framework ve build adımı yok; veritabanı SQLite (`site.db`, MySQL isteğe bağlı). Aynı kod hem açık kaynak CMS (GitHub, MIT) hem de canlı site.
+
+## Akış
+
+- `router.php` (yalnız lokal `php -S`) ve `.htaccess` (canlı) → `index.php` ön yüz denetleyicisi: URL'yi `/{dil}/{slug}/` olarak çözer, `includes/views/*.php` görünümünü çağırır.
+- `config.php` → `includes/db.php` (`DB::getConnection()`; şema ve eksik sütunlar `checkTables()` içinde açılışta kendiliğinden eklenir, ayrı migration yok) → `includes/helpers.php` (çekirdek: `get_setting`, `setting_l`, `site_t`, `item_url`, görsel ve HTML temizleme).
+- Panel: `admin/*.php`, ortak üst kısım `admin/includes/header.php` (giriş kontrolü, i18n, dil çubuğu).
+- Ayarların hepsi `settings` tablosunda anahtar-değer; dile bağlı olanlar `<anahtar>_<dil>` (`setting_l`).
+- Tasarım: Temalar › Özelleştir = `includes/site_templates.php` (şablonlar) + `includes/design_editor.php` (alanlar, taslak) + `includes/style_presets.php` (önizleme). CSS sırası: `theme/*.css` → `main.css` → `custom.css` (ana stil) → `extra-templates.css`.
+
+## Kurallar ve tuzaklar
+
+- Yeni arayüz metni `site_t('TR', 'EN')` (site) veya `__a('TR', 'EN')` (panel) ile yazılır. Diğer 16 dil `includes/i18n_ui/<kod>.php` kataloglarından gelir; anahtar TR ve EN kaynak metnidir. Metin ekleyince bütün kataloglara ekle, sonra `php scripts/i18n_check.php` 0 ile çıkmalı.
+- Tipik özelleştirici seçeneği: `design_editor.php`'ye alan + `custom.css`/`extra-templates.css`'e stil + kataloglara çeviri.
+- Fotoğraflarda köşe yuvarlama yok (`custom.css` başındaki kural).
+- Siteye özel modüller (ör. eski URL yönlendirmeleri) gitignore'daki `includes/private/` içinde; kod bunları dosya varsa açar (`field_map_enabled()`). İzlenen dosyalara, bu dosya dahil, site sahibine özel veri yazma.
+- `site.db`, `content/`, `uploads/`, `processed_images/`, `deploy.sh`, `pull_db.sh` depoda değil. Deploy veritabanını göndermez: canlı içerik canlı `site.db`'de, lokale `pull_db.sh` ile çekilir.
+- Test paketi yok. Kontrol: `php -l`, i18n denetimi ve `.claude/launch.json` içindeki `site` sunucusu (localhost:8000) üzerinden tarayıcıda bakmak.
+- Commit mesajları kısa, nötr İngilizce.
+
+## Son durum
+
+Her oturumun sonunda bu bölümü güncelle: tarih, yapılan iş, yarım kalan, sıradaki. Eskiyen maddeleri sil; geçmiş git log'da. Bu dosya açık depoda: yalnız CMS işini yaz, siteye özel içerik ve sırları yazma.
+
+**2026-12-10**
+- Son işler Özelleştir seçenekleri (menü kutusu, açık/koyu zemin rengi, kapak ızgarası çerçevesi, bayraklı dil seçici, çerçevesiz Hakkımda portresi).
+- Bu oturum: AGENTS.md haritası yazıldı, `AGENTS.md` ve `CLAUDE.md` depoya eklendi. `69aee64`: kontak baskıda yan yana (story-split) ara metin satırları artık boşluk bırakmıyor, bölüm içi fotoğraflara fazla alt boşluk veren eski kural silindi. Canlıya deploy bekliyor.
+- Açık iş: README yalnız kurulumu anlatıyor; özellik rehberi (docs) hâlâ isteniyor.
