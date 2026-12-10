@@ -3435,4 +3435,13 @@ return [
     'Optimized' => '已优化',
     'e.g.' => '例如：',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => '新展览：墙与面孔 · 12 月 12 日，伊斯坦布尔',
+    'e.g. About Me' => '例如：关于我',
+    'Portrait' => '肖像',
+    'Add New Entry' => '添加新条目',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => '此幻灯片已关联到一件作品集作品。标题和说明在每种语言中都直接来自该作品；某种语言为空时显示主语言的文字。请在作品集编辑器中修改。',
+    'Remove this embedded media from the text?' => '要从正文中移除此嵌入媒体吗？',
+    'Align Left (pairs with adjacent Right block)' => '左对齐（与相邻的右侧区块配对）',
+    'Align Right (pairs with adjacent Left block)' => '右对齐（与相邻的左侧区块配对）',
+    'Flag only (🇬🇧 / 🇹🇷)' => '仅国旗 (🇨🇳 / 🇬🇧)',
+    'First banner starts' => '第一条横幅的起始位置',
 ];

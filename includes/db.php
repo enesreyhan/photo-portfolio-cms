@@ -406,6 +406,15 @@ class DB {
                     $pdo->exec(($is_sqlite ? "INSERT OR IGNORE" : "INSERT IGNORE") . " INTO `settings` (`key_name`, `key_value`) VALUES ('explicit_consent_removed_v1', '1');");
                 }
             } catch (\Throwable $e) {}
+
+            // Proje sayfasındaki açık/koyu düğmesi kaldırıldı (tema yalnız üst menüden): genel, kategori ve sayfa ayarlarını bir kez sil
+            try {
+                $surface_btn_done = $pdo->query("SELECT `key_value` FROM `settings` WHERE `key_name` = 'inner_surface_switcher_removed_v1'")->fetchColumn();
+                if (!$surface_btn_done) {
+                    $pdo->exec("DELETE FROM `settings` WHERE `key_name` = 'inner_show_surface_switcher' OR `key_name` LIKE 'inner_show_surface_switcher@%'");
+                    $pdo->exec(($is_sqlite ? "INSERT OR IGNORE" : "INSERT IGNORE") . " INTO `settings` (`key_name`, `key_value`) VALUES ('inner_surface_switcher_removed_v1', '1');");
+                }
+            } catch (\Throwable $e) {}
         } catch (\Throwable $e) {}
     }
 }

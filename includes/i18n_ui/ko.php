@@ -3435,4 +3435,13 @@ return [
     'Optimized' => '최적화됨',
     'e.g.' => '예:',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => '새 전시: 벽과 얼굴 · 12월 12일, 이스탄불',
+    'e.g. About Me' => '예: 소개',
+    'Portrait' => '인물 사진',
+    'Add New Entry' => '새 항목 추가',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => '이 슬라이드는 포트폴리오 작업에 연결되어 있습니다. 제목과 설명은 모든 언어에서 작업에서 직접 가져오며, 비어 있는 언어에는 기본 언어 텍스트가 표시됩니다. 포트폴리오 편집기에서 수정하세요.',
+    'Remove this embedded media from the text?' => '이 임베드 미디어를 본문에서 제거할까요?',
+    'Align Left (pairs with adjacent Right block)' => '왼쪽 정렬 (옆의 오른쪽 블록과 짝을 이룸)',
+    'Align Right (pairs with adjacent Left block)' => '오른쪽 정렬 (옆의 왼쪽 블록과 짝을 이룸)',
+    'Flag only (🇬🇧 / 🇹🇷)' => '국기만 표시 (🇰🇷 / 🇬🇧)',
+    'First banner starts' => '첫 배너 시작 위치',
 ];

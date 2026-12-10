@@ -3435,4 +3435,13 @@ return [
     'Optimized' => 'Βελτιστοποιημένο',
     'e.g.' => 'π.χ.',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => 'Νέα έκθεση: Τοίχοι και Πρόσωπα · 12 Δεκεμβρίου, Κωνσταντινούπολη',
+    'e.g. About Me' => 'π.χ. Σχετικά με εμένα',
+    'Portrait' => 'Πορτρέτο',
+    'Add New Entry' => 'Προσθήκη νέας καταχώρισης',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'Αυτή η διαφάνεια συνδέεται με ένα έργο του χαρτοφυλακίου. Ο τίτλος και η περιγραφή προέρχονται από το έργο σε κάθε γλώσσα· αν μια γλώσσα είναι κενή, εμφανίζεται το κείμενο της κύριας γλώσσας. Επεξεργαστείτε τα στον επεξεργαστή χαρτοφυλακίου.',
+    'Remove this embedded media from the text?' => 'Να αφαιρεθεί αυτό το ενσωματωμένο πολυμέσο από το κείμενο;',
+    'Align Left (pairs with adjacent Right block)' => 'Στοίχιση αριστερά (ζευγαρώνει με το διπλανό δεξί μπλοκ)',
+    'Align Right (pairs with adjacent Left block)' => 'Στοίχιση δεξιά (ζευγαρώνει με το διπλανό αριστερό μπλοκ)',
+    'Flag only (🇬🇧 / 🇹🇷)' => 'Μόνο σημαία (🇬🇷 / 🇬🇧)',
+    'First banner starts' => 'Το πρώτο banner ξεκινά',
 ];

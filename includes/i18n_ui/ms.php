@@ -3435,4 +3435,13 @@ return [
     'Optimized' => 'Dioptimumkan',
     'e.g.' => 'cth.',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => 'Pameran baharu: Dinding dan Wajah · 12 Disember, Istanbul',
+    'e.g. About Me' => 'cth. Tentang Saya',
+    'Portrait' => 'Potret',
+    'Add New Entry' => 'Tambah Entri Baharu',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'Slaid ini dipautkan kepada karya portfolio. Tajuk dan penerangan datang terus daripada karya dalam setiap bahasa; jika sesuatu bahasa kosong, teks bahasa utama dipaparkan. Suntingnya dalam editor portfolio.',
+    'Remove this embedded media from the text?' => 'Keluarkan media terbenam ini daripada teks?',
+    'Align Left (pairs with adjacent Right block)' => 'Jajar Kiri (berpasangan dengan blok Kanan bersebelahan)',
+    'Align Right (pairs with adjacent Left block)' => 'Jajar Kanan (berpasangan dengan blok Kiri bersebelahan)',
+    'Flag only (🇬🇧 / 🇹🇷)' => 'Bendera Sahaja (🇲🇾 / 🇬🇧)',
+    'First banner starts' => 'Sepanduk pertama bermula',
 ];

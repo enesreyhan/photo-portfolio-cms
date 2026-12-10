@@ -26,6 +26,8 @@ Her oturumun sonunda bu bölümü güncelle: tarih, yapılan iş, yarım kalan, 
 
 **2026-12-11**
 - Son işler Özelleştir seçenekleri (menü kutusu, açık/koyu zemin rengi, kapak ızgarası çerçevesi, bayraklı dil seçici, çerçevesiz Hakkımda portresi).
-- Bu oturum: açık zeminde üç panelli (triptych, `.xt-tp`) kapakta logo koyu fotoğrafın üstünde siyah kalıyordu. "Açık zemin" seçicilerine (`layout_header.php` ve `custom.css`) `.xt-tp` istisnası eklendi, `checkHeaderLuminance` ilk triptych görselini ölçüyor. Deploy bekliyor.
+- Önceki oturum: açık zeminde triptych (`.xt-tp`) kapakta logo beyaz kalsın diye `layout_header.php` ve `custom.css`'e istisna eklendi.
+- Bu oturum: proje sayfasındaki (`page.php`) zemin değiştiricileri kaldırıldı: Sergi Akışı / Kontak Baskı yanındaki açık/koyu düğmesi, klavye ipucu şeridindeki "T Tema" ve T kısayolu. Tema yalnız üst menüden değişiyor (`header_bar_show_surface` ve açılır menüdeki haplar). Özelleştir alanı `inner_show_surface_switcher` silindi; `db.php` kayıtlı genel/kategori/sayfa değerlerini bir kez temizliyor (`inner_surface_switcher_removed_v1`). `design_draft_get()` kayıtlı taslağı yeniden doğruluyor, kaldırılan alanlar yayımlanınca geri yazılmıyor. Eksik 9 çeviri eklendi, `i18n_check` 0 ile çıkıyor. İkisi de deploy bekliyor.
+- Tuzak: bir Özelleştir alanını kaldırırken `db.php`'ye bir kerelik temizlik ekle; ayar `alan@kategori` ve `alan@item-<id>` olarak da saklanıyor.
 - Tuzak: kapakta logo rengini hem CSS'deki `hp-surface-white:not(:has(...))` kuralları hem de JS'deki `is-on-light-bg` belirliyor; foto-üstü yeni bir şablon eklenince ikisine de eklenmeli.
 - Açık iş: README yalnız kurulumu anlatıyor; özellik rehberi (docs) hâlâ isteniyor.

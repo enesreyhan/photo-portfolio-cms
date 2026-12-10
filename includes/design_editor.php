@@ -800,7 +800,6 @@ function design_page_fields(): array {
     ];
     $f['inner_show_back_category'] = ['section' => 'project', 'sub' => 'nav', 'type' => 'toggle', 'default' => '1', 'tr' => 'Listeye dönüş bağlantısı', 'en' => 'Back to list link'];
     $f['inner_show_view_switcher'] = ['section' => 'project', 'sub' => 'nav', 'type' => 'toggle', 'default' => '1', 'tr' => 'Akış / kontak baskı düğmesi', 'en' => 'Stream / contact sheet switch'];
-    $f['inner_show_surface_switcher'] = ['section' => 'project', 'sub' => 'nav', 'type' => 'toggle', 'default' => '1', 'tr' => 'Açık / koyu düğmesi', 'en' => 'Light / dark button'];
     $f['inner_show_right_tracker'] = ['section' => 'project', 'sub' => 'nav', 'type' => 'toggle', 'default' => '1', 'tr' => 'Sağda ilerleme göstergesi', 'en' => 'Progress tracker on the right'];
     $f['inner_show_keyboard_hints'] = ['section' => 'project', 'sub' => 'nav', 'type' => 'toggle', 'default' => '1', 'tr' => 'Klavye ipuçları', 'en' => 'Keyboard hints'];
     $f['inner_show_share_bar'] = ['section' => 'project', 'sub' => 'nav', 'type' => 'toggle', 'default' => '1', 'tr' => 'Paylaşım düğmeleri', 'en' => 'Share buttons'];
@@ -1047,7 +1046,8 @@ function design_draft_get(): ?array {
     if ($raw === '') return null;
     $d = json_decode($raw, true);
     if (!is_array($d) || !isset(site_templates()[$d['theme'] ?? ''])) return null;
-    return ['theme' => (string)$d['theme'], 'opts' => (array)($d['opts'] ?? []), 'values' => (array)($d['values'] ?? []), 'at' => (string)($d['at'] ?? '')];
+    // Kayıtlı taslak yeniden doğrulanır: o arada kaldırılan bir alan yayımlanınca geri yazılmasın
+    return design_draft_clean((string)$d['theme'], (array)($d['opts'] ?? []), (array)($d['values'] ?? [])) + ['at' => (string)($d['at'] ?? '')];
 }
 
 /** Gelen taslağı doğrular: yalnızca temanın kendi seçenekleri ve tanımlı alanlar, geçerli değerlerle */

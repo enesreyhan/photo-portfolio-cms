@@ -3434,4 +3434,13 @@ return [
     'Optimized' => 'Optimiert',
     'e.g.' => 'z. B.',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => 'Neue Ausstellung: Mauern und Gesichter · 12. Dezember, Istanbul',
+    'e.g. About Me' => 'z. B. Über mich',
+    'Portrait' => 'Porträt',
+    'Add New Entry' => 'Neuen Eintrag hinzufügen',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'Diese Folie ist mit einem Portfolio-Werk verknüpft. Titel und Beschreibung stammen in jeder Sprache direkt aus dem Werk; ist eine Sprache leer, wird der Text der Hauptsprache angezeigt. Bearbeiten Sie sie im Portfolio-Editor.',
+    'Remove this embedded media from the text?' => 'Dieses eingebettete Medium aus dem Text entfernen?',
+    'Align Left (pairs with adjacent Right block)' => 'Links ausrichten (bildet ein Paar mit dem benachbarten rechten Block)',
+    'Align Right (pairs with adjacent Left block)' => 'Rechts ausrichten (bildet ein Paar mit dem benachbarten linken Block)',
+    'Flag only (🇬🇧 / 🇹🇷)' => 'Nur Flagge (🇩🇪 / 🇬🇧)',
+    'First banner starts' => 'Erstes Banner beginnt',
 ];
