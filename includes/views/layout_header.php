@@ -1081,8 +1081,8 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header.om-header-bar.om-bg-custom-light,
         /* Durum C: Kapak/Ana Sayfalarda Aydınlık Zemin veya Aydınlık Fotoğraf Üstü */
         html.hp-page.hp-surface-paper:has(#hp-container:is(.hp-tpl-monograph_split, .hp-tpl-museum_passepartout, .hp-tpl-curatorial_grid, .hp-tpl-minimal_index, .hp-fit-contain, .hp-fit-framed)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark),
-        html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark),
-        html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark),
+        html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark),
+        html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark),
         html.hp-page:not(.dark):not(.hp-surface-dark):not([data-surface-theme="dark"]):has(#hp-container.hp-tpl-white_cube_gallery) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark),
         #om-site-header.om-header-bar.om-bg-transparent.is-on-light-bg:not(.om-style-minimal_pill):not(.is-scrolled),
         #om-site-header.om-header-bar.om-bg-transparent.om-scroll-none.is-on-light-bg:not(.om-style-minimal_pill) {
@@ -1097,8 +1097,8 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header.om-header-bar.om-bg-solid_light .logo-symbol-wrap img.logo-light,
         #om-site-header.om-header-bar.om-bg-custom-light .logo-symbol-wrap img.logo-light,
         html.hp-page.hp-surface-paper:has(#hp-container:is(.hp-tpl-monograph_split, .hp-tpl-museum_passepartout, .hp-tpl-curatorial_grid, .hp-tpl-minimal_index, .hp-fit-contain, .hp-fit-framed)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
-        html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
-        html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
+        html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
+        html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
         html.hp-page:not(.dark):not(.hp-surface-dark):not([data-surface-theme="dark"]):has(#hp-container.hp-tpl-white_cube_gallery) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
         #om-site-header.om-header-bar.om-bg-transparent.is-on-light-bg:not(.om-style-minimal_pill):not(.is-scrolled) .logo-symbol-wrap img.logo-light,
         #om-site-header.om-header-bar.om-bg-transparent.om-scroll-none.is-on-light-bg:not(.om-style-minimal_pill) .logo-symbol-wrap img.logo-light {
@@ -1111,8 +1111,8 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header.om-header-bar.om-bg-solid_light .logo-symbol-wrap img.logo-dark,
         #om-site-header.om-header-bar.om-bg-custom-light .logo-symbol-wrap img.logo-dark,
         html.hp-page.hp-surface-paper:has(#hp-container:is(.hp-tpl-monograph_split, .hp-tpl-museum_passepartout, .hp-tpl-curatorial_grid, .hp-tpl-minimal_index, .hp-fit-contain, .hp-fit-framed)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
-        html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
-        html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
+        html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
+        html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
         html.hp-page:not(.dark):not(.hp-surface-dark):not([data-surface-theme="dark"]):has(#hp-container.hp-tpl-white_cube_gallery) #om-site-header.om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
         #om-site-header.om-header-bar.om-bg-transparent.is-on-light-bg:not(.om-style-minimal_pill):not(.is-scrolled) .logo-symbol-wrap img.logo-dark,
         #om-site-header.om-header-bar.om-bg-transparent.om-scroll-none.is-on-light-bg:not(.om-style-minimal_pill) .logo-symbol-wrap img.logo-dark {
@@ -2661,7 +2661,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                 return;
             }
 
-            var activeSlide = document.querySelector('.hp-chapter-slide.active img.mono-chapter-img, .mono-inner-hero img.mono-chapter-img');
+            var activeSlide = document.querySelector('.hp-chapter-slide.active img.mono-chapter-img, .mono-inner-hero img.mono-chapter-img, .xt-tp-img');
             if (!activeSlide) {
                 var isLightPage = root.classList.contains('hp-surface-paper') || root.classList.contains('gallery-paper') || root.classList.contains('light');
                 bar.classList.toggle('is-on-light-bg', isLightPage);
