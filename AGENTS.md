@@ -24,7 +24,8 @@
 
 Her oturumun sonunda bu bölümü güncelle: tarih, yapılan iş, yarım kalan, sıradaki. Eskiyen maddeleri sil; geçmiş git log'da. Bu dosya açık depoda: yalnız CMS işini yaz, siteye özel içerik ve sırları yazma.
 
-**2026-12-10**
+**2026-12-11**
 - Son işler Özelleştir seçenekleri (menü kutusu, açık/koyu zemin rengi, kapak ızgarası çerçevesi, bayraklı dil seçici, çerçevesiz Hakkımda portresi).
-- Bu oturum: AGENTS.md haritası yazıldı, `AGENTS.md` ve `CLAUDE.md` depoya eklendi. `69aee64`: kontak baskıda yan yana (story-split) ara metin satırları artık boşluk bırakmıyor, bölüm içi fotoğraflara fazla alt boşluk veren eski kural silindi. Canlıya deploy bekliyor.
+- Bu oturum: açık zeminde üç panelli (triptych, `.xt-tp`) kapakta logo koyu fotoğrafın üstünde siyah kalıyordu. "Açık zemin" seçicilerine (`layout_header.php` ve `custom.css`) `.xt-tp` istisnası eklendi, `checkHeaderLuminance` ilk triptych görselini ölçüyor. Deploy bekliyor.
+- Tuzak: kapakta logo rengini hem CSS'deki `hp-surface-white:not(:has(...))` kuralları hem de JS'deki `is-on-light-bg` belirliyor; foto-üstü yeni bir şablon eklenince ikisine de eklenmeli.
 - Açık iş: README yalnız kurulumu anlatıyor; özellik rehberi (docs) hâlâ isteniyor.

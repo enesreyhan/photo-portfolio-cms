@@ -7522,7 +7522,7 @@ html.mono-page .logo-symbol-wrap img.logo-light {
 html.hp-page .om-header-bar.is-on-light-bg:not(.om-bg-solid_dark):not(.om-bg-custom-dark):not(.om-bg-gradient):not(.om-bg-glass) .logo-symbol-wrap img.logo-light,
 html.mono-page .om-header-bar.is-on-light-bg:not(.om-bg-solid_dark):not(.om-bg-custom-dark):not(.om-bg-gradient):not(.om-bg-glass) .logo-symbol-wrap img.logo-light,
 html.hp-page.hp-surface-paper:has(#hp-container:is(.hp-tpl-monograph_split, .hp-tpl-museum_passepartout, .hp-tpl-curatorial_grid, .hp-tpl-minimal_index, .hp-tpl-framed_masonry, .hp-tpl-white_cube_gallery, .hp-tpl-story_stream, .hp-fit-contain, .hp-fit-framed)) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
-html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter)) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
+html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light,
 html.hp-page:not(.dark):not(.hp-surface-dark):not([data-surface-theme="dark"]):has(#hp-container.hp-tpl-white_cube_gallery) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-light {
     display: block !important;
     filter: none !important;
@@ -7530,7 +7530,7 @@ html.hp-page:not(.dark):not(.hp-surface-dark):not([data-surface-theme="dark"]):h
 html.hp-page .om-header-bar.is-on-light-bg:not(.om-bg-solid_dark):not(.om-bg-custom-dark):not(.om-bg-gradient):not(.om-bg-glass) .logo-symbol-wrap img.logo-dark,
 html.mono-page .om-header-bar.is-on-light-bg:not(.om-bg-solid_dark):not(.om-bg-custom-dark):not(.om-bg-gradient):not(.om-bg-glass) .logo-symbol-wrap img.logo-dark,
 html.hp-page.hp-surface-paper:has(#hp-container:is(.hp-tpl-monograph_split, .hp-tpl-museum_passepartout, .hp-tpl-curatorial_grid, .hp-tpl-minimal_index, .hp-tpl-framed_masonry, .hp-tpl-white_cube_gallery, .hp-tpl-story_stream, .hp-fit-contain, .hp-fit-framed)) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
-html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter)) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
+html.hp-page.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark,
 html.hp-page:not(.dark):not(.hp-surface-dark):not([data-surface-theme="dark"]):has(#hp-container.hp-tpl-white_cube_gallery) .om-header-bar:not(.om-bg-solid_dark):not(.om-bg-custom-dark) .logo-symbol-wrap img.logo-dark {
     display: none !important;
 }
@@ -8914,16 +8914,16 @@ html[data-surface-theme="white"]:not(.field-map-page) body {
 /* Galeri / Kitap Kağıdı ve Saf Beyaz modunda sol üst amblem logo siyah (logo-light) görünür */
 html.gallery-paper:not(.hp-page):not(.mono-page):not(.field-map-page) .logo-symbol-wrap img.logo-light,
 html.gallery-white:not(.hp-page):not(.mono-page):not(.field-map-page) .logo-symbol-wrap img.logo-light,
-html.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter)) .logo-symbol-wrap img.logo-light,
-html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter)) .logo-symbol-wrap img.logo-light {
+html.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) .logo-symbol-wrap img.logo-light,
+html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) .logo-symbol-wrap img.logo-light {
     display: block !important;
     filter: none !important;
 }
 
 html.gallery-paper:not(.hp-page):not(.mono-page):not(.field-map-page) .logo-symbol-wrap img.logo-dark,
 html.gallery-white:not(.hp-page):not(.mono-page):not(.field-map-page) .logo-symbol-wrap img.logo-dark,
-html.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter)) .logo-symbol-wrap img.logo-dark,
-html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter)) .logo-symbol-wrap img.logo-dark {
+html.hp-surface-white:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) .logo-symbol-wrap img.logo-dark,
+html[data-surface-theme="white"]:not(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) .logo-symbol-wrap img.logo-dark {
     display: none !important;
 }
 
