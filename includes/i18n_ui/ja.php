@@ -3435,4 +3435,13 @@ return [
     'Optimized' => '最適化済み',
     'e.g.' => '例：',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => '新しい展覧会：壁と顔 · 12月12日、イスタンブール',
+    'e.g. About Me' => '例：プロフィール',
+    'Portrait' => 'ポートレート',
+    'Add New Entry' => '新しい項目を追加',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'このスライドはポートフォリオの作品にリンクされています。タイトルと説明は各言語で作品から直接取得され、空の言語ではメイン言語のテキストが表示されます。ポートフォリオエディターで編集してください。',
+    'Remove this embedded media from the text?' => 'この埋め込みメディアをテキストから削除しますか？',
+    'Align Left (pairs with adjacent Right block)' => '左揃え（隣の右ブロックと組になります）',
+    'Align Right (pairs with adjacent Left block)' => '右揃え（隣の左ブロックと組になります）',
+    'Flag only (🇬🇧 / 🇹🇷)' => '国旗のみ (🇯🇵 / 🇬🇧)',
+    'First banner starts' => '最初のバナーの開始位置',
 ];

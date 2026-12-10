@@ -8091,6 +8091,7 @@ a.mono-back-category:hover {
 
 /* Sergi Akışı vs Kontak Baskı (Contact Sheet) Görünüm Seçici */
 .mono-view-bar {
+    display: flex !important;
     margin-bottom: 1.8rem !important;
 }
 
@@ -8798,19 +8799,9 @@ html.mono-inner-page #scroll-to-top {
 }
 
 /* ==========================================================================
-   5. KÜRATÖRYEL ZEMİN SEÇENEĞİ: KARANLIK ODA (SİYAH) vs. KİTAP KAĞIDI / GALERİ (#f2f0eb)
-   Varsayılan: Siyah (Karanlık Oda). İsteyen izleyici tek tıkla sıcak açık gri
-   "Kitap Kağıdı / Galeri" (html.gallery-paper) moduna geçebilir.
+   5. ZEMİN TEMASI: KARANLIK ODA (SİYAH), SAF BEYAZ, KİTAP KAĞIDI (#f2f0eb)
+   Varsayılan siyah. Ziyaretçi zemini yalnız üst menüdeki tema seçiciyle değiştirir.
    ========================================================================== */
-
-/* Görünüm ve Zemin Seçici Yan Yana Hizalama (.mono-view-bar) */
-.mono-view-bar {
-    display: flex !important;
-    flex-wrap: wrap !important;
-    align-items: center !important;
-    gap: 10px !important;
-    margin-bottom: 1.8rem !important;
-}
 
 /* Sarı Açılır Menü İçindeki Zemin Seçici Satırı (.hidokmeh-theme-row) */
 .hidokmeh-theme-row {
@@ -9227,7 +9218,7 @@ html.gallery-paper .mono-spread-visual p {
     color: #57554f !important;
 }
 
-/* 2. Görünüm & Zemin Seçici Haplar (.mono-view-switcher) */
+/* 2. Görünüm Seçici Haplar (.mono-view-switcher) */
 html.gallery-paper .mono-view-switcher {
     background: #e5e2da !important;
     border-color: rgba(20, 20, 18, 0.12) !important;
@@ -9866,10 +9857,7 @@ html.mono-inner-page .mono-inner-wrapper.inner-opening-centered_museum .mono-exh
     align-items: center !important;
 }
 .mono-inner-wrapper.inner-opening-centered_museum .mono-view-bar {
-    display: flex !important;
     justify-content: center !important;
-    flex-wrap: wrap !important;
-    gap: 8px !important;
 }
 .mono-inner-wrapper.inner-opening-centered_museum:not(.inner-intro-cols-2) .project-lead-narrative {
     max-width: 780px !important;

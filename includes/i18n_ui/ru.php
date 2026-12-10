@@ -3435,4 +3435,13 @@ return [
     'Optimized' => 'Оптимизировано',
     'e.g.' => 'напр.',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => 'Новая выставка: Стены и лица · 12 декабря, Стамбул',
+    'e.g. About Me' => 'напр. Обо мне',
+    'Portrait' => 'Портрет',
+    'Add New Entry' => 'Добавить запись',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'Этот слайд связан с работой в портфолио. Заголовок и описание на каждом языке берутся из работы; если для языка они пусты, показывается текст основного языка. Изменить их можно в редакторе портфолио.',
+    'Remove this embedded media from the text?' => 'Удалить этот встроенный медиафайл из текста?',
+    'Align Left (pairs with adjacent Right block)' => 'По левому краю (в паре с соседним правым блоком)',
+    'Align Right (pairs with adjacent Left block)' => 'По правому краю (в паре с соседним левым блоком)',
+    'Flag only (🇬🇧 / 🇹🇷)' => 'Только флаг (🇷🇺 / 🇬🇧)',
+    'First banner starts' => 'Первый баннер начинается',
 ];

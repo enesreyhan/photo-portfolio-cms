@@ -136,7 +136,6 @@ $inner_contact_sheet_cols   = max(3, min(6, (int)get_setting('inner_contact_shee
 $inner_caption_style        = get_setting('inner_caption_style', 'below_left');
 
 $inner_show_view_switcher   = (get_setting('inner_show_view_switcher', '1') === '1');
-$inner_show_surface_switcher= (get_setting('inner_show_surface_switcher', '1') === '1');
 $inner_show_frame_badges    = (get_setting('inner_show_frame_badges', '1') === '1');
 $inner_badge_position       = get_setting('inner_badge_position', 'bottom_right');
 $inner_show_right_tracker   = (get_setting('inner_show_right_tracker', '1') === '1');
@@ -232,10 +231,9 @@ $wrapper_style_vars = sprintf(
                             <h1 class="mono-story-title"><?= e($page_title) ?></h1>
                         </div>
 
-                        <?php if ($inner_show_view_switcher || $inner_show_surface_switcher): ?>
-                        <!-- Görünüm & Zemin Değiştirici: (Sergi Akışı / Kontak Baskı) + (Karanlık Oda / Kitap Kağıdı) -->
+                        <?php if ($inner_show_view_switcher): ?>
+                        <!-- Görünüm Değiştirici: Sergi Akışı / Kontak Baskı -->
                         <div class="mono-view-bar" id="mono-view-bar">
-                            <?php if ($inner_show_view_switcher): ?>
                             <div class="mono-view-switcher" role="tablist" aria-label="<?= site_t('Görünüm Modu', 'View Mode') ?>">
                                 <button type="button" class="mono-view-btn <?= $inner_default_view !== 'grid' ? 'active' : '' ?>" data-view="stream" id="btn-view-stream">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="1"/></svg>
@@ -247,18 +245,6 @@ $wrapper_style_vars = sprintf(
                                     <span class="mono-view-count" id="project-photo-count"></span>
                                 </button>
                             </div>
-                            <?php endif; ?>
-
-                            <?php if ($inner_show_surface_switcher): ?>
-                            <div class="mono-view-switcher mono-surface-switcher" role="group" aria-label="<?= site_t('Tema Modu', 'Theme Mode') ?>">
-                                <button type="button" class="mono-view-btn active" data-surface-btn="dark" onclick="window.setSurfaceTheme && window.setSurfaceTheme('dark')" title="<?= site_t('Karanlık Mod', 'Dark Mode') ?>" aria-label="<?= site_t('Karanlık Mod', 'Dark Mode') ?>">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
-                                </button>
-                                <button type="button" class="mono-view-btn" data-surface-btn="white" onclick="window.setSurfaceTheme && window.setSurfaceTheme('white')" title="<?= site_t('Saf Beyaz Mod', 'Pure White Mode') ?>" aria-label="<?= site_t('Saf Beyaz Mod', 'Pure White Mode') ?>">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                                </button>
-                            </div>
-                            <?php endif; ?>
                         </div>
                         <?php endif; ?>
 
@@ -311,10 +297,6 @@ $wrapper_style_vars = sprintf(
                         <span class="curator-hint-sep">•</span>
                         <button type="button" class="curator-hint-action-btn" onclick="window.toggleContactSheet && window.toggleContactSheet()" title="<?= site_t('Kontak Baskı Görünümü', 'Contact Sheet View') ?>">
                             <kbd>G</kbd> <?= site_t('İndeks', 'Index') ?>
-                        </button>
-                        <span class="curator-hint-sep">•</span>
-                        <button type="button" class="curator-hint-action-btn" onclick="window.toggleSurfaceTheme && window.toggleSurfaceTheme()" title="<?= site_t('Karanlık / Aydınlık Tema', 'Dark / Light Theme') ?>">
-                            <kbd>T</kbd> <?= site_t('Tema', 'Theme') ?>
                         </button>
                         <span class="curator-hint-sep">•</span>
                         <button type="button" class="curator-hint-action-btn" onclick="window.print()" title="<?= site_t('PDF Basın Kiti İndir', 'Download PDF Press Kit') ?>">
@@ -730,9 +712,6 @@ document.querySelectorAll('.inner-stream-essay_rhythm .project-gallery-content f
         } else if (e.key === 'g' || e.key === 'G') {
             e.preventDefault();
             if (typeof window.toggleContactSheet === 'function') window.toggleContactSheet();
-        } else if (e.key === 't' || e.key === 'T') {
-            e.preventDefault();
-            if (typeof window.toggleSurfaceTheme === 'function') window.toggleSurfaceTheme();
         } else if (e.key === 'p' || e.key === 'P') {
             e.preventDefault();
             window.print();

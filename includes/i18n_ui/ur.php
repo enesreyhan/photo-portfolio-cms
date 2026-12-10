@@ -3435,4 +3435,13 @@ return [
     'Optimized' => 'بہتر بنایا گیا',
     'e.g.' => 'مثلاً',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => 'نئی نمائش: دیواریں اور چہرے · 12 دسمبر، استنبول',
+    'e.g. About Me' => 'مثلاً: میرے بارے میں',
+    'Portrait' => 'پورٹریٹ',
+    'Add New Entry' => 'نیا اندراج شامل کریں',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'یہ سلائیڈ پورٹ فولیو کے ایک کام سے منسلک ہے۔ عنوان اور تفصیل ہر زبان میں براہِ راست اسی کام سے آتے ہیں؛ اگر کسی زبان میں خالی ہوں تو مرکزی زبان کا متن دکھایا جاتا ہے۔ انہیں پورٹ فولیو ایڈیٹر میں تبدیل کریں۔',
+    'Remove this embedded media from the text?' => 'کیا یہ ایمبیڈ شدہ میڈیا متن سے ہٹا دیا جائے؟',
+    'Align Left (pairs with adjacent Right block)' => 'بائیں سیدھ (ساتھ والے دائیں بلاک کے ساتھ جوڑا بناتا ہے)',
+    'Align Right (pairs with adjacent Left block)' => 'دائیں سیدھ (ساتھ والے بائیں بلاک کے ساتھ جوڑا بناتا ہے)',
+    'Flag only (🇬🇧 / 🇹🇷)' => 'صرف جھنڈا (🇵🇰 / 🇬🇧)',
+    'First banner starts' => 'پہلا بینر شروع ہوتا ہے',
 ];

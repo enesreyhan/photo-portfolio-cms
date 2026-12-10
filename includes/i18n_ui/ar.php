@@ -3435,4 +3435,13 @@ return [
     'Optimized' => 'محسّن',
     'e.g.' => 'مثال:',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => 'معرض جديد: جدران ووجوه · 12 ديسمبر، إسطنبول',
+    'e.g. About Me' => 'مثال: نبذة عني',
+    'Portrait' => 'صورة شخصية',
+    'Add New Entry' => 'إضافة بند جديد',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'هذه الشريحة مرتبطة بعمل في معرض الأعمال. يأتي العنوان والوصف من العمل في كل لغة؛ وإذا كانت لغة ما فارغة يُعرض نص اللغة الرئيسية. عدّلهما في محرر معرض الأعمال.',
+    'Remove this embedded media from the text?' => 'هل تريد إزالة هذه الوسائط المضمّنة من النص؟',
+    'Align Left (pairs with adjacent Right block)' => 'محاذاة لليسار (تقترن بالكتلة اليمنى المجاورة)',
+    'Align Right (pairs with adjacent Left block)' => 'محاذاة لليمين (تقترن بالكتلة اليسرى المجاورة)',
+    'Flag only (🇬🇧 / 🇹🇷)' => 'العلم فقط (🇸🇦 / 🇬🇧)',
+    'First banner starts' => 'بداية اللافتة الأولى',
 ];

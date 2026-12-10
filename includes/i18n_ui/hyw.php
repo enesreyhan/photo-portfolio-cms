@@ -3432,4 +3432,13 @@ return [
     'Optimized' => 'Լաւարկուած',
     'e.g.' => 'օր.՝',
     'New exhibition: Walls and Faces · 12 December, Istanbul' => 'Նոր ցուցահանդէս. Պատեր եւ դէմքեր · դեկտեմբեր 12, Պոլիս',
+    'e.g. About Me' => 'օր.՝ Իմ մասին',
+    'Portrait' => 'Դիմանկար',
+    'Add New Entry' => 'Աւելցնել նոր կէտ',
+    'This slide is linked to a portfolio work. Title and description come from the work in every language; if a language is empty, the main language text is shown. Edit them in the portfolio editor.' => 'Այս սահիկը կապուած է պորտֆոլիոյի գործի մը հետ։ Խորագիրն ու նկարագրութիւնը իւրաքանչիւր լեզուով կու գան գործէն. եթէ լեզու մը պարապ է, հիմնական լեզուին բնագիրը կը ցուցադրուի։ Խմբագրեցէք զանոնք պորտֆոլիոյի խմբագրիչին մէջ։',
+    'Remove this embedded media from the text?' => 'Հեռացնե՞լ այս ներդրուած մեդիան բնագիրէն։',
+    'Align Left (pairs with adjacent Right block)' => 'Հաւասարեցնել ձախ (զոյգ կը կազմէ քովի աջ բլոկին հետ)',
+    'Align Right (pairs with adjacent Left block)' => 'Հաւասարեցնել աջ (զոյգ կը կազմէ քովի ձախ բլոկին հետ)',
+    'Flag only (🇬🇧 / 🇹🇷)' => 'Միայն դրօշ (🇬🇧 / 🇹🇷)',
+    'First banner starts' => 'Առաջին ազդագօտին կը սկսի',
 ];
