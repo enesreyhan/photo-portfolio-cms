@@ -8234,14 +8234,6 @@ figure.photo-figure {
     color: rgba(0, 0, 0, 0.4) !important;
 }
 
-/* Sergi Akışında Fotoğraflar Arası Ferah Galeri Boşluğu */
-html.mono-inner-page .project-gallery-content > figure.photo-figure,
-html.mono-inner-page .project-gallery-content > .photo-row,
-html.mono-inner-page .project-gallery-content .project-chapter > figure.photo-figure,
-html.mono-inner-page .project-gallery-content .project-chapter > .photo-row {
-    margin-bottom: 4.2rem !important;
-}
-
 /* ── SAĞ SABİT MONOGRAFİ KADRAJ İZLEYİCİ (aside.mono-frame-tracker) ── */
 .mono-frame-tracker {
     position: fixed !important;
@@ -8360,7 +8352,9 @@ html.mono-inner-page .project-gallery-content .project-chapter > .photo-row {
 
 .mono-inner-wrapper.is-contact-sheet .project-gallery-content .photo-row,
 .mono-inner-wrapper.is-contact-sheet .project-gallery-content .project-chapter,
-.mono-inner-wrapper.is-contact-sheet .project-gallery-content .photo-grid {
+.mono-inner-wrapper.is-contact-sheet .project-gallery-content .photo-grid,
+.mono-inner-wrapper.is-contact-sheet .project-gallery-content .story-split-row,
+.mono-inner-wrapper.is-contact-sheet .project-gallery-content .story-split-col {
     display: contents !important;
 }
 
@@ -8378,6 +8372,7 @@ html.mono-inner-page .project-gallery-content .project-chapter > .photo-row {
 
 .mono-inner-wrapper.is-contact-sheet .project-gallery-content figure.photo-figure,
 .mono-inner-wrapper.is-contact-sheet .project-gallery-content figure.photo-figure.is-portrait {
+    grid-column: auto !important; /* sola/sağa hizalı fotoğraflar tam satır kaplamasın */
     margin: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
