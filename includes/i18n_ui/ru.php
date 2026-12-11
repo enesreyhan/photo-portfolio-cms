@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'По правому краю (в паре с соседним левым блоком)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'Только флаг (🇷🇺 / 🇬🇧)',
     'First banner starts' => 'Первый баннер начинается',
+    'Choose language' => 'Выбрать язык',
+    'Search languages…' => 'Найти язык…',
+    'No results' => 'Ничего не найдено',
+    'Dropdown (🌐 ⌄, with search)' => 'Выпадающий список (🌐 ⌄, с поиском)',
 ];

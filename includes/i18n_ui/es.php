@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'Alinear a la derecha (se empareja con el bloque izquierdo contiguo)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'Solo bandera (🇪🇸 / 🇬🇧)',
     'First banner starts' => 'El primer banner empieza',
+    'Choose language' => 'Elegir idioma',
+    'Search languages…' => 'Buscar idioma…',
+    'No results' => 'Sin resultados',
+    'Dropdown (🌐 ⌄, with search)' => 'Lista desplegable (🌐 ⌄, con búsqueda)',
 ];

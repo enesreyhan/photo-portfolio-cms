@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => '오른쪽 정렬 (옆의 왼쪽 블록과 짝을 이룸)',
     'Flag only (🇬🇧 / 🇹🇷)' => '국기만 표시 (🇰🇷 / 🇬🇧)',
     'First banner starts' => '첫 배너 시작 위치',
+    'Choose language' => '언어 선택',
+    'Search languages…' => '언어 검색…',
+    'No results' => '결과 없음',
+    'Dropdown (🌐 ⌄, with search)' => '드롭다운 (🌐 ⌄, 검색 포함)',
 ];

@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => '右对齐（与相邻的左侧区块配对）',
     'Flag only (🇬🇧 / 🇹🇷)' => '仅国旗 (🇨🇳 / 🇬🇧)',
     'First banner starts' => '第一条横幅的起始位置',
+    'Choose language' => '选择语言',
+    'Search languages…' => '搜索语言…',
+    'No results' => '无结果',
+    'Dropdown (🌐 ⌄, with search)' => '下拉列表 (🌐 ⌄，可搜索)',
 ];

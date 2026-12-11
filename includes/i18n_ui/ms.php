@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'Jajar Kanan (berpasangan dengan blok Kiri bersebelahan)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'Bendera Sahaja (🇲🇾 / 🇬🇧)',
     'First banner starts' => 'Sepanduk pertama bermula',
+    'Choose language' => 'Pilih bahasa',
+    'Search languages…' => 'Cari bahasa…',
+    'No results' => 'Tiada hasil',
+    'Dropdown (🌐 ⌄, with search)' => 'Senarai juntai bawah (🌐 ⌄, dengan carian)',
 ];

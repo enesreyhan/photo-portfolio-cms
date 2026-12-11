@@ -7895,6 +7895,158 @@ a.hidokmeh-lang-link:not(.is-active):hover,
     font-size: 10px !important;
 }
 
+/* Dil seçici: açılır liste (Diller › görünüm biçimi = Açılır Liste). Renkler sitenin açık / koyu zeminine uyar; fotoğraf üstündeki (tam görsel) sayfalarda hep koyu. */
+.om-lang-dd {
+    --dd-bg: #ffffff;
+    --dd-fg: #161616;
+    --dd-line: rgba(0, 0, 0, 0.1);
+    --dd-hover: rgba(0, 0, 0, 0.05);
+    --dd-active: rgba(0, 0, 0, 0.09);
+    position: relative;
+    display: inline-flex;
+    font-family: var(--text-font);
+}
+html:is(.dark, .hp-surface-dark, [data-surface-theme="dark"], .full-image-page) .om-lang-dd {
+    --dd-bg: #232323;
+    --dd-fg: #f2f2f2;
+    --dd-line: rgba(255, 255, 255, 0.1);
+    --dd-hover: rgba(255, 255, 255, 0.06);
+    --dd-active: rgba(255, 255, 255, 0.13);
+}
+.om-lang-dd [hidden] {
+    display: none !important;
+}
+.om-lang-dd-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    height: 28px;
+    margin: 0;
+    padding: 0 6px 0 7px;
+    border: 1px solid var(--om-border-col, currentColor);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--om-fg, currentColor);
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.om-lang-dd-btn:hover,
+.om-lang-dd.is-open .om-lang-dd-btn {
+    border-color: var(--om-accent);
+    color: var(--om-accent);
+}
+.om-lang-dd-chev {
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+}
+.om-lang-dd.is-open .om-lang-dd-chev {
+    transform: rotate(180deg);
+}
+.om-lang-dd-panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 10001;
+    width: max-content;
+    min-width: 160px;
+    max-width: calc(100vw - 24px);
+    padding: 0 0 6px;
+    overflow: hidden;
+    background: var(--dd-bg);
+    color: var(--dd-fg);
+    border: 1px solid var(--dd-line);
+    border-radius: 12px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+    text-align: start;
+}
+/* Dikey menüde araçlar en altta: liste yukarı açılır */
+#om-site-header:is(.om-style-vertical_left, .om-style-vertical_right) .om-lang-dd-panel {
+    top: auto;
+    bottom: calc(100% + 10px);
+}
+#om-site-header.om-style-vertical_left .om-lang-dd-panel {
+    right: auto;
+    left: 0;
+}
+.om-lang-dd-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--dd-line);
+    color: var(--dd-fg);
+    cursor: text;
+}
+.om-lang-dd-search svg {
+    flex: none;
+    opacity: 0.55;
+}
+.om-lang-dd-search input {
+    flex: 1;
+    width: 13em; /* liste içeriğe göre daralır; uzun çevirili yer tutucu ("Rechercher une langue…") kesilmesin */
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    box-shadow: none;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+.om-lang-dd-search input::placeholder {
+    color: inherit;
+    opacity: 0.5;
+}
+.om-lang-dd-list {
+    list-style: none;
+    margin: 0;
+    padding: 6px 6px 0;
+    max-height: min(320px, 60vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.om-lang-dd-list li {
+    margin: 0;
+    padding: 0;
+}
+a.om-lang-dd-item {
+    display: block;
+    padding: 8px 12px;
+    border: 0 !important;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--dd-fg) !important;
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none !important;
+    opacity: 0.78;
+}
+a.om-lang-dd-item:hover,
+a.om-lang-dd-item:focus-visible {
+    background: var(--dd-hover);
+    opacity: 1;
+}
+a.om-lang-dd-item:focus-visible {
+    outline: 2px solid var(--om-accent, currentColor);
+    outline-offset: -2px;
+}
+a.om-lang-dd-item.is-active {
+    background: var(--dd-active);
+    opacity: 1;
+    font-weight: 600;
+}
+.om-lang-dd-empty {
+    margin: 0;
+    padding: 12px 18px 6px;
+    font-size: 13px;
+    opacity: 0.55;
+}
+
 /* Sosyal Medya İkonları (Hover'da renk değişmez, kaybolmaz) */
 .hidokmeh-social-group {
     display: inline-flex !important;

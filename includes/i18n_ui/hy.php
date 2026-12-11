@@ -3442,4 +3442,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'Հավասարեցնել աջ (զույգ է կազմում կողքի ձախ բլոկի հետ)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'Միայն դրոշ (🇬🇧 / 🇹🇷)',
     'First banner starts' => 'Առաջին բաները սկսվում է',
+    'Choose language' => 'Ընտրել լեզուն',
+    'Search languages…' => 'Որոնել լեզու…',
+    'No results' => 'Արդյունքներ չկան',
+    'Dropdown (🌐 ⌄, with search)' => 'Բացվող ցանկ (🌐 ⌄, որոնմամբ)',
 ];

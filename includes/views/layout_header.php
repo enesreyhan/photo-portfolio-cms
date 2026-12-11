@@ -515,6 +515,41 @@ if (get_setting('announce_enabled', '0') === '1' && $ann_text !== '' && ($ann_un
 </aside>
 <?php endif; ?>
 <?php
+function lang_switch_url(string $code, string $en_path, string $tr_path): string {
+    return $GLOBALS['er_alternate_urls'][$code] ?? ($code === 'tr' ? url($tr_path) : ($code === 'en' ? url($en_path) : url($code . '/')));
+}
+
+/** Dil seçici "Açılır liste" biçimi (lang_switcher_format = dropdown): küre düğmesi, arama, yerel adlarla liste. */
+function render_lang_dropdown(array $langs, string $lang, string $en_path, string $tr_path): void {
+    $label = site_t('Dil seçin', 'Choose language');
+    ?>
+    <div class="om-lang-dd" data-lang-dd>
+        <button type="button" class="om-lang-dd-btn" aria-expanded="false" aria-label="<?= e($label) ?>" title="<?= e($label) ?>">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            <svg class="om-lang-dd-chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="om-lang-dd-panel" hidden>
+            <?php if (count($langs) > 5): // shortcut: arama yalnız uzun listede; kısa listede gereksiz ?>
+            <label class="om-lang-dd-search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" placeholder="<?= e(site_t('Dil ara…', 'Search languages…')) ?>" aria-label="<?= e(site_t('Dil ara…', 'Search languages…')) ?>" autocomplete="off" spellcheck="false">
+            </label>
+            <?php endif; ?>
+            <ul class="om-lang-dd-list">
+                <?php foreach ($langs as $l):
+                    $code = (string)$l['code'];
+                    $name = $l['name_native'] ?: strtoupper($code);
+                    $keys = implode(' ', array_unique([$name, $code, get_localized_language_name($code, $lang), get_localized_language_name($code, 'en')]));
+                ?>
+                <li><a href="<?= e(lang_switch_url($code, $en_path, $tr_path)) ?>" class="om-lang-dd-item<?= $lang === $code ? ' is-active' : '' ?>"<?= $lang === $code ? ' aria-current="true"' : '' ?> lang="<?= e($code) ?>" data-k="<?= e($keys) ?>" onclick="sessionStorage.setItem('lang-chosen',<?= e(json_encode($code)) ?>)"><?= e($name) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+            <p class="om-lang-dd-empty" hidden><?= e(site_t('Sonuç yok', 'No results')) ?></p>
+        </div>
+    </div>
+    <?php
+}
+
 function render_site_navigation(string $lang, string $en_path, string $tr_path, string $instagram_url): void {
     $is_tr = ($lang === 'tr');
     $lang_info = get_language_info($lang);
@@ -837,11 +872,13 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                         $hide_if_single = (get_setting('hide_switcher_if_single_lang', '1') === '1');
                         $sw_format = get_setting('lang_switcher_format', 'code');
                         $can_show_lang_sw = !(count($nav_active_langs) <= 1 && $hide_if_single);
-                        if ($is_horiz_mode && $h_bar_show_lang && $can_show_lang_sw): ?>
+                        if ($is_horiz_mode && $h_bar_show_lang && $can_show_lang_sw && $sw_format === 'dropdown'):
+                            render_lang_dropdown($nav_active_langs, $lang, $en_path, $tr_path);
+                        elseif ($is_horiz_mode && $h_bar_show_lang && $can_show_lang_sw): ?>
                             <div class="om-bar-lang-switch">
                                 <?php foreach ($nav_active_langs as $l_idx => $nl):
                                     $nl_code = $nl['code'];
-                                    $nl_url = $GLOBALS['er_alternate_urls'][$nl_code] ?? ($nl_code === 'tr' ? url($tr_path) : ($nl_code === 'en' ? url($en_path) : url($nl_code . '/')));
+                                    $nl_url = lang_switch_url($nl_code, $en_path, $tr_path);
                                     $nl_label = lang_switcher_code($nl); $nl_html = null;
                                     if ($sw_format === 'flag') {
                                         $nl_html = lang_flag_html($nl) ?: e($nl_label);
@@ -2080,6 +2117,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                 display: none !important;
             }
             #om-site-header:not(.om-style-vertical_left):not(.om-style-vertical_right) .om-horiz-tools .om-bar-lang-switch,
+            #om-site-header:not(.om-style-vertical_left):not(.om-style-vertical_right) .om-horiz-tools .om-lang-dd,
             #om-site-header:not(.om-style-vertical_left):not(.om-style-vertical_right) .om-horiz-tools .om-bar-socials,
             #om-site-header:not(.om-style-vertical_left):not(.om-style-vertical_right) .om-horiz-tools .om-bar-cta-btn {
                 display: none !important;
@@ -2376,7 +2414,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                     <span class="hidokmeh-lang-label"><?= site_t('Dil', 'Lang') ?></span>
                     <?php foreach ($drawer_active_langs as $d_idx => $dl):
                         $dl_code = $dl['code'];
-                        $dl_url = $GLOBALS['er_alternate_urls'][$dl_code] ?? ($dl_code === 'tr' ? url($tr_path) : ($dl_code === 'en' ? url($en_path) : url($dl_code . '/')));
+                        $dl_url = lang_switch_url($dl_code, $en_path, $tr_path);
                         $dl_label = lang_switcher_code($dl); $dl_html = null;
                         if ($drawer_sw_fmt === 'flag') {
                             $dl_html = lang_flag_html($dl) ?: e($dl_label);
@@ -2500,6 +2538,46 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                 });
             });
         }
+
+        // Dil seçici açılır listesi: aç/kapa, arama (büyük-küçük harf ve aksan duyarsız), ok tuşları, Esc
+        document.querySelectorAll('[data-lang-dd]').forEach(function(dd) {
+            var btn = dd.querySelector('.om-lang-dd-btn'), panel = dd.querySelector('.om-lang-dd-panel');
+            var input = dd.querySelector('input'), empty = dd.querySelector('.om-lang-dd-empty');
+            var items = Array.prototype.slice.call(dd.querySelectorAll('.om-lang-dd-item'));
+            var fold = function(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+            var keys = items.map(function(a) { return fold(a.getAttribute('data-k')); });
+            var setOpen = function(open, refocus, byKey) {
+                panel.hidden = !open;
+                dd.classList.toggle('is-open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) {
+                    // Klavyeyle açınca arama kutusu ya da etkin dil; fareyle açınca yalnız arama kutusu (dokunmatikte klavye açılmasın)
+                    var first = byKey ? (input || dd.querySelector('.om-lang-dd-item.is-active') || items[0])
+                        : (input && window.matchMedia('(hover: hover)').matches ? input : null);
+                    if (first) first.focus();
+                } else if (refocus) btn.focus();
+            };
+            // detail 0: düğme Enter / Boşluk ile tıklandı
+            btn.addEventListener('click', function(e) { e.stopPropagation(); setOpen(panel.hidden, false, e.detail === 0); });
+            document.addEventListener('click', function(e) { if (!panel.hidden && !dd.contains(e.target)) setOpen(false); });
+            if (input) input.addEventListener('input', function() {
+                var q = fold(input.value.trim()), shown = 0;
+                items.forEach(function(a, i) { var hit = keys[i].indexOf(q) !== -1; a.parentNode.hidden = !hit; shown += hit; });
+                empty.hidden = shown > 0;
+            });
+            dd.addEventListener('keydown', function(e) {
+                if (panel.hidden) return;
+                if (e.key === 'Escape') { e.stopPropagation(); setOpen(false, true); return; }
+                var list = items.filter(function(a) { return !a.parentNode.hidden; });
+                if (!list.length) return;
+                if (e.key === 'Enter' && e.target === input) { e.preventDefault(); list[0].click(); return; }
+                if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+                e.preventDefault();
+                var i = list.indexOf(document.activeElement);
+                var next = e.key === 'ArrowDown' ? list[Math.min(i + 1, list.length - 1)] : (i > 0 ? list[i - 1] : (input || list[0]));
+                next.focus();
+            });
+        });
 
         document.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {

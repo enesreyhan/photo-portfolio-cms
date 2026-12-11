@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'دائیں سیدھ (ساتھ والے بائیں بلاک کے ساتھ جوڑا بناتا ہے)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'صرف جھنڈا (🇵🇰 / 🇬🇧)',
     'First banner starts' => 'پہلا بینر شروع ہوتا ہے',
+    'Choose language' => 'زبان منتخب کریں',
+    'Search languages…' => 'زبان تلاش کریں…',
+    'No results' => 'کوئی نتیجہ نہیں',
+    'Dropdown (🌐 ⌄, with search)' => 'ڈراپ ڈاؤن فہرست (🌐 ⌄، تلاش کے ساتھ)',
 ];

@@ -3443,4 +3443,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'Rechts ausrichten (bildet ein Paar mit dem benachbarten linken Block)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'Nur Flagge (🇩🇪 / 🇬🇧)',
     'First banner starts' => 'Erstes Banner beginnt',
+    'Choose language' => 'Sprache wählen',
+    'Search languages…' => 'Sprache suchen…',
+    'No results' => 'Keine Ergebnisse',
+    'Dropdown (🌐 ⌄, with search)' => 'Aufklappliste (🌐 ⌄, mit Suche)',
 ];

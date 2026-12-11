@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'محاذاة لليمين (تقترن بالكتلة اليسرى المجاورة)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'العلم فقط (🇸🇦 / 🇬🇧)',
     'First banner starts' => 'بداية اللافتة الأولى',
+    'Choose language' => 'اختر اللغة',
+    'Search languages…' => 'ابحث عن لغة…',
+    'No results' => 'لا توجد نتائج',
+    'Dropdown (🌐 ⌄, with search)' => 'قائمة منسدلة (🌐 ⌄، مع بحث)',
 ];
