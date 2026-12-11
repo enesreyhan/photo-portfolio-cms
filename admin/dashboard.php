@@ -158,7 +158,6 @@ a.kpi-card { text-decoration: none; color: inherit; }
 /* Okunmamış mesaj varsa etiketin önünde nokta */
 a.kpi-card.is-alert .kpi-meta-label { display: flex; align-items: center; gap: 8px; color: var(--text-main); }
 a.kpi-card.is-alert .kpi-meta-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
-.kpi-sub { font-size: 12px; font-weight: 400; color: var(--text-muted); font-family: var(--font-body); white-space: nowrap; }
 .dash-list { display: flex; flex-direction: column; }
 .dash-list-item {
     display: flex; align-items: center; gap: 12px;
@@ -184,11 +183,6 @@ a.kpi-card.is-alert .kpi-meta-label::before { content: ""; width: 6px; height: 6
 .dash-work-badge { position: absolute; top: 8px; left: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; line-height: 16px; padding: 0 4px; border-radius: 4px; background: rgba(17, 24, 39, 0.78); color: #fff; }
 .dash-work .dash-list-title { margin-top: 8px; }
 /* Durum: nokta + sade metin */
-.status-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
-.status-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text-light); flex-shrink: 0; }
-.status-pill.is-on::before { background: var(--success); }
-.status-pill.is-warn { color: var(--warning-text); }
-.status-pill.is-warn::before { background: var(--warning); }
 </style>
 
 <div class="page-header-wrap">

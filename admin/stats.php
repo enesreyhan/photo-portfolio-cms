@@ -392,12 +392,11 @@ require __DIR__ . '/includes/header.php';
 .stats-table th {
     text-align: left;
     padding: 8px 10px;
-    color: var(--text-sub);
-    font-weight: 600;
+    color: var(--text-muted);
+    font-weight: 500;
     border-bottom: 1px solid var(--border-color);
-    text-transform: uppercase;
     font-size: 12px;
-    letter-spacing: 0.05em;
+    line-height: 16px;
 }
 .stats-table td {
     padding: 10px;
@@ -564,7 +563,7 @@ require __DIR__ . '/includes/header.php';
         <div style="display:flex; align-items:center; gap:12px; font-size:12px; color:var(--text-sub);">
             <span><?= e(__a('Son Senkron', 'Last Synced')) ?>: <strong><?= e($data['cached_at_fmt']) ?></strong></span>
             <?php if (!$isLive): ?>
-                <button type="button" class="btn btn-secondary btn-sm" style="padding:3px 8px; font-size:12px;" onclick="openConfigModal()"><?= e(__a('Google\'a Bağlan →', 'Connect Google →')) ?></button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openConfigModal()"><?= e(__a('Google\'a Bağlan →', 'Connect Google →')) ?></button>
             <?php endif; ?>
         </div>
     </div>
@@ -777,7 +776,7 @@ require __DIR__ . '/includes/header.php';
                     <thead>
                         <tr>
                             <th style="width:30px;">#</th>
-                            <th><?= e(__a('Portfolyo / Sayfa', 'Portfolio / Page')) ?></th>
+                            <th><?= e(__a('Portfolyo / sayfa', 'Portfolio / page')) ?></th>
                             <th style="text-align:right;"><?= e(__a('Görüntüleme', 'Views')) ?></th>
                             <th style="text-align:right;"><?= e(__a('Tekil', 'Unique')) ?></th>
                             <th style="width:90px; text-align:right;"><?= e(__a('Pay', 'Share')) ?></th>
@@ -827,8 +826,8 @@ require __DIR__ . '/includes/header.php';
                     <table class="stats-table">
                         <thead>
                             <tr>
-                                <th><?= e(__a('Ülke & Şehir', 'Country & City')) ?></th>
-                                <th style="text-align:right;"><?= e(__a('Aktif Kullanıcı', 'Active Users')) ?></th>
+                                <th><?= e(__a('Ülke ve şehir', 'Country and city')) ?></th>
+                                <th style="text-align:right;"><?= e(__a('Aktif kullanıcı', 'Active users')) ?></th>
                                 <th style="width:110px; text-align:right;"><?= e(__a('Dağılım', 'Distribution')) ?></th>
                             </tr>
                         </thead>

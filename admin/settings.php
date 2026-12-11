@@ -885,8 +885,8 @@ $b_og_image        = get_setting('default_og_image', '');
                     </div>
 
                     <div style="padding:10px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; gap:8px;">
-                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center; font-size:12px;" onclick="triggerSettingsBrandAction('reset_symbol')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
-                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center; font-size:12px;" onclick="triggerSettingsBrandAction('remove_symbol')"><?= e(__a('Amblemi Kaldır', 'Remove Emblem')) ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_symbol')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
+                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_symbol')"><?= e(__a('Amblemi Kaldır', 'Remove Emblem')) ?></button>
                     </div>
                 </div>
 
@@ -943,8 +943,8 @@ $b_og_image        = get_setting('default_og_image', '');
                     </div>
 
                     <div style="padding:10px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; gap:8px;">
-                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center; font-size:12px;" onclick="triggerSettingsBrandAction('reset_logo')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
-                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center; font-size:12px;" onclick="triggerSettingsBrandAction('remove_logo')"><?= e(__a('Logoyu Kaldır', 'Remove Logo')) ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_logo')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
+                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_logo')"><?= e(__a('Logoyu Kaldır', 'Remove Logo')) ?></button>
                     </div>
                 </div>
 
@@ -1001,8 +1001,8 @@ $b_og_image        = get_setting('default_og_image', '');
                     </div>
 
                     <div style="padding:10px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; gap:8px;">
-                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center; font-size:12px;" onclick="triggerSettingsBrandAction('reset_favicon')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
-                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center; font-size:12px;" onclick="triggerSettingsBrandAction('remove_favicon')"><?= e(__a('Favicon\'u Kaldır', 'Remove Favicon')) ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_favicon')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
+                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_favicon')"><?= e(__a('Favicon\'u Kaldır', 'Remove Favicon')) ?></button>
                     </div>
                 </div>
 

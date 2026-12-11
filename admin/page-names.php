@@ -318,8 +318,8 @@ require __DIR__ . '/includes/header.php';
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th style="width:260px; padding-left:24px;"><?= __a('Bölüm / Kategori', 'Section / Category') ?></th>
-                            <th style="width:40%;"><?= __a('Görünen İsim (Menü & Sayfa Başlığı)', 'Display Name (Menu & Title)') ?></th>
+                            <th style="width:260px; padding-left:24px;"><?= __a('Bölüm / kategori', 'Section / category') ?></th>
+                            <th style="width:40%;"><?= __a('Görünen ad (menü ve sayfa başlığı)', 'Display name (menu and title)') ?></th>
                             <th style="width:40%; padding-right:24px;"><?= __a('Sayfa adresi', 'Page address') ?></th>
                         </tr>
                     </thead>
@@ -385,8 +385,8 @@ require __DIR__ . '/includes/header.php';
                 <table class="admin-table">
                     <thead>
                         <tr>
-                            <th style="width:260px; padding-left:24px;"><?= __a('Sayfa Türü', 'Page Type') ?></th>
-                            <th style="width:40%;"><?= __a('Görünen İsim (Menü & Sayfa Başlığı)', 'Display Name (Menu & Title)') ?></th>
+                            <th style="width:260px; padding-left:24px;"><?= __a('Sayfa türü', 'Page type') ?></th>
+                            <th style="width:40%;"><?= __a('Görünen ad (menü ve sayfa başlığı)', 'Display name (menu and title)') ?></th>
                             <th style="width:40%; padding-right:24px;"><?= __a('Sayfa adresi', 'Page address') ?></th>
                         </tr>
                     </thead>

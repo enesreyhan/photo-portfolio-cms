@@ -259,7 +259,7 @@ require __DIR__ . '/includes/header.php';
                         <th style="width:40px; text-align:center;"></th>
                         <th style="width:190px;"><?= e(__a('Gönderen', 'Sender')) ?></th>
                         <th style="width:200px;"><?= e(__a('Konu', 'Subject')) ?></th>
-                        <th><?= e(__a('Mesaj Özeti', 'Message Summary')) ?></th>
+                        <th><?= e(__a('Mesaj özeti', 'Message summary')) ?></th>
                         <th style="width:140px;"><?= e(__a('Tarih', 'Date')) ?></th>
                         <th style="width:130px; text-align:right;"><?= e(__a('İşlemler', 'Actions')) ?></th>
                     </tr>
