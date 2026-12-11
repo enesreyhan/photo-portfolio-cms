@@ -4593,9 +4593,9 @@ html.project-split-page .content {
     font-family: inherit !important;
 }
 
-/* Okuma ölçüsü: satırda ~70 karakter; fotoğraf ve gömmeler tam genişlikte kalır */
+/* Okuma ölçüsü: 1200 px sütunun ~üçte ikisi; fotoğraf ve gömmeler tam genişlikte kalır */
 :is(.project-lead-narrative, .project-narrative-block) :is(p, h2, h3, h4, blockquote, ul, ol) {
-    max-width: 36em;
+    max-width: 44em;
 }
 .inner-opening-centered_museum .project-lead-narrative :is(p, h2, h3, h4, blockquote, ul, ol),
 :is(.project-lead-narrative, .project-narrative-block) [style*="text-align: center"] {
@@ -5236,7 +5236,7 @@ body.light .project-narrative-block p strong,
     color: rgba(255, 255, 255, 0.88) !important;
     font-weight: 400 !important;
     margin: 0 0 1.2rem 0 !important;
-    max-width: 36em;
+    max-width: 44em;
     letter-spacing: -0.01em;
 }
 
