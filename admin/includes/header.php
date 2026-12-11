@@ -1,8 +1,7 @@
 <?php
 /**
  * admin/includes/header.php
- * Yönetim Paneli Üst Bilgi ve Kenar Çubuğu (Sidebar)
- * Stravia Modern Dashboard Mizanpajı
+ * Panelin ortak üst kısmı: giriş kontrolü, sol menü, üst çubuk
  */
 
 require_once __DIR__ . '/../../config.php';
@@ -192,12 +191,10 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
 }
 </script>
 
-<!-- ══════════════════════════════════════════════════════════════ -->
-<!-- ── STRAVIA TARZI SOL KENAR ÇUBUĞU (ADMIN SIDEBAR) ── -->
-<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- Sol menü -->
 <aside class="admin-sidebar">
     
-    <!-- 1. Marka, Logo ve Sol Menü Kapat/Aç Butonu -->
+    <!-- Marka ve menüyü daraltma düğmesi -->
     <div class="sidebar-header">
         <a href="<?= url('admin/dashboard.php') ?>" class="sidebar-brand" title="<?= e(site_owner_name()) ?>">
             <span class="brand-symbol">
@@ -206,8 +203,8 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
             <span class="sidebar-brand-text"><?= e(site_owner_name()) ?></span>
         </a>
         <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleAdminSidebar()" title="<?= e(__a('topbar_collapse')) ?>">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" onclick="toggleAdminSidebar()" title="<?= e(__a('topbar_collapse')) ?>" aria-label="<?= e(__a('topbar_collapse')) ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <rect width="18" height="18" x="3" y="3" rx="2"/>
                     <path d="M9 3v18"/>
                     <path d="m14 9-3 3 3 3"/>
@@ -216,18 +213,18 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
         </div>
     </div>
 
-    <!-- 2. Hızlı Arama Kutusu (Search anything ⌘ K) -->
+    <!-- Hızlı arama (⌘K) -->
     <div class="sidebar-search-wrap">
         <div class="sidebar-search" onclick="document.getElementById('adminQuickSearchInput').focus()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-            <input type="text" id="adminQuickSearchInput" placeholder="<?= e(__a('search_placeholder')) ?>" autocomplete="off">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="text" id="adminQuickSearchInput" placeholder="<?= e(__a('search_placeholder')) ?>" aria-label="<?= e(__a('search_placeholder')) ?>" autocomplete="off">
             <kbd class="kbd-pill">⌘ K</kbd>
         </div>
-        <!-- Evrensel Anlık Arama Sonuç Dropdown'ı -->
+        <!-- Arama sonuçları -->
         <div id="adminSearchResultsDropdown" class="admin-search-dropdown"></div>
     </div>
 
-    <!-- 3. Navigasyon Grupları (Açılır / Kapanır) -->
+    <!-- Menü grupları (açılır / kapanır) -->
     <?php
     $portfolio_nav_title = get_setting('portfolio_title_' . $admin_lang, __a('menu_portfolio', 'Portfolyo'));
 
@@ -240,14 +237,14 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
     ?>
     <?php $c_active_langs = count(get_supported_languages()); ?>
     <div class="sidebar-nav">
-        <a href="<?= url('admin/dashboard.php') ?>" class="nav-item nav-item-top <?= $current_script === 'dashboard.php' ? 'active' : '' ?>" title="<?= e(__a('Genel Bakış', 'Overview')) ?>">
+        <a href="<?= url('admin/dashboard.php') ?>" class="nav-item nav-item-top <?= $current_script === 'dashboard.php' ? 'active' : '' ?>" title="<?= e(__a('Genel bakış', 'Overview')) ?>">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-            <span><?= e(__a('Genel Bakış', 'Overview')) ?></span>
+            <span><?= e(__a('Genel bakış', 'Overview')) ?></span>
         </a>
         <!-- İÇERİK: sitede yayınlanan her şey -->
         <div class="nav-group" data-group-id="content">
             <button type="button" class="nav-group-toggle" onclick="toggleNavGroup('content')" aria-expanded="true">
-                <span class="nav-label"><?= e(__a('İÇERİK', 'CONTENT')) ?></span>
+                <span class="nav-label"><?= e(__a('İçerik', 'Content')) ?></span>
                 <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="nav-group-items">
@@ -275,7 +272,7 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
         <!-- ZİYARETÇİLER: gelen mesajlar ve istatistikler -->
         <div class="nav-group" data-group-id="visitors">
             <button type="button" class="nav-group-toggle" onclick="toggleNavGroup('visitors')" aria-expanded="true">
-                <span class="nav-label"><?= e(__a('ZİYARETÇİLER', 'VISITORS')) ?></span>
+                <span class="nav-label"><?= e(__a('Ziyaretçiler', 'Visitors')) ?></span>
                 <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="nav-group-items">
@@ -283,7 +280,7 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                     <span><?= e(__a('menu_messages', 'Gelen Mesajlar')) ?></span>
                     <?php if ($c_unread_messages > 0): ?>
-                        <span class="nav-counter" style="background:#ef4444; color:#ffffff; font-weight:700;"><?= $c_unread_messages ?></span>
+                        <span class="nav-counter is-unread"><?= $c_unread_messages ?></span>
                     <?php endif; ?>
                 </a>
                 <a href="<?= url('admin/stats.php') ?>" class="nav-item <?= $current_script === 'stats.php' ? 'active' : '' ?>" title="<?= e(__a('menu_stats')) ?>">
@@ -295,7 +292,7 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
         <!-- TASARIM: sayfaların nasıl göründüğü -->
         <div class="nav-group" data-group-id="design">
             <button type="button" class="nav-group-toggle" onclick="toggleNavGroup('design')" aria-expanded="true">
-                <span class="nav-label"><?= e(__a('TASARIM', 'DESIGN')) ?></span>
+                <span class="nav-label"><?= e(__a('Tasarım', 'Design')) ?></span>
                 <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="nav-group-items">
@@ -309,7 +306,7 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
         <!-- AYARLAR: sitenin geneline ait ayarlar -->
         <div class="nav-group" data-group-id="settings">
             <button type="button" class="nav-group-toggle" onclick="toggleNavGroup('settings')" aria-expanded="true">
-                <span class="nav-label"><?= e(__a('AYARLAR', 'SETTINGS')) ?></span>
+                <span class="nav-label"><?= e(__a('Ayarlar', 'Settings')) ?></span>
                 <svg class="nav-group-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m6 9 6 6 6-6"/></svg>
             </button>
             <div class="nav-group-items">
@@ -322,7 +319,7 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
     </div>
     <script>initNavGroups();</script>
 
-    <!-- 4. Kullanıcı Profil Kartı (Shuvo Huq Tarzı) -->
+    <!-- Kullanıcı kartı: panel dili ve çıkış -->
     <div class="sidebar-user-card-wrap">
         <div class="sidebar-user-card">
             <a href="<?= url('admin/settings.php') ?>" class="user-avatar-wrap" title="<?= e(__a('menu_settings')) ?>" style="text-decoration:none; display:flex;">
@@ -349,7 +346,7 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
                     <p class="ui-lang-note"><?= e(__a('Yalnızca panelin menü ve düğmelerini değiştirir. İçeriğin dili her düzenleyicinin üstündeki çubuktan seçilir.', 'Changes only the panel’s menus and buttons. Content language is chosen from the bar at the top of each editor.')) ?></p>
                     <?php foreach ($admin_avail_langs as $al_code => $al_info): ?>
                     <a role="menuitem" href="<?= e(get_admin_lang_switch_url($al_code)) ?>" class="ui-lang-item<?= $admin_lang === $al_code ? ' is-current' : '' ?>"<?= $admin_lang === $al_code ? ' aria-current="true"' : '' ?>>
-                        <span><?= e($al_info['flag'] ?? '') ?></span><span><?= e($al_info['name_native'] ?? strtoupper($al_code)) ?></span><?= $admin_lang === $al_code ? '<span class="ui-lang-check">✓</span>' : '' ?>
+                        <span><?= e($al_info['flag'] ?? '') ?></span><span><?= e($al_info['name_native'] ?? strtoupper($al_code)) ?></span><?= $admin_lang === $al_code ? '<svg class="ui-lang-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>' : '' ?>
                     </a>
                     <?php endforeach; ?>
                 </div>
@@ -358,7 +355,7 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
             <form method="post" action="<?= url('admin/logout.php') ?>" style="margin:0;display:flex;">
                 <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                 <button type="submit" class="user-logout-btn" title="<?= e(__a('logout_title')) ?>" aria-label="<?= e(__a('logout_title')) ?>">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
                 </button>
             </form>
         </div>
@@ -366,44 +363,42 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
 </aside>
 <div class="mobile-nav-backdrop" onclick="closeMobileNav()" aria-hidden="true"></div>
 
-<!-- ══════════════════════════════════════════════════════════════ -->
-<!-- ── ANA ÇALIŞMA ALANI & ÜST ÇUBUK (MAIN CONTENT AREA) ── -->
-<!-- ══════════════════════════════════════════════════════════════ -->
+<!-- Çalışma alanı ve üst çubuk -->
 <div class="admin-main">
     <header class="admin-topbar">
         <div class="topbar-left">
-            <!-- Sidebar Aç/Kapa Butonu -->
-            <button type="button" id="sidebarToggleBtn" class="topbar-icon-btn" onclick="toggleAdminSidebar()" title="<?= e(__a('topbar_collapse')) ?>">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <!-- Menüyü aç / kapat -->
+            <button type="button" id="sidebarToggleBtn" class="topbar-icon-btn" onclick="toggleAdminSidebar()" title="<?= e(__a('topbar_collapse')) ?>" aria-label="<?= e(__a('topbar_collapse')) ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <rect width="18" height="18" x="3" y="3" rx="2"/>
                     <path d="M9 3v18"/>
                 </svg>
             </button>
 
-            <!-- Ekmek Kırıntısı (⊞ Overview / Dashboard) -->
+            <!-- Kırıntı -->
             <nav class="admin-breadcrumbs">
                 <span class="breadcrumb-icon">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
                 </span>
                 <span class="breadcrumb-root"><?= e(__a($breadcrumb_root)) ?></span>
-                <span class="breadcrumb-sep">/</span>
+                <span class="breadcrumb-sep" aria-hidden="true">/</span>
                 <span class="breadcrumb-current"><?= e(__a($breadcrumb_page)) ?></span>
             </nav>
         </div>
 
         <div class="topbar-right">
-            <!-- Tema Değiştir (Aydınlık / Karanlık) Butonu - Sağ Üst (View Site'ın Solunda) -->
-            <button type="button" id="adminThemeToggleBtn" class="topbar-icon-btn theme-toggle-btn" onclick="toggleAdminTheme()" title="<?= e(__a('theme_toggle_title', 'Karanlık / Aydınlık Tema (Ctrl+Shift+D)')) ?>" aria-label="<?= e(__a('theme_toggle_title', 'Tema Değiştir')) ?>">
-                <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-                <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <!-- Koyu / açık tema -->
+            <button type="button" id="adminThemeToggleBtn" class="topbar-icon-btn theme-toggle-btn" onclick="toggleAdminTheme()" title="<?= e(__a('theme_toggle_title')) ?>" aria-label="<?= e(__a('theme_toggle_title')) ?>">
+                <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
             </button>
 
             <a href="<?= url('/') ?>" target="_blank" class="topbar-link-btn" title="<?= e(__a('topbar_view_site')) ?>">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
                 <span><?= e(__a('topbar_view_site')) ?></span>
             </a>
-            <a href="<?= url('admin/settings.php') ?>" class="topbar-icon-btn" title="<?= e(__a('menu_settings')) ?>">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <a href="<?= url('admin/settings.php') ?>" class="topbar-icon-btn" title="<?= e(__a('menu_settings')) ?>" aria-label="<?= e(__a('menu_settings')) ?>">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             </a>
         </div>
     </header>

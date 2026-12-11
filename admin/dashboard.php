@@ -132,8 +132,8 @@ $type_labels = [
     'selected' => __a('Seçki', 'Selected'),
 ];
 
-$admin_title     = __a('Genel Bakış', 'Overview');
-$breadcrumb_page = __a('Genel Bakış', 'Overview');
+$admin_title     = __a('Genel bakış', 'Overview');
+$breadcrumb_page = __a('Genel bakış', 'Overview');
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -187,7 +187,7 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
 
 <div class="page-header-wrap">
     <div>
-        <h1 class="page-header-title"><?= e(__a('Genel Bakış', 'Overview')) ?></h1>
+        <h1 class="page-header-title"><?= e(__a('Genel bakış', 'Overview')) ?></h1>
         <p class="page-header-sub"><?= e(__a('Sitenizin durumu tek bakışta. Bir şeyi değiştirmek için ilgili satıra tıklayın.', 'Your site at a glance. Click a row to change something.')) ?></p>
     </div>
     <div class="dash-actions">
