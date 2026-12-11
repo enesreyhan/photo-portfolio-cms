@@ -58,10 +58,6 @@ figure a,
 .hp-story-stream-media img,
 .hp-minimal-index-stage,
 .hp-minimal-index-stage img,
-.project-lead-visual,
-.project-lead-visual img,
-.project-header-spread,
-.project-header-spread img,
 .project-gallery-content img,
 .project-gallery-content figure,
 .about-portrait-card,
@@ -9866,13 +9862,13 @@ html.mono-inner-page .mono-inner-wrapper.inner-opening-centered_museum .mono-exh
 .mono-inner-wrapper.inner-opening-centered_museum .mono-spread-visual {
     display: none !important;
 }
-.mono-inner-wrapper.inner-opening-centered_museum .mono-spread-top-meta {
+.mono-inner-wrapper:is(.inner-opening-centered_museum, .inner-opening-white_cube) .mono-spread-top-meta {
     align-items: center !important;
 }
-.mono-inner-wrapper.inner-opening-centered_museum .mono-view-bar {
+.mono-inner-wrapper:is(.inner-opening-centered_museum, .inner-opening-white_cube) .mono-view-bar {
     justify-content: center !important;
 }
-.mono-inner-wrapper.inner-opening-centered_museum:not(.inner-intro-cols-2) .project-lead-narrative {
+.mono-inner-wrapper:is(.inner-opening-centered_museum, .inner-opening-white_cube):not(.inner-intro-cols-2) .project-lead-narrative {
     max-width: 780px !important;
     margin: 0 auto !important;
     text-align: center !important;
@@ -10093,8 +10089,14 @@ html.mono-inner-page .mono-inner-wrapper:not(.is-contact-sheet) .project-gallery
     }
 }
 
-/* 7I. Yeni İç Sayfa Açılış Mizanpajları (inner-opening-*) */
-.mono-inner-wrapper.inner-opening-framed_box .project-header-spread {
+/* 7I. Çerçeveli kutu, beyaz küp, foto-deneme: açılış forması geniş yayılmaz, galeriyle aynı sütunda kalır */
+html.mono-inner-page .mono-inner-wrapper:is(.inner-opening-framed_box, .inner-opening-white_cube, .inner-opening-story_header) .mono-exhibition-spread {
+    width: 100% !important;
+    margin-left: 0 !important;
+    transform: none !important;
+}
+
+.mono-inner-wrapper.inner-opening-framed_box .mono-exhibition-spread {
     border: 1px solid rgba(255, 255, 255, 0.14) !important;
     border-radius: 0 !important;
     padding: clamp(24px, 4vw, 48px) !important;
@@ -10102,42 +10104,52 @@ html.mono-inner-page .mono-inner-wrapper:not(.is-contact-sheet) .project-gallery
     backdrop-filter: blur(12px) !important;
     margin-bottom: clamp(32px, 5vh, 56px) !important;
 }
-html.gallery-paper .mono-inner-wrapper.inner-opening-framed_box .project-header-spread {
+html.gallery-paper .mono-inner-wrapper.inner-opening-framed_box .mono-exhibition-spread {
     background: rgba(255, 255, 255, 0.85) !important;
     border-color: rgba(0, 0, 0, 0.12) !important;
 }
 
-.mono-inner-wrapper.inner-opening-white_cube .project-header-spread {
+.mono-inner-wrapper.inner-opening-white_cube .mono-exhibition-spread {
     text-align: center !important;
     padding-top: clamp(30px, 5vh, 60px) !important;
     padding-bottom: clamp(40px, 7vh, 70px) !important;
 }
-.mono-inner-wrapper.inner-opening-white_cube .project-lead-visual {
-    margin: 0 auto clamp(24px, 4vh, 40px) auto !important;
+.mono-inner-wrapper.inner-opening-white_cube .mono-spread-visual {
+    float: none !important;
+    width: auto !important;
     max-width: 640px !important;
+    margin: 0 auto clamp(24px, 4vh, 40px) auto !important;
 }
-.mono-inner-wrapper.inner-opening-white_cube .project-lead-visual img {
+.mono-inner-wrapper.inner-opening-white_cube .mono-spread-visual img {
     max-height: 55vh !important;
     object-fit: contain !important;
     box-shadow: 0 16px 44px rgba(0, 0, 0, 0.18) !important;
 }
 
-.mono-inner-wrapper.inner-opening-story_header .project-header-spread {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.95fr) !important;
-    gap: clamp(24px, 4vw, 56px) !important;
-    align-items: start !important;
+.mono-inner-wrapper.inner-opening-story_header .mono-exhibition-spread {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
     padding-bottom: clamp(32px, 5vh, 54px) !important;
     margin-bottom: clamp(40px, 7vh, 70px) !important;
 }
-html.gallery-paper .mono-inner-wrapper.inner-opening-story_header .project-header-spread {
+html.gallery-paper .mono-inner-wrapper.inner-opening-story_header .mono-exhibition-spread {
     border-bottom-color: rgba(0, 0, 0, 0.1) !important;
 }
-@media (max-width: 900px) {
-    .mono-inner-wrapper.inner-opening-story_header .project-header-spread {
-        grid-template-columns: 1fr !important;
+/* Foto-deneme: solda künye, başlık ve görünüm çubuğu, sağda giriş metni */
+@media (min-width: 901px) {
+    .mono-inner-wrapper.inner-opening-story_header .mono-spread-editorial {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.95fr) !important;
+        /* 1fr satır uzun metnin yüksekliğini emer; görünüm çubuğu başlığın hemen altında kalır */
+        grid-template-rows: auto 1fr !important;
+        column-gap: clamp(24px, 4vw, 56px) !important;
+        align-items: start !important;
     }
+    .mono-inner-wrapper.inner-opening-story_header .project-lead-narrative {
+        grid-column: 2 !important;
+        grid-row: 1 / span 2 !important;
+    }
+}
+@media (max-width: 900px) {
     .mono-inner-wrapper.inner-stream-framed_masonry:not(.is-contact-sheet) .project-gallery-content {
         grid-template-columns: 1fr !important;
     }
@@ -12887,10 +12899,6 @@ figure a,
 .hp-story-stream-media img,
 .hp-minimal-index-stage,
 .hp-minimal-index-stage img,
-.project-lead-visual,
-.project-lead-visual img,
-.project-header-spread,
-.project-header-spread img,
 .project-gallery-content img,
 .project-gallery-content figure,
 .about-portrait-card,
