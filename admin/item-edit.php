@@ -1810,15 +1810,16 @@ function parseToNormalStructure(raw) {
         if (imgMatch) {
             hitFirstBlock = true;
             var attrs = imgMatch[1];
-            var pm = attrs.match(/path=["']([^"']+)["']/);
-            var am = attrs.match(/alt=["']([^"']*)["']/);
-            var cm = attrs.match(/caption=["']([^"']*)["']/);
+            // Değer kendi tırnağıyla biter; diğer tırnak metnin parçası (alt="vendor's tray")
+            var pm = attrs.match(/path=(["'])(.+?)\1/);
+            var am = attrs.match(/alt=(["'])(.*?)\1/);
+            var cm = attrs.match(/caption=(["'])(.*?)\1/);
 
             blocks.push({
                 type: 'photo',
-                path: pm ? pm[1] : '',
-                alt: am ? am[1] : '',
-                caption: cm ? cm[1] : '',
+                path: pm ? pm[2] : '',
+                alt: am ? am[2] : '',
+                caption: cm ? cm[2] : '',
                 layout: inRow ? 'row' : 'single'
             });
             i++;
