@@ -1752,8 +1752,9 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             backdrop-filter: blur(14px) saturate(1.4) !important;
             -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
         }
-        /* Fotoğrafın üstünde (ana sayfa, kapak sayfaları): koyu cam, beyaz yazı */
-        html.hp-page #om-site-header.om-panel-glass :is(.om-horiz-nav, .om-horiz-tools) {
+        /* Fotoğrafın üstünde (tam ekran kapak, Üç panel): koyu cam, beyaz yazı. Düz zeminli kapaklar (ör. küratoryal ızgara) genel camı alır.
+           :where özgüllüğü artırmasın diye; yoksa 960 px altındaki sıfırlama kuralı ezilir. */
+        html.hp-page:where(:has(#hp-container.hp-fit-cover .mono-chapter, .xt-tp)) #om-site-header.om-panel-glass :is(.om-horiz-nav, .om-horiz-tools) {
             background: rgba(14, 16, 22, 0.42) !important;
             --om-fg: #ffffff;
             --om-pill-hover: rgba(255, 255, 255, 0.14);
