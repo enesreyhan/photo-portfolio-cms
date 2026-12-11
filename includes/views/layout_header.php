@@ -294,13 +294,13 @@ foreach ($active_site_langs as $asl) {
     <?php endif; ?>
     <style>
         html[lang|="hy"] body, html[lang|="hy"] h1, html[lang|="hy"] h2, html[lang|="hy"] h3, html[lang|="hy"] p, html[lang="hyw"] body, html[lang="hyw"] h1, html[lang="hyw"] h2, html[lang="hyw"] h3, html[lang="hyw"] p {
-            font-family: "ZedTextL", "Noto Sans Armenian", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: "ZedTextFtl", "Noto Sans Armenian", -apple-system, BlinkMacSystemFont, sans-serif;
         }
         html[lang="ar"] body, html[dir="rtl"] body, html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] p {
-            font-family: "ZedTextL", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: "ZedTextFtl", "Noto Sans Arabic", -apple-system, BlinkMacSystemFont, sans-serif;
         }
         html[lang="ja"] body, html[lang="ja"] h1, html[lang="ja"] h2, html[lang="ja"] h3, html[lang="ja"] p {
-            font-family: "ZedTextL", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: "ZedTextFtl", "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
         }
         html[dir="rtl"] .editorial-story-body,
         html[dir="rtl"] .project-split-left,
