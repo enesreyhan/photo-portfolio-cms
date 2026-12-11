@@ -28,15 +28,19 @@ $error = '';
 $pdo = DB::getConnection();
 $needs_setup = (int)$pdo->query("SELECT COUNT(*) FROM `users`")->fetchColumn() === 0;
 // Kurulum iki adımlı: 1) dil seçimi (?setup_lang=xx)  2) o dilde hesap formu; panel de o dilde açılır
+// Giriş ekranı panel dilinde (admin_panel_lang); burada ayar yazılmaz, oturum açmamış ziyaretçi dili değiştiremez
+require_once __DIR__ . '/../includes/setup_i18n.php';
 $setup_lang = '';
-$setup_langs = [];
+$setup_langs = setup_languages();
 if ($needs_setup) {
-    require_once __DIR__ . '/../includes/setup_i18n.php';
-    $setup_langs = setup_languages();
     $cand = strtolower((string)($_POST['setup_lang'] ?? $_GET['setup_lang'] ?? ''));
     if (isset($setup_langs[$cand])) $setup_lang = $cand;
+    $ui_lang = $setup_lang ?: 'en';
+} else {
+    $ui_lang = strtolower((string)get_setting('admin_panel_lang', 'tr'));
+    if (!isset($setup_langs[$ui_lang])) $ui_lang = 'en';
 }
-$T = fn(string $k): string => setup_t($k, $setup_lang ?: 'en');
+$T = fn(string $k): string => setup_t($k, $ui_lang);
 if ($needs_setup && $setup_lang !== '' && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
@@ -74,14 +78,14 @@ if ($needs_setup && $setup_lang !== '' && $_SERVER['REQUEST_METHOD'] === 'POST')
     }
 } elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf($_POST['csrf_token'] ?? '')) {
-        $error = 'Güvenlik doğrulaması zaman aşımına uğradı, lütfen tekrar deneyin.';
+        $error = $T('err_csrf');
     } else {
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
 
         $lock_min = login_lock_remaining_minutes();
         if ($lock_min > 0) {
-            $error = 'Çok fazla hatalı deneme yapıldı. Lütfen ' . $lock_min . ' dakika sonra tekrar deneyin.';
+            $error = sprintf($T('err_lock'), $lock_min);
         } elseif (attempt_login($username, $password)) {
             login_clear_failures();
             header('Location: ' . url('admin/dashboard.php'));
@@ -89,9 +93,9 @@ if ($needs_setup && $setup_lang !== '' && $_SERVER['REQUEST_METHOD'] === 'POST')
         } else {
             login_record_failure();
             usleep(800000); // her hatalı denemeyi yavaşlat
-            $error = 'Kullanıcı adı veya parola hatalı.';
+            $error = $T('err_login');
             if (login_lock_remaining_minutes() > 0) {
-                $error = 'Çok fazla hatalı deneme yapıldı. Lütfen ' . LOGIN_LOCK_MINUTES . ' dakika sonra tekrar deneyin.';
+                $error = sprintf($T('err_lock'), LOGIN_LOCK_MINUTES);
             }
         }
     }
@@ -103,12 +107,11 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 }
 ?>
 <!DOCTYPE html>
-<?php $page_lang = $needs_setup ? ($setup_lang ?: 'en') : 'tr'; ?>
-<html lang="<?= e($page_lang) ?>" dir="<?= e(($setup_langs[$setup_lang]['direction'] ?? 'ltr') === 'rtl' ? 'rtl' : 'ltr') ?>" data-theme="<?= e($admin_theme) ?>">
+<html lang="<?= e($ui_lang) ?>" dir="<?= e(($setup_langs[$ui_lang]['direction'] ?? 'ltr') === 'rtl' ? 'rtl' : 'ltr') ?>" data-theme="<?= e($admin_theme) ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $needs_setup ? e($T('title')) : 'Giriş yap · ' . e(site_owner_name()) . ' yönetim paneli' ?></title>
+    <title><?= $needs_setup ? e($T('title')) : e($T('sign_in') . ' · ' . site_owner_name()) ?></title>
     <link rel="icon" type="image/png" href="<?= url('assets/brand/favicon.png') ?>" />
     
     <!-- Tema Titremesini Önleyen Erken Yükleme Betiği -->
@@ -397,6 +400,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
         .setup-lang-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:16px; }
         .setup-lang-btn { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--border-light); border-radius:8px; text-decoration:none; color:inherit; font-size:14px; }
         .setup-lang-btn:hover, .setup-lang-btn:focus-visible { border-color:currentColor; }
+        [dir="rtl"] .btn-submit svg, [dir="rtl"] .back-link svg { transform:scaleX(-1); }
         .error-msg {
             background: var(--danger-bg);
             border: 1px solid var(--danger-border);
@@ -439,7 +443,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 </head>
 <body>
 
-<button type="button" class="login-theme-btn" onclick="toggleLoginTheme()" title="Koyu / açık tema (Ctrl+Shift+D)" aria-label="Tema"><!-- i18n-ignore: login page has no admin i18n loaded -->
+<button type="button" class="login-theme-btn" onclick="toggleLoginTheme()" title="<?= e($T('theme')) ?> (Ctrl+Shift+D)" aria-label="<?= e($T('theme')) ?>">
     <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
     <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
 </button>
@@ -460,7 +464,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             <?php endforeach; ?>
         </div>
         <?php else: ?>
-        <h1 class="login-title"><?= $needs_setup ? e($T('welcome')) : 'Yönetim paneli' ?></h1>
+        <h1 class="login-title"><?= e($T($needs_setup ? 'welcome' : 'panel')) ?></h1>
         <?php if ($needs_setup): ?>
         <p class="login-sub"><?= e($T('sub')) ?></p>
         <?php else: ?>
@@ -479,7 +483,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             <?php if ($needs_setup): ?><input type="hidden" name="setup_lang" value="<?= e($setup_lang) ?>"><?php endif; ?>
 
             <div class="form-group">
-                <label class="form-label" for="username"><?= $needs_setup ? e($T('username')) : 'Kullanıcı adı' ?></label>
+                <label class="form-label" for="username"><?= e($T('username')) ?></label>
                 <input type="text" id="username" name="username" class="form-control" required autofocus autocomplete="username" value="<?= e($_POST['username'] ?? '') ?>">
             </div>
 
@@ -495,7 +499,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             <?php endif; ?>
 
             <div class="form-group">
-                <label class="form-label" for="password"><?= $needs_setup ? e($T('password')) : 'Parola' ?></label>
+                <label class="form-label" for="password"><?= e($T('password')) ?></label>
                 <input type="password" id="password" name="password" class="form-control" required <?= $needs_setup ? 'minlength="10" autocomplete="new-password"' : 'autocomplete="current-password"' ?>>
             </div>
 
@@ -507,7 +511,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             <?php endif; ?>
 
             <button type="submit" class="btn-submit">
-                <span><?= $needs_setup ? e($T('submit')) : 'Giriş yap' ?></span>
+                <span><?= e($T($needs_setup ? 'submit' : 'sign_in')) ?></span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
         </form>
@@ -520,7 +524,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
     <div class="login-footer">
         <a href="<?= url('/') ?>" class="back-link">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span><?= $needs_setup ? e($T('back')) : 'Siteye dön' ?></span>
+            <span><?= e($T('back')) ?></span>
         </a>
     </div>
 </div>
