@@ -2,7 +2,7 @@
 /**
  * admin/login.php
  * Yönetici Giriş Ekranı
- * Stravia Modern Dashboard Mizanpajı (Açık Tema)
+ * Açık ve koyu temalı tek kartlık giriş / ilk kurulum sayfası
  */
 
 require_once __DIR__ . '/../config.php';
@@ -108,7 +108,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $needs_setup ? e($T('title')) : 'Giriş Yap - ' . e(site_owner_name()) . ' Yönetim Paneli' ?></title>
+    <title><?= $needs_setup ? e($T('title')) : 'Giriş yap · ' . e(site_owner_name()) . ' yönetim paneli' ?></title>
     <link rel="icon" type="image/png" href="<?= url('assets/brand/favicon.png') ?>" />
     
     <!-- Tema Titremesini Önleyen Erken Yükleme Betiği -->
@@ -134,18 +134,15 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 
     <!-- Tipografi ve Fontlar -->
     <link rel="stylesheet" href="<?= url('fonts.css') ?>">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
             color-scheme: light;
-            --font-body: "ZedTextFtl", "Space Grotesk", 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-body: "ZedTextFtl", "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             --font-header: "ZedDisplayFtl", "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             
-            /* Stravia Modern Panel Açık Tema Paleti */
+            /* Açık tema paleti (panelle aynı tonlar) */
             --bg-canvas: #f4f5f6;
             --bg-card: #ffffff;
             --border-card: #eaecf0;
@@ -229,9 +226,9 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
         .login-card {
             background: var(--bg-card);
             border: 1px solid var(--border-card);
-            border-radius: 10px;
+            border-radius: 12px;
             width: 100%;
-            padding: 36px 32px 32px;
+            padding: 32px;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03), 0 10px 25px -5px rgba(15, 23, 42, 0.05);
         }
 
@@ -244,7 +241,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
         .brand-symbol {
             width: 48px;
             height: 48px;
-            border-radius: 10px;
+            border-radius: 12px;
             background: #ffffff;
             border: 1px solid var(--border-card);
             display: flex;
@@ -263,12 +260,11 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 
         .login-title {
             font-family: var(--font-header);
-            font-size: 21px;
-            font-weight: 700;
+            font-size: 20px;
+            font-weight: 400;
             text-align: center;
             color: var(--text-main);
-            letter-spacing: -0.025em;
-            margin-bottom: 6px;
+            margin-bottom: 4px;
         }
 
         .login-sub {
@@ -278,23 +274,29 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             margin-bottom: 24px;
         }
 
+        /* Hangi siteye girildiği: canlı adres ya da localhost */
+        .login-host {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            letter-spacing: 0.02em;
+        }
+
         .form-group {
-            margin-bottom: 18px;
+            margin-bottom: 16px;
         }
 
         .form-label {
             display: block;
-            margin-bottom: 7px;
-            font-size: 12px;
-            font-weight: 600;
-            color: var(--text-muted);
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-main);
         }
 
         .form-control {
             width: 100%;
-            padding: 10px 14px;
+            padding: 10px 12px;
+            line-height: 18px;
             background: #ffffff;
             border: 1px solid var(--border-light);
             border-radius: 6px;
@@ -318,11 +320,11 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
         /* Tema Değiştirme Düğmesi */
         .login-theme-btn {
             position: fixed;
-            top: 20px;
-            right: 20px;
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            top: 16px;
+            right: 16px;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
             background: var(--bg-card);
             border: 1px solid var(--border-card);
             color: var(--text-muted);
@@ -330,7 +332,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            transition: all 0.15s ease;
+            transition: color 0.15s ease, border-color 0.15s ease;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
         }
 
@@ -356,7 +358,8 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 
         .btn-submit {
             width: 100%;
-            padding: 11px 16px;
+            padding: 10px 16px;
+            line-height: 18px;
             background: var(--primary);
             color: var(--primary-text);
             border: 1px solid var(--primary);
@@ -366,7 +369,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             font-family: inherit;
             cursor: pointer;
             margin-top: 8px;
-            transition: all 0.15s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -383,15 +386,23 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             transform: translateY(1px);
         }
 
-        .setup-lang-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:18px; }
-        .setup-lang-btn { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--border, rgba(0,0,0,.12)); border-radius:10px; text-decoration:none; color:inherit; font-size:14px; }
+        .btn-submit:focus-visible,
+        .login-theme-btn:focus-visible,
+        .back-link:focus-visible,
+        .setup-lang-btn:focus-visible {
+            outline: 2px solid var(--accent-blue);
+            outline-offset: 2px;
+        }
+
+        .setup-lang-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; margin-top:16px; }
+        .setup-lang-btn { display:flex; align-items:center; gap:8px; padding:10px 12px; border:1px solid var(--border-light); border-radius:8px; text-decoration:none; color:inherit; font-size:14px; }
         .setup-lang-btn:hover, .setup-lang-btn:focus-visible { border-color:currentColor; }
         .error-msg {
             background: var(--danger-bg);
             border: 1px solid var(--danger-border);
             color: var(--danger-text);
-            padding: 11px 14px;
-            border-radius: 6px;
+            padding: 12px 16px;
+            border-radius: 8px;
             font-size: 13px;
             line-height: 1.4;
             margin-bottom: 20px;
@@ -412,8 +423,8 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
         .back-link {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-size: 12.5px;
+            gap: 8px;
+            font-size: 13px;
             color: var(--text-muted);
             text-decoration: none;
             transition: color 0.15s ease;
@@ -428,9 +439,9 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 </head>
 <body>
 
-<button type="button" class="login-theme-btn" onclick="toggleLoginTheme()" title="Karanlık / Aydınlık Tema (Ctrl+Shift+D)" aria-label="Tema"><!-- i18n-ignore: login page has no admin i18n loaded -->
-    <svg class="theme-icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-    <svg class="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+<button type="button" class="login-theme-btn" onclick="toggleLoginTheme()" title="Koyu / açık tema (Ctrl+Shift+D)" aria-label="Tema"><!-- i18n-ignore: login page has no admin i18n loaded -->
+    <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
 </button>
 
 <div class="login-wrap">
@@ -449,12 +460,16 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             <?php endforeach; ?>
         </div>
         <?php else: ?>
-        <h1 class="login-title"><?= $needs_setup ? e($T('welcome')) : 'Yönetim Paneli' ?></h1>
-        <p class="login-sub"><?= $needs_setup ? e($T('sub')) : e(site_owner_name()) . ' içerik yönetim sistemi' ?></p>
+        <h1 class="login-title"><?= $needs_setup ? e($T('welcome')) : 'Yönetim paneli' ?></h1>
+        <?php if ($needs_setup): ?>
+        <p class="login-sub"><?= e($T('sub')) ?></p>
+        <?php else: ?>
+        <p class="login-sub login-host"><?= e(preg_replace('/^www\./', '', (string)(parse_url(url('/'), PHP_URL_HOST) ?: site_owner_name()))) ?></p>
+        <?php endif; ?>
 
         <?php if ($error): ?>
             <div class="error-msg">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                 <span><?= e($error) ?></span>
             </div>
         <?php endif; ?>
@@ -464,7 +479,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             <?php if ($needs_setup): ?><input type="hidden" name="setup_lang" value="<?= e($setup_lang) ?>"><?php endif; ?>
 
             <div class="form-group">
-                <label class="form-label" for="username"><?= $needs_setup ? e($T('username')) : 'Kullanıcı Adı' ?></label>
+                <label class="form-label" for="username"><?= $needs_setup ? e($T('username')) : 'Kullanıcı adı' ?></label>
                 <input type="text" id="username" name="username" class="form-control" required autofocus autocomplete="username" value="<?= e($_POST['username'] ?? '') ?>">
             </div>
 
@@ -492,20 +507,20 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
             <?php endif; ?>
 
             <button type="submit" class="btn-submit">
-                <span><?= $needs_setup ? e($T('submit')) : 'Giriş Yap' ?></span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                <span><?= $needs_setup ? e($T('submit')) : 'Giriş yap' ?></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
             </button>
         </form>
         <?php if ($needs_setup): ?>
-        <p style="text-align:center; margin-top:14px; font-size:13px;"><a href="login.php" class="back-link" style="justify-content:center;"><?= e($T('change_lang')) ?></a></p>
+        <p style="text-align:center; margin-top:16px; font-size:13px;"><a href="login.php" class="back-link" style="justify-content:center;"><?= e($T('change_lang')) ?></a></p>
         <?php endif; ?>
         <?php endif; ?>
     </div>
 
     <div class="login-footer">
         <a href="<?= url('/') ?>" class="back-link">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            <span><?= $needs_setup ? e($T('back')) : 'Web Sitesine Dön' ?></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            <span><?= $needs_setup ? e($T('back')) : 'Siteye dön' ?></span>
         </a>
     </div>
 </div>
