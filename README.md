@@ -23,6 +23,8 @@ A multilingual portfolio website and admin panel for photographers, written in p
 - [Security notes](#security-notes)
 - [License](#license)
 
+How to use each feature, step by step: **[User guide](docs/guide.md)**.
+
 ---
 
 ## The website
