@@ -282,7 +282,7 @@ require __DIR__ . '/includes/image_modal.php';
     min-height: 80px;
 }
 
-/* Genel Blok Kartı (Stravia Temiz SaaS Kartları) */
+/* Genel blok kartı */
 .story-card {
     grid-column: 1 / -1;
     background: var(--bg-surface);

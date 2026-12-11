@@ -343,7 +343,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
 
         .theme-icon-sun { display: none; }
         .theme-icon-moon { display: block; }
-        [data-theme="dark"] .theme-icon-sun { display: block; color: #fbbf24; }
+        [data-theme="dark"] .theme-icon-sun { display: block; }
         [data-theme="dark"] .theme-icon-moon { display: none; }
 
         .form-control:focus {

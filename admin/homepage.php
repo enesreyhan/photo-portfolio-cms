@@ -263,7 +263,7 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<!-- KPI / Özet Kartları (Stravia Standart) -->
+<!-- Özet kartları -->
 <div class="kpi-grid">
     <div class="kpi-card">
         <div class="kpi-icon-box">
