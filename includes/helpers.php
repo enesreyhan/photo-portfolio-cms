@@ -2203,14 +2203,15 @@ function render_markdown(?string $content): string {
     $content = preg_replace_callback('/\{\{\s*image\((.*?)\)\s*\}\}/is', function($m) {
         $attrs_str = $m[1];
         $path = ''; $alt = ''; $caption = '';
-        if (preg_match('/path=[\'"]([^\'"]+)[\'"]/', $attrs_str, $pm)) {
-            $path = $pm[1];
+        // Değer kendi tırnağıyla biter; diğer tırnak metnin parçası (alt="vendor's tray")
+        if (preg_match('/path=([\'"])(.+?)\1/', $attrs_str, $pm)) {
+            $path = $pm[2];
         }
-        if (preg_match('/alt=[\'"]([^\'"]*)[\'"]/', $attrs_str, $am)) {
-            $alt = $am[1];
+        if (preg_match('/alt=([\'"])(.*?)\1/', $attrs_str, $am)) {
+            $alt = $am[2];
         }
-        if (preg_match('/caption=[\'"]([^\'"]*)[\'"]/', $attrs_str, $cm)) {
-            $caption = $cm[1];
+        if (preg_match('/caption=([\'"])(.*?)\1/', $attrs_str, $cm)) {
+            $caption = $cm[2];
         }
         if (!$path) return '';
         return get_responsive_image_html($path, $alt, $caption);

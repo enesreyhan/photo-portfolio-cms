@@ -13,20 +13,20 @@ require_once __DIR__ . '/helpers.php';
 
 const MEDIA_COUNTRIES = [
     // Mevcut belgesel ülkeleri
-    'TR' => ['name' => 'Türkiye',       'flag' => '🇹🇷', 'en' => 'Turkey'],
-    'AL' => ['name' => 'Arnavutluk',     'flag' => '🇦🇱', 'en' => 'Albania'],
-    'JO' => ['name' => 'Ürdün',          'flag' => '🇯🇴', 'en' => 'Jordan'],
-    'PH' => ['name' => 'Filipinler',     'flag' => '🇵🇭', 'en' => 'Philippines'],
-    'BD' => ['name' => 'Bangladeş',      'flag' => '🇧🇩', 'en' => 'Bangladesh'],
-    'NP' => ['name' => 'Nepal',          'flag' => '🇳🇵', 'en' => 'Nepal'],
-    'ET' => ['name' => 'Etiyopya',       'flag' => '🇪🇹', 'en' => 'Ethiopia'],
-    'TN' => ['name' => 'Tunus',          'flag' => '🇹🇳', 'en' => 'Tunisia'],
-    'NG' => ['name' => 'Nijer',          'flag' => '🇳🇪', 'en' => 'Niger'],
-    'BF' => ['name' => 'Burkina Faso',   'flag' => '🇧🇫', 'en' => 'Burkina Faso'],
-    'PK' => ['name' => 'Pakistan',       'flag' => '🇵🇰', 'en' => 'Pakistan'],
-    'TZ' => ['name' => 'Tanzanya',       'flag' => '🇹🇿', 'en' => 'Tanzania'],
-    'SL' => ['name' => 'Sierra Leone',   'flag' => '🇸🇱', 'en' => 'Sierra Leone'],
-    'AF' => ['name' => 'Afganistan',     'flag' => '🇦🇫', 'en' => 'Afghanistan'],
+    'TR' => ['name' => 'Türkiye',       'flag' => '🇹🇷', 'en' => 'Turkey', 'hy' => 'Թուրքիա', 'zh' => '土耳其'],
+    'AL' => ['name' => 'Arnavutluk',     'flag' => '🇦🇱', 'en' => 'Albania', 'hy' => 'Ալբանիա', 'zh' => '阿尔巴尼亚'],
+    'JO' => ['name' => 'Ürdün',          'flag' => '🇯🇴', 'en' => 'Jordan', 'hy' => 'Հորդանան', 'zh' => '约旦'],
+    'PH' => ['name' => 'Filipinler',     'flag' => '🇵🇭', 'en' => 'Philippines', 'hy' => 'Ֆիլիպիններ', 'zh' => '菲律宾'],
+    'BD' => ['name' => 'Bangladeş',      'flag' => '🇧🇩', 'en' => 'Bangladesh', 'hy' => 'Բանգլադեշ', 'zh' => '孟加拉国'],
+    'NP' => ['name' => 'Nepal',          'flag' => '🇳🇵', 'en' => 'Nepal', 'hy' => 'Նեպալ', 'zh' => '尼泊尔'],
+    'ET' => ['name' => 'Etiyopya',       'flag' => '🇪🇹', 'en' => 'Ethiopia', 'hy' => 'Եթովպիա', 'zh' => '埃塞俄比亚'],
+    'TN' => ['name' => 'Tunus',          'flag' => '🇹🇳', 'en' => 'Tunisia', 'hy' => 'Թունիս', 'zh' => '突尼斯'],
+    'NG' => ['name' => 'Nijer',          'flag' => '🇳🇪', 'en' => 'Niger', 'hy' => 'Նիգեր', 'zh' => '尼日尔'],
+    'BF' => ['name' => 'Burkina Faso',   'flag' => '🇧🇫', 'en' => 'Burkina Faso', 'hy' => 'Բուրկինա Ֆասո', 'zh' => '布基纳法索'],
+    'PK' => ['name' => 'Pakistan',       'flag' => '🇵🇰', 'en' => 'Pakistan', 'hy' => 'Պակիստան', 'zh' => '巴基斯坦'],
+    'TZ' => ['name' => 'Tanzanya',       'flag' => '🇹🇿', 'en' => 'Tanzania', 'hy' => 'Տանզանիա', 'zh' => '坦桑尼亚'],
+    'SL' => ['name' => 'Sierra Leone',   'flag' => '🇸🇱', 'en' => 'Sierra Leone', 'hy' => 'Սիերա Լեոնե', 'zh' => '塞拉利昂'],
+    'AF' => ['name' => 'Afganistan',     'flag' => '🇦🇫', 'en' => 'Afghanistan', 'hy' => 'Աֆղանստան', 'zh' => '阿富汗'],
 
     // Orta Doğu & Kafkaslar & Orta Asya
     'AZ' => ['name' => 'Azerbaycan',     'flag' => '🇦🇿', 'en' => 'Azerbaijan'],
@@ -152,65 +152,65 @@ function get_country_info(string $code): array {
 
 const MEDIA_CITIES = [
     // Türkiye
-    'IST' => ['name' => 'İstanbul',     'en' => 'Istanbul',      'country' => 'TR', 'lat' => 41.0082,  'lng' => 28.9784],
-    'TKD' => ['name' => 'Tekirdağ',     'en' => 'Tekirdag',      'country' => 'TR', 'lat' => 40.9781,  'lng' => 27.5117],
-    'BOL' => ['name' => 'Bolu',         'en' => 'Bolu',          'country' => 'TR', 'lat' => 40.7358,  'lng' => 31.6061],
-    'IZM' => ['name' => 'İzmir',        'en' => 'Izmir',         'country' => 'TR', 'lat' => 38.4237,  'lng' => 27.1428],
-    'RZE' => ['name' => 'Rize',         'en' => 'Rize',          'country' => 'TR', 'lat' => 41.0201,  'lng' => 40.5234],
-    'HTY' => ['name' => 'Hatay',        'en' => 'Hatay',         'country' => 'TR', 'lat' => 36.2023,  'lng' => 36.1606],
-    'CNK' => ['name' => 'Çanakkale',    'en' => 'Canakkale',     'country' => 'TR', 'lat' => 40.1553,  'lng' => 26.4142],
-    'BRS' => ['name' => 'Bursa',        'en' => 'Bursa',         'country' => 'TR', 'lat' => 40.1885,  'lng' => 29.0610],
-    'ADA' => ['name' => 'Adana',        'en' => 'Adana',         'country' => 'TR', 'lat' => 37.0000,  'lng' => 35.3213],
+    'IST' => ['name' => 'İstanbul',     'en' => 'Istanbul', 'hy' => 'Ստամբուլ', 'zh' => '伊斯坦布尔',      'country' => 'TR', 'lat' => 41.0082,  'lng' => 28.9784],
+    'TKD' => ['name' => 'Tekirdağ',     'en' => 'Tekirdag', 'hy' => 'Թեքիրդաղ', 'zh' => '泰基尔达',      'country' => 'TR', 'lat' => 40.9781,  'lng' => 27.5117],
+    'BOL' => ['name' => 'Bolu',         'en' => 'Bolu', 'hy' => 'Բոլու', 'zh' => '博卢',          'country' => 'TR', 'lat' => 40.7358,  'lng' => 31.6061],
+    'IZM' => ['name' => 'İzmir',        'en' => 'Izmir', 'hy' => 'Իզմիր', 'zh' => '伊兹密尔',         'country' => 'TR', 'lat' => 38.4237,  'lng' => 27.1428],
+    'RZE' => ['name' => 'Rize',         'en' => 'Rize', 'hy' => 'Ռիզե', 'zh' => '里泽',          'country' => 'TR', 'lat' => 41.0201,  'lng' => 40.5234],
+    'HTY' => ['name' => 'Hatay',        'en' => 'Hatay', 'hy' => 'Հաթայ', 'zh' => '哈塔伊',         'country' => 'TR', 'lat' => 36.2023,  'lng' => 36.1606],
+    'CNK' => ['name' => 'Çanakkale',    'en' => 'Canakkale', 'hy' => 'Չանաքքալե', 'zh' => '恰纳卡莱',     'country' => 'TR', 'lat' => 40.1553,  'lng' => 26.4142],
+    'BRS' => ['name' => 'Bursa',        'en' => 'Bursa', 'hy' => 'Բուրսա', 'zh' => '布尔萨',         'country' => 'TR', 'lat' => 40.1885,  'lng' => 29.0610],
+    'ADA' => ['name' => 'Adana',        'en' => 'Adana', 'hy' => 'Ադանա', 'zh' => '阿达纳',         'country' => 'TR', 'lat' => 37.0000,  'lng' => 35.3213],
 
     // Afganistan
-    'KBL' => ['name' => 'Kabil',        'en' => 'Kabul',         'country' => 'AF', 'lat' => 34.5553,  'lng' => 69.2075],
-    'JLL' => ['name' => 'Jalalabad',    'en' => 'Jalalabad',     'country' => 'AF', 'lat' => 34.4289,  'lng' => 70.4533],
-    'MES' => ['name' => 'Mezar-ı Şerif','en' => 'Mazar-i-Sharif','country' => 'AF', 'lat' => 36.7061,  'lng' => 67.1108],
-    'BHL' => ['name' => 'Belh',         'en' => 'Balkh',         'country' => 'AF', 'lat' => 36.7564,  'lng' => 66.8972],
+    'KBL' => ['name' => 'Kabil',        'en' => 'Kabul', 'hy' => 'Քաբուլ', 'zh' => '喀布尔',         'country' => 'AF', 'lat' => 34.5553,  'lng' => 69.2075],
+    'JLL' => ['name' => 'Jalalabad',    'en' => 'Jalalabad', 'hy' => 'Ջալալաբադ', 'zh' => '贾拉拉巴德',     'country' => 'AF', 'lat' => 34.4289,  'lng' => 70.4533],
+    'MES' => ['name' => 'Mezar-ı Şerif','en' => 'Mazar-i-Sharif', 'hy' => 'Մազարի Շարիֆ', 'zh' => '马扎里沙里夫','country' => 'AF', 'lat' => 36.7061,  'lng' => 67.1108],
+    'BHL' => ['name' => 'Belh',         'en' => 'Balkh', 'hy' => 'Բալխ', 'zh' => '巴尔赫',         'country' => 'AF', 'lat' => 36.7564,  'lng' => 66.8972],
 
     // Arnavutluk
-    'SHK' => ['name' => 'İşkodra',      'en' => 'Shkoder',       'country' => 'AL', 'lat' => 42.0693,  'lng' => 19.5033],
-    'LSH' => ['name' => 'Lushnja',      'en' => 'Lushnje',       'country' => 'AL', 'lat' => 40.9419,  'lng' => 19.7050],
-    'TRN' => ['name' => 'Tiran',        'en' => 'Tirana',        'country' => 'AL', 'lat' => 41.3275,  'lng' => 19.8187],
+    'SHK' => ['name' => 'İşkodra',      'en' => 'Shkoder', 'hy' => 'Շկոդեր', 'zh' => '斯库台',       'country' => 'AL', 'lat' => 42.0693,  'lng' => 19.5033],
+    'LSH' => ['name' => 'Lushnja',      'en' => 'Lushnje', 'hy' => 'Լուշնյա', 'zh' => '卢什涅',       'country' => 'AL', 'lat' => 40.9419,  'lng' => 19.7050],
+    'TRN' => ['name' => 'Tiran',        'en' => 'Tirana', 'hy' => 'Տիրանա', 'zh' => '地拉那',        'country' => 'AL', 'lat' => 41.3275,  'lng' => 19.8187],
 
     // Ürdün
-    'MFR' => ['name' => 'El-Mafraq',    'en' => 'Al-Mafraq',     'country' => 'JO', 'lat' => 32.3429,  'lng' => 36.2081],
+    'MFR' => ['name' => 'El-Mafraq',    'en' => 'Al-Mafraq', 'hy' => 'Մաֆրաք', 'zh' => '马夫拉克',     'country' => 'JO', 'lat' => 32.3429,  'lng' => 36.2081],
 
     // Filipinler
-    'MNL' => ['name' => 'Manila',       'en' => 'Manila',        'country' => 'PH', 'lat' => 14.5995,  'lng' => 120.9842],
-    'CTB' => ['name' => 'Cotobato',     'en' => 'Cotabato',      'country' => 'PH', 'lat' => 7.2236,   'lng' => 124.2464],
+    'MNL' => ['name' => 'Manila',       'en' => 'Manila', 'hy' => 'Մանիլա', 'zh' => '马尼拉',        'country' => 'PH', 'lat' => 14.5995,  'lng' => 120.9842],
+    'CTB' => ['name' => 'Cotobato',     'en' => 'Cotabato', 'hy' => 'Կոտաբատո', 'zh' => '哥打巴托',      'country' => 'PH', 'lat' => 7.2236,   'lng' => 124.2464],
 
     // Bangladeş
-    'DHK' => ['name' => 'Dakka',        'en' => 'Dhaka',         'country' => 'BD', 'lat' => 23.8103,  'lng' => 90.4125],
-    'RNG' => ['name' => 'Rangpur',      'en' => 'Rangpur',       'country' => 'BD', 'lat' => 25.7439,  'lng' => 89.2752],
+    'DHK' => ['name' => 'Dakka',        'en' => 'Dhaka', 'hy' => 'Դաքքա', 'zh' => '达卡',         'country' => 'BD', 'lat' => 23.8103,  'lng' => 90.4125],
+    'RNG' => ['name' => 'Rangpur',      'en' => 'Rangpur', 'hy' => 'Ռանգպուր', 'zh' => '朗布尔',       'country' => 'BD', 'lat' => 25.7439,  'lng' => 89.2752],
 
     // Nepal
-    'KTH' => ['name' => 'Katmandu',     'en' => 'Kathmandu',     'country' => 'NP', 'lat' => 27.7172,  'lng' => 85.3240],
-    'BDH' => ['name' => 'Budhanagar',   'en' => 'Budhanagar',    'country' => 'NP', 'lat' => 26.4525,  'lng' => 87.2718],
+    'KTH' => ['name' => 'Katmandu',     'en' => 'Kathmandu', 'hy' => 'Կատմանդու', 'zh' => '加德满都',     'country' => 'NP', 'lat' => 27.7172,  'lng' => 85.3240],
+    'BDH' => ['name' => 'Budhanagar',   'en' => 'Budhanagar', 'hy' => 'Բուդհանագար', 'zh' => '布达纳加尔',    'country' => 'NP', 'lat' => 26.4525,  'lng' => 87.2718],
 
     // Etiyopya
-    'ADD' => ['name' => 'Addis Ababa',  'en' => 'Addis Ababa',   'country' => 'ET', 'lat' => 9.0300,   'lng' => 38.7400],
+    'ADD' => ['name' => 'Addis Ababa',  'en' => 'Addis Ababa', 'hy' => 'Ադիս Աբեբա', 'zh' => '亚的斯亚贝巴',   'country' => 'ET', 'lat' => 9.0300,   'lng' => 38.7400],
 
     // Tunus
-    'TUN' => ['name' => 'Tunus',        'en' => 'Tunis',         'country' => 'TN', 'lat' => 36.8065,  'lng' => 10.1815],
+    'TUN' => ['name' => 'Tunus',        'en' => 'Tunis', 'hy' => 'Թունիս', 'zh' => '突尼斯',         'country' => 'TN', 'lat' => 36.8065,  'lng' => 10.1815],
 
     // Nijer
-    'NIA' => ['name' => 'Niamey',       'en' => 'Niamey',        'country' => 'NG', 'lat' => 13.5116,  'lng' => 2.1254],
-    'TSA' => ['name' => 'Tessaoua',     'en' => 'Tessaoua',      'country' => 'NG', 'lat' => 13.7574,  'lng' => 7.9874],
+    'NIA' => ['name' => 'Niamey',       'en' => 'Niamey', 'hy' => 'Նիամեյ', 'zh' => '尼亚美',        'country' => 'NG', 'lat' => 13.5116,  'lng' => 2.1254],
+    'TSA' => ['name' => 'Tessaoua',     'en' => 'Tessaoua', 'hy' => 'Տեսաուա', 'zh' => '泰萨瓦',      'country' => 'NG', 'lat' => 13.7574,  'lng' => 7.9874],
 
     // Burkina Faso
-    'OUA' => ['name' => 'Ouagadougou',  'en' => 'Ouagadougou',   'country' => 'BF', 'lat' => 12.3714,  'lng' => -1.5197],
-    'KAY' => ['name' => 'Kaya',         'en' => 'Kaya',          'country' => 'BF', 'lat' => 13.0917,  'lng' => -1.0844],
+    'OUA' => ['name' => 'Ouagadougou',  'en' => 'Ouagadougou', 'hy' => 'Ուագադուգու', 'zh' => '瓦加杜古',   'country' => 'BF', 'lat' => 12.3714,  'lng' => -1.5197],
+    'KAY' => ['name' => 'Kaya',         'en' => 'Kaya', 'hy' => 'Կայա', 'zh' => '卡亚',          'country' => 'BF', 'lat' => 13.0917,  'lng' => -1.0844],
 
     // Pakistan
-    'GIG' => ['name' => 'Gilgit',       'en' => 'Gilgit',        'country' => 'PK', 'lat' => 35.9221,  'lng' => 74.3087],
+    'GIG' => ['name' => 'Gilgit',       'en' => 'Gilgit', 'hy' => 'Գիլգիթ', 'zh' => '吉尔吉特',        'country' => 'PK', 'lat' => 35.9221,  'lng' => 74.3087],
 
     // Tanzanya
-    'MRG' => ['name' => 'Morogoro',     'en' => 'Morogoro',      'country' => 'TZ', 'lat' => -6.8278,  'lng' => 37.6591],
-    'DRS' => ['name' => 'Darüsselam',   'en' => 'Dar es Salaam', 'country' => 'TZ', 'lat' => -6.7924,  'lng' => 39.2083],
+    'MRG' => ['name' => 'Morogoro',     'en' => 'Morogoro', 'hy' => 'Մորոգորո', 'zh' => '莫罗戈罗',      'country' => 'TZ', 'lat' => -6.8278,  'lng' => 37.6591],
+    'DRS' => ['name' => 'Darüsselam',   'en' => 'Dar es Salaam', 'hy' => 'Դար էս Սալամ', 'zh' => '达累斯萨拉姆', 'country' => 'TZ', 'lat' => -6.7924,  'lng' => 39.2083],
 
     // Sierra Leone
-    'FRT' => ['name' => 'Freetown',     'en' => 'Freetown',      'country' => 'SL', 'lat' => 8.4844,   'lng' => -13.2344],
+    'FRT' => ['name' => 'Freetown',     'en' => 'Freetown', 'hy' => 'Ֆրիթաուն', 'zh' => '弗里敦',      'country' => 'SL', 'lat' => 8.4844,   'lng' => -13.2344],
 ];
 
 /**
