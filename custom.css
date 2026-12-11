@@ -10134,21 +10134,6 @@ html.gallery-paper .mono-inner-wrapper.inner-opening-framed_box .mono-exhibition
 html.gallery-paper .mono-inner-wrapper.inner-opening-story_header .mono-exhibition-spread {
     border-bottom-color: rgba(0, 0, 0, 0.1) !important;
 }
-/* Foto-deneme: solda künye, başlık ve görünüm çubuğu, sağda giriş metni */
-@media (min-width: 901px) {
-    .mono-inner-wrapper.inner-opening-story_header .mono-spread-editorial {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.95fr) !important;
-        /* 1fr satır uzun metnin yüksekliğini emer; görünüm çubuğu başlığın hemen altında kalır */
-        grid-template-rows: auto 1fr !important;
-        column-gap: clamp(24px, 4vw, 56px) !important;
-        align-items: start !important;
-    }
-    .mono-inner-wrapper.inner-opening-story_header .project-lead-narrative {
-        grid-column: 2 !important;
-        grid-row: 1 / span 2 !important;
-    }
-}
 @media (max-width: 900px) {
     .mono-inner-wrapper.inner-stream-framed_masonry:not(.is-contact-sheet) .project-gallery-content {
         grid-template-columns: 1fr !important;
