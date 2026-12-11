@@ -1013,23 +1013,15 @@ lang_bar([
                 </div>
             </div>
 
-            <!-- Otomatik Uyarı Tespit & Tek Tıkla Temizleme Bildirim Barı -->
-            <div id="bannerTranslationWarning" style="display:none; margin:14px 20px 0 20px; padding:10px 14px; background:var(--danger-soft); border:1px solid var(--danger-border); border-radius:6px; align-items:center; justify-content:space-between; gap:12px; font-size:13px; color:var(--danger-text);">
-                <div style="display:flex; align-items:center; gap:8px;">
-                    <span style="font-size:18px;">⚠️</span>
-                    <div>
-                        <strong id="bannerWarningTitle"><?= __a('Hatalı Çeviri / Kota Uyarısı Tespit Edildi!', 'Translation Error / Quota Warning Detected!') ?></strong>
-                        <div id="bannerWarningDesc" style="font-size:12px; color:var(--danger-text); margin-top:2px;">
-                            <?= __a('Bu dilde MYMEMORY WARNING içeren alanlar bulundu. Tek tıkla temizleyebilirsiniz.', 'Fields containing MYMEMORY WARNING found in this language. You can clear them with one click.') ?>
-                        </div>
-                    </div>
+            <!-- Çeviri servisinin uyarı metni alanlara yazıldıysa: tek tıkla temizleme çubuğu -->
+            <div id="bannerTranslationWarning" class="at-banner" role="alert" style="display:none;">
+                <svg class="at-banner-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                <div class="at-banner-text">
+                    <strong id="bannerWarningTitle"><?= __a('Bu dilde çeviri servisinin uyarı metinleri var', 'This language contains translation service warnings') ?></strong>
+                    <div id="bannerWarningDesc"></div>
                 </div>
-                <div style="display:flex; gap:8px; align-items:center; flex-shrink:0;">
-                    <button type="button" onclick="purgeTranslationWarnings(true)" style="background:#e11d48; color:#fff; border:none; padding:5px 12px; font-size:12px; font-weight:600; border-radius:6px; cursor:pointer;">
-                        <?= __a('Hatalı Uyarıları Tek Tıkla Temizle', 'Clear Error Warnings Now') ?>
-                    </button>
-                    <button type="button" onclick="document.getElementById('bannerTranslationWarning').style.display='none'" style="background:transparent; border:none; color:var(--danger-text); cursor:pointer; font-size:16px; padding:2px 6px;">✕</button>
-                </div>
+                <button type="button" class="btn btn-danger btn-sm" onclick="purgeTranslationWarnings(true)"><?= __a('Uyarıları temizle', 'Clear warnings') ?></button>
+                <button type="button" class="at-close" onclick="document.getElementById('bannerTranslationWarning').style.display='none'" aria-label="<?= e(__a('Kapat', 'Close')) ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
             </div>
 
             <div class="card-body">
@@ -2911,9 +2903,9 @@ function purgeTranslationWarnings(showToast) {
 
     if (showToast) {
         if (count > 0) {
-            alert('✓ ' + count + ' ' + <?= json_encode(__a('adet hatalı MyMemory uyarı metni başarıyla temizlendi.', 'faulty MyMemory warning texts were cleaned up successfully.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '');
+            window.adminToast(<?= json_encode(__a('%s uyarı metni temizlendi.', '%s warning texts cleared.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', count), 'success');
         } else {
-            alert('Aktif dilde (' + lang.toUpperCase() + <?= json_encode(__a(') herhangi bir hatalı uyarı metni tespit edilmedi.', ') no faulty warning text was found.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+            window.adminToast(<?= json_encode(__a('Bu dilde uyarı metni bulunmadı.', 'No warning text found in this language.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, 'info');
         }
     }
 }
@@ -2954,7 +2946,7 @@ function clearAllFieldsCurrentLangNow(lang, langUpper) {
 
     renderStoryCanvas();
     checkLanguageForWarnings(lang);
-    alert('✓ ' + langUpper + ' ' + <?= json_encode(__a('diline ait tüm alanlar temizlendi.', 'language: all fields were cleared.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '');
+    alert(langUpper + ' ' + <?= json_encode(__a('diline ait tüm alanlar temizlendi.', 'language: all fields were cleared.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '');
 }
 
 // Dil Değişiminde veya Sayfa Açılışında Hatalı Uyarı Denetimi
@@ -2986,7 +2978,7 @@ function checkLanguageForWarnings(lang) {
         banner.style.display = 'flex';
         var desc = document.getElementById('bannerWarningDesc');
         if (desc) {
-            desc.textContent = lang.toUpperCase() + ' ' + <?= json_encode(__a('dilinde MyMemory çeviri limiti uyarısı içeren', 'language containing a MyMemory translation limit warning'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ' ' + count + ' ' + <?= json_encode(__a('alan tespit edildi. Tek tıkla temizleyebilirsiniz.', 'fields detected. You can clean them up with one click.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '';
+            desc.textContent = <?= json_encode(__a('%s alana servisin kota uyarısı yazılmış. Temizlenince bu alanlar boş kalır.', 'The service quota warning was written into %s fields. Clearing leaves them empty.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', count);
         }
     } else {
         banner.style.display = 'none';
@@ -3001,38 +2993,33 @@ function openTranslateModal(srcLang, targetLang, tasks) {
     var modal = document.getElementById('modalAutoTranslateProgress');
     if (!modal) return;
 
-    var sObj = (typeof SITE_LANGUAGES !== 'undefined' && SITE_LANGUAGES.find(function(l) { return l.code === srcLang; })) || { flag: '🌐', name_tr: srcLang.toUpperCase() };
-    var tObj = (typeof SITE_LANGUAGES !== 'undefined' && SITE_LANGUAGES.find(function(l) { return l.code === targetLang; })) || { flag: '🌐', name_tr: targetLang.toUpperCase() };
-
+    var langLabel = function (code) {
+        var l = (typeof SITE_LANGUAGES !== 'undefined' && SITE_LANGUAGES.find(function (x) { return x.code === code; })) || {};
+        return '<span class="at-code">' + escapeHtml(code.toUpperCase()) + '</span> ' + escapeHtml(l.name_native || '');
+    };
     var langPairEl = document.getElementById('modalTranslateLangPair');
-    if (langPairEl) {
-        langPairEl.innerHTML = (sObj.flag || '🌐') + ' ' + (sObj.name_tr || srcLang.toUpperCase()) + ' ➔ ' + (tObj.flag || '🌐') + ' ' + (tObj.name_tr || targetLang.toUpperCase());
-    }
+    if (langPairEl) langPairEl.innerHTML = langLabel(srcLang) + ' → ' + langLabel(targetLang);
 
     var listEl = document.getElementById('modalTranslateTasksList');
     if (listEl) {
+        var waiting = escapeHtml(<?= json_encode(__a('Bekliyor', 'Waiting'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
         listEl.innerHTML = tasks.map(function(t, idx) {
-            var snippet = escapeHtml(t.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-            if (snippet.length > 55) snippet = snippet.substring(0, 52) + '...';
-            return '<div id="task-row-' + idx + '" style="display:flex; align-items:center; justify-content:space-between; padding:8px 12px; border-bottom:1px solid var(--border-subtle); font-size:12px; transition:background 0.2s;">' +
-                '<div style="display:flex; align-items:center; gap:8px; overflow:hidden; padding-right:10px;">' +
-                    '<span style="font-size:14px; flex-shrink:0;">' + t.icon + '</span>' +
-                    '<div style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' +
-                        '<strong style="color:var(--text-main);">' + escapeHtml(t.label) + ':</strong> ' +
-                        '<span style="color:var(--text-muted);">"' + snippet + '"</span>' +
-                    '</div>' +
+            var snippet = escapeHtml(t.text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160));
+            return '<div class="at-row" id="task-row-' + idx + '" data-state="pending">' +
+                '<span class="at-dot" aria-hidden="true"></span>' +
+                '<div>' +
+                    '<div class="at-row-line"><span class="at-row-label">' + escapeHtml(t.label) + '</span> <span class="at-row-src">' + snippet + '</span></div>' +
+                    '<div class="at-row-out" id="task-out-' + idx + '"></div>' +
                 '</div>' +
-                '<div id="task-status-' + idx + '" style="flex-shrink:0;">' +
-                    '<span style="background:var(--bg-canvas-subtle); color:var(--text-muted); font-size:12px; padding:2px 8px; border-radius:10px; font-weight:600;">⏳ Bekliyor</span>' +
-                '</div>' +
+                '<span class="at-row-status" id="task-status-' + idx + '">' + waiting + '</span>' +
             '</div>';
         }).join('');
     }
 
     var alertEl = document.getElementById('modalStatusAlert');
     if (alertEl) {
-        alertEl.style.display = 'none';
-        alertEl.innerHTML = '';
+        alertEl.hidden = true;
+        alertEl.textContent = '';
     }
 
     var btnCancel = document.getElementById('btnCancelTranslate');
@@ -3047,29 +3034,29 @@ function openTranslateModal(srcLang, targetLang, tasks) {
 function updateTaskRowUI(idx, t) {
     var row = document.getElementById('task-row-' + idx);
     var statusEl = document.getElementById('task-status-' + idx);
-    if (!statusEl) return;
+    if (!row || !statusEl) return;
+    row.setAttribute('data-state', t.status);
 
     if (t.status === 'translating') {
-        if (row) {
-            row.style.background = '#f0f9ff';
-            try { row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch(e) {}
-        }
-        statusEl.innerHTML = '<span style="background:#e0f2fe; color:#0284c7; font-size:12px; padding:2px 8px; border-radius:10px; font-weight:600; display:inline-flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; display:inline-block; animation:modalSpin 0.75s linear infinite;"></span> ' + <?= json_encode(__a('Çevriliyor...', 'Translating...'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</span>';
+        try { row.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch(e) {}
+        statusEl.textContent = <?= json_encode(__a('Çevriliyor...', 'Translating...'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     } else if (t.status === 'success') {
-        if (row) row.style.background = '#f0fdf4';
-        var preview = escapeHtml(t.resultText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim());
-        if (preview.length > 28) preview = preview.substring(0, 25) + '...';
-        statusEl.innerHTML = '<span style="background:var(--success-soft); color:var(--success-text); font-size:12px; padding:2px 8px; border-radius:10px; font-weight:600;" title="' + escapeHtml(t.resultText) + '">✅ ' + (preview || <?= json_encode(__a('Tamamlandı', 'Done'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '</span>';
+        var out = document.getElementById('task-out-' + idx);
+        if (out) {
+            out.textContent = t.resultText.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160);
+            out.title = out.textContent;
+        }
+        statusEl.textContent = <?= json_encode(__a('Tamamlandı', 'Done'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     } else if (t.status === 'failed') {
-        if (row) row.style.background = '#fff1f2';
-        statusEl.innerHTML = '<span style="background:var(--danger-soft); color:var(--danger-text); font-size:12px; padding:2px 8px; border-radius:10px; font-weight:600;" title="' + escapeHtml(t.errorMsg || <?= json_encode(__a('Limit aşıldı', 'Limit exceeded'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">⚠️ ' + <?= json_encode(__a('Atlandı (Korundu)', 'Skipped (Kept)'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</span>';
+        statusEl.textContent = <?= json_encode(__a('Atlandı', 'Skipped'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        statusEl.title = t.errorMsg || <?= json_encode(__a('Limit aşıldı', 'Limit exceeded'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     }
 }
 
 function updateModalProgress(completed, total, success, failed, customLabel) {
     var pct = total > 0 ? Math.round((completed / total) * 100) : 0;
     var bar = document.getElementById('modalProgressBar');
-    if (bar) bar.style.width = pct + '%';
+    if (bar) bar.style.transform = 'scaleX(' + (pct / 100) + ')';
     var pctEl = document.getElementById('modalProgressPercent');
     if (pctEl) pctEl.textContent = pct + '%';
 
@@ -3078,14 +3065,16 @@ function updateModalProgress(completed, total, success, failed, customLabel) {
         textEl.textContent = customLabel || (completed + ' / ' + total + ' ' + <?= json_encode(__a('alan tamamlandı', 'fields completed'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '');
     }
 
-    var sTot = document.getElementById('statTotal');
-    if (sTot) sTot.textContent = 'Toplam: ' + total + ' alan';
-    var sSuc = document.getElementById('statSuccess');
-    if (sSuc) sSuc.textContent = '✅ ' + success + ' ' + <?= json_encode(__a('Başarılı', 'Success'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '';
-    var sFail = document.getElementById('statFailed');
-    if (sFail) sFail.textContent = '⚠️ ' + failed + ' Atlanan / Korunan';
-    var sRem = document.getElementById('statRemaining');
-    if (sRem) sRem.textContent = '⏳ ' + Math.max(0, total - completed) + ' Kalan';
+    var statsEl = document.getElementById('modalTranslateStats');
+    if (statsEl) {
+        var parts = [
+            <?= json_encode(__a('%s alan', '%s fields'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', total),
+            <?= json_encode(__a('%s çevrildi', '%s translated'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', success)
+        ];
+        if (failed > 0) parts.push(<?= json_encode(__a('%s atlandı', '%s skipped'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', failed));
+        parts.push(<?= json_encode(__a('%s kaldı', '%s left'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', Math.max(0, total - completed)));
+        statsEl.textContent = parts.join(' · ');
+    }
 }
 
 function finishAutoTranslate(success, failed, total, targetLang) {
@@ -3098,22 +3087,15 @@ function finishAutoTranslate(success, failed, total, targetLang) {
     var btnClose = document.getElementById('btnCloseTranslate');
     if (btnClose) btnClose.style.display = 'inline-block';
 
-    updateModalProgress(total, total, success, failed, <?= json_encode(__a('İşlem Tamamlandı', 'Process Complete'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+    updateModalProgress(total, total, success, failed, <?= json_encode(__a('Çeviri bitti', 'Translation finished'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
 
     var alertEl = document.getElementById('modalStatusAlert');
     if (alertEl) {
-        alertEl.style.display = 'block';
-        if (failed > 0) {
-            alertEl.style.background = '#fff7ed';
-            alertEl.style.border = '1px solid #ffedd5';
-            alertEl.style.color = '#c2410c';
-            alertEl.innerHTML = '⚠️ <strong>' + <?= json_encode(__a('%s alan başarıyla çevrildi.', '%s fields translated successfully.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', success) + '</strong><br>' + <?= json_encode(__a('%s alan çeviri servisi limiti nedeniyle atlandı; hata mesajı yazılmasın diye mevcut hali korundu.', '%s fields were skipped due to the translation service limit; their current content was kept so no error message gets written into them.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', failed);
-        } else {
-            alertEl.style.background = '#f0fdf4';
-            alertEl.style.border = '1px solid #bbf7d0';
-            alertEl.style.color = '#15803d';
-            alertEl.innerHTML = '✅ <strong>' + <?= json_encode(__a('Mükemmel!', 'Perfect!'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</strong> ' + <?= json_encode(__a('%s alanın tamamı seçili dile çevrildi ve tuvale uygulandı.', 'All %s fields were translated into the selected language and applied to the canvas.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', total);
-        }
+        alertEl.hidden = false;
+        alertEl.classList.toggle('is-warning', failed > 0);
+        alertEl.textContent = failed > 0
+            ? <?= json_encode(__a('%s alan başarıyla çevrildi.', '%s fields translated successfully.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', success) + ' ' + <?= json_encode(__a('%s alan çeviri servisi limiti nedeniyle atlandı; hata mesajı yazılmasın diye mevcut hali korundu.', '%s fields were skipped due to the translation service limit; their current content was kept so no error message gets written into them.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', failed)
+            : <?= json_encode(__a('%s alanın tamamı seçili dile çevrildi ve tuvale uygulandı.', 'All %s fields were translated into the selected language and applied to the canvas.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', total);
     }
 }
 
@@ -3130,7 +3112,7 @@ function cancelAutoTranslate() {
 function closeTranslateModal() {
     var hide = function () { var modal = document.getElementById('modalAutoTranslateProgress'); if (modal) modal.style.display = 'none'; };
     if (!isAutoTranslateRunning) return hide();
-    adminConfirm(<?= json_encode(__a('Çeviri sürüyor. Durdurursanız şu ana kadar çevrilen alanlar kalır, kalanlar çevrilmez.', 'Translation in progress. If you stop, fields translated so far are kept; the rest are not translated.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, { title: <?= json_encode(__a('Çeviri durdurulsun mu?', 'Stop the translation?'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, ok: 'Durdur ve kapat', danger: false }).then(function (ok) {
+    adminConfirm(<?= json_encode(__a('Çeviri sürüyor. Durdurursanız şu ana kadar çevrilen alanlar kalır, kalanlar çevrilmez.', 'Translation in progress. If you stop, fields translated so far are kept; the rest are not translated.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, { title: <?= json_encode(__a('Çeviri durdurulsun mu?', 'Stop the translation?'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, ok: <?= json_encode(__a('Durdur ve kapat', 'Stop and close'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, danger: false }).then(function (ok) {
         if (!ok) return;
         cancelTranslateRequested = true;
         hide();
@@ -3146,11 +3128,10 @@ function autoTranslateCurrentLang() {
     var srcLang = detectSourceLang(targetLang);
 
     var tasks = [];
-    function queueTask(label, icon, rawText, applyFn, fieldId) {
+    function queueTask(label, rawText, applyFn, fieldId) {
         if (rawText && String(rawText).trim() !== '') {
             tasks.push({
                 label: label,
-                icon: icon,
                 text: String(rawText),
                 apply: applyFn,
                 fieldId: fieldId,
@@ -3167,7 +3148,7 @@ function autoTranslateCurrentLang() {
     }
     var dstTitle = document.getElementById('input_title_' + targetLang);
     if (srcTitle && dstTitle && srcTitle.value.trim() !== '') {
-        queueTask((<?= json_encode(__a('Başlık', 'Title'), JSON_UNESCAPED_UNICODE) ?>), '📝', srcTitle.value, function(res) {
+        queueTask((<?= json_encode(__a('Başlık', 'Title'), JSON_UNESCAPED_UNICODE) ?>), srcTitle.value, function(res) {
             dstTitle.value = res;
             if (targetLang === 'en') generateSlugEn();
             else if (targetLang === 'tr') generateSlugTr();
@@ -3181,7 +3162,7 @@ function autoTranslateCurrentLang() {
     }
     var dstDesc = document.getElementById('input_description_' + targetLang);
     if (srcDesc && dstDesc && srcDesc.value.trim() !== '') {
-        queueTask((<?= json_encode(__a('Kısa Açıklama', 'Short Description'), JSON_UNESCAPED_UNICODE) ?>), '📄', srcDesc.value, function(res) { dstDesc.value = res; }, 'desc');
+        queueTask((<?= json_encode(__a('Kısa Açıklama', 'Short Description'), JSON_UNESCAPED_UNICODE) ?>), srcDesc.value, function(res) { dstDesc.value = res; }, 'desc');
     }
 
     var srcLoc = document.getElementById('input_location_' + srcLang);
@@ -3190,7 +3171,7 @@ function autoTranslateCurrentLang() {
     }
     var dstLoc = document.getElementById('input_location_' + targetLang);
     if (srcLoc && dstLoc && srcLoc.value.trim() !== '') {
-        queueTask((<?= json_encode(__a('Konum / Coğrafya', 'Location / Geography'), JSON_UNESCAPED_UNICODE) ?>), '📍', srcLoc.value, function(res) { dstLoc.value = res; }, 'loc');
+        queueTask((<?= json_encode(__a('Konum / Coğrafya', 'Location / Geography'), JSON_UNESCAPED_UNICODE) ?>), srcLoc.value, function(res) { dstLoc.value = res; }, 'loc');
     }
 
     var srcIntroEl = document.getElementById('introEditable_' + srcLang);
@@ -3200,7 +3181,7 @@ function autoTranslateCurrentLang() {
     var dstIntroEl = document.getElementById('introEditable_' + targetLang);
     var srcIntroHtml = srcIntroEl ? getRichContent(srcIntroEl) : '';
     if (srcIntroHtml && dstIntroEl) {
-        queueTask(<?= json_encode(__a('Giriş Hikayesi (Intro Story)', 'Intro Story'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, '📖', srcIntroHtml, function(res) {
+        queueTask(<?= json_encode(__a('Giriş metni', 'Intro text'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, srcIntroHtml, function(res) {
             dstIntroEl.innerHTML = res;
             studioIntro[targetLang] = res;
         }, 'intro');
@@ -3213,18 +3194,18 @@ function autoTranslateCurrentLang() {
             var sAlt = b['alt_' + srcLang] || (srcLang !== 'tr' ? (b['alt_tr'] || '') : '');
             if (sAlt) {
                 (function(pn) {
-                    queueTask(<?= json_encode(__a('Fotoğraf #', 'Photo #'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + pn + ' ' + <?= json_encode(__a('Alt Yazısı', 'Caption'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '', '🖼️', sAlt, function(res) { b['alt_' + targetLang] = res; }, 'photo_' + bIdx);
+                    queueTask(<?= json_encode(__a('Fotoğraf %s alt yazısı', 'Photo %s caption'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>.replace('%s', pn), sAlt, function(res) { b['alt_' + targetLang] = res; }, 'photo_' + bIdx);
                 })(photoNum);
             }
         } else if (b.type === 'chapter') {
             var sTitle = b['title_' + srcLang] || (srcLang !== 'tr' ? (b['title_tr'] || '') : '');
             var sLead = b['lead_' + srcLang] || (srcLang !== 'tr' ? (b['lead_tr'] || '') : '');
-            if (sTitle) queueTask(<?= json_encode(__a('Bölüm Başlığı', 'Section Title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, '📑', sTitle, function(res) { b['title_' + targetLang] = res; }, 'ch_title_' + bIdx);
-            if (sLead) queueTask(<?= json_encode(__a('Bölüm Özeti', 'Section Summary'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, '📑', sLead, function(res) { b['lead_' + targetLang] = res; }, 'ch_lead_' + bIdx);
+            if (sTitle) queueTask(<?= json_encode(__a('Bölüm Başlığı', 'Section Title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, sTitle, function(res) { b['title_' + targetLang] = res; }, 'ch_title_' + bIdx);
+            if (sLead) queueTask(<?= json_encode(__a('Bölüm Özeti', 'Section Summary'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, sLead, function(res) { b['lead_' + targetLang] = res; }, 'ch_lead_' + bIdx);
         } else if (b.type === 'text' || b.type === 'quote') {
             var sTxt = b['text_' + srcLang] || (srcLang !== 'tr' ? (b['text_tr'] || '') : '');
-            var typeName = b.type === 'quote' ? <?= json_encode(__a('Alıntı (Quote)', 'Quote'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> : <?= json_encode(__a('Metin Bloğu (Text)', 'Text Block'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-            if (sTxt) queueTask(typeName, '💬', sTxt, function(res) { b['text_' + targetLang] = res; }, 'text_' + bIdx);
+            var typeName = b.type === 'quote' ? <?= json_encode(__a('Alıntı', 'Quote'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> : <?= json_encode(__a('Metin', 'Text'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+            if (sTxt) queueTask(typeName, sTxt, function(res) { b['text_' + targetLang] = res; }, 'text_' + bIdx);
         }
     });
 
@@ -3863,80 +3844,86 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 </script>
 
-<!-- Otomatik Çeviri İlerleme ve Süreç Modalı -->
-<div id="modalAutoTranslateProgress" class="studio-modal-backdrop" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); backdrop-filter:blur(4px); z-index:10000; align-items:center; justify-content:center; padding:16px;">
-    <div class="studio-modal-box" style="background:var(--bg-surface); border-radius:10px; width:100%; max-width:620px; box-shadow:var(--card-shadow); display:flex; flex-direction:column; max-height:85vh; overflow:hidden; border:1px solid var(--border-subtle); animation:modalPopIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); color:var(--text-main);">
-        <!-- Modal Header -->
-        <div style="padding:16px 20px; border-bottom:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; background:var(--bg-surface-2);">
-            <div style="display:flex; align-items:center; gap:10px;">
-                <div style="width:36px; height:36px; border-radius:10px; background:var(--accent-blue-subtle); display:flex; align-items:center; justify-content:center; font-size:18px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg></div>
-                <div>
-                    <h3 style="margin:0; font-size:16px; font-weight:700; color:var(--text-main);"><?= __a('Otomatik Çeviri Asistanı', 'Auto-Translation Assistant') ?></h3>
-                    <div style="font-size:12px; color:var(--text-muted); margin-top:2px;" id="modalTranslateLangPair"></div>
-                </div>
-            </div>
-            <button type="button" onclick="closeTranslateModal()" style="background:transparent; border:none; font-size:20px; color:var(--text-muted); cursor:pointer; padding:4px 8px; border-radius:6px; line-height:1;" title="<?= __a('Kapat', 'Close') ?>">✕</button>
-        </div>
-
-        <!-- Modal Body -->
-        <div style="padding:18px 20px; flex:1; overflow-y:auto; display:flex; flex-direction:column; gap:14px;">
-            <!-- Progress Bar & Summary Stats -->
-            <div style="background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 14px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <div style="font-size:13px; font-weight:600; color:var(--text-main);" id="modalProgressText">
-                        <?= __a('Çeviriye hazırlanıyor...', 'Preparing translation...') ?>
-                    </div>
-                    <div style="font-size:12px; font-weight:700; color:var(--accent-blue);" id="modalProgressPercent">
-                        0%
-                    </div>
-                </div>
-                <!-- Bar -->
-                <div style="height:8px; background:var(--border-subtle); border-radius:999px; overflow:hidden; position:relative;">
-                    <div id="modalProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg, #3b82f6, #6366f1); border-radius:999px; transition:width 0.25s ease;"></div>
-                </div>
-                <!-- Mini Stats Badges -->
-                <div style="display:flex; gap:10px; margin-top:10px; font-size:12px; flex-wrap:wrap;">
-                    <span style="background:var(--bg-surface); border:1px solid var(--border-subtle); padding:2px 8px; border-radius:10px; color:var(--text-muted);" id="statTotal"><?= e(__a('Toplam: 0 alan', 'Total: 0 fields')) ?></span>
-                    <span style="background:rgba(16,185,129,0.15); padding:2px 8px; border-radius:10px; color:var(--success-text); font-weight:600;" id="statSuccess"><?= e(__a('✅ 0 Başarılı', '✅ 0 successful')) ?></span>
-                    <span style="background:rgba(225,29,72,0.15); padding:2px 8px; border-radius:10px; color:var(--danger-text); font-weight:600;" id="statFailed">⚠️ 0 Atlanan / Korunan</span>
-                    <span style="background:var(--accent-blue-subtle); padding:2px 8px; border-radius:10px; color:var(--accent-blue); font-weight:600;" id="statRemaining">⏳ 0 Bekleyen</span>
-                </div>
-            </div>
-
-            <!-- Task Log Items List -->
+<!-- Otomatik çeviri penceresi -->
+<div id="modalAutoTranslateProgress" class="at-backdrop" style="display:none;">
+    <div class="studio-modal-box at-box" role="dialog" aria-modal="true" aria-labelledby="atTitle">
+        <div class="at-head">
             <div>
-                <div style="font-size:12px; font-weight:700; color:var(--text-muted); margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-                    <span><?= __a('İşlem Aşamaları ve Alan Durumları', 'Process Stages & Field Statuses') ?></span>
-                    <span style="font-size:12px; font-weight:400; color:var(--text-sub);" id="modalEngineInfo"><?= __a('Google Translate & Koruma Kalkanı Aktif', 'Google Translate & Protection Shield Active') ?></span>
-                </div>
-                <div id="modalTranslateTasksList" style="max-height:220px; overflow-y:auto; border:1px solid var(--border-subtle); border-radius:6px; background:var(--bg-surface); display:flex; flex-direction:column;">
-                </div>
+                <h3 id="atTitle" class="at-title"><?= __a('Otomatik çeviri', 'Auto-translate') ?></h3>
+                <div class="at-pair" id="modalTranslateLangPair"></div>
             </div>
-
-            <!-- Live Status / Warning Message Area -->
-            <div id="modalStatusAlert" style="display:none; padding:10px 12px; border-radius:6px; font-size:12px;"></div>
+            <button type="button" class="at-close" onclick="closeTranslateModal()" aria-label="<?= e(__a('Kapat', 'Close')) ?>"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
         </div>
 
-        <!-- Modal Footer -->
-        <div style="padding:12px 20px; border-top:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <div style="font-size:12px; color:var(--text-muted);" id="modalFooterHint">
-                <?= __a('Kota aşımları durumunda alanlar hata yazısıyla kirletilmez, orijinal metinler korunur.', 'Fields will never be polluted with error messages upon quota limit; existing content is preserved.') ?>
+        <div class="at-body">
+            <div class="at-progress">
+                <div class="at-progress-row">
+                    <span id="modalProgressText"><?= __a('Çeviriye hazırlanıyor...', 'Preparing translation...') ?></span>
+                    <span class="at-num" id="modalProgressPercent">0%</span>
+                </div>
+                <div class="at-bar"><div id="modalProgressBar" class="at-bar-fill"></div></div>
+                <div class="at-stats at-num" id="modalTranslateStats"></div>
             </div>
-            <div style="display:flex; gap:8px;">
-                <button type="button" id="btnCancelTranslate" class="btn btn-secondary btn-sm" onclick="cancelAutoTranslate()" style="display:inline-block; font-size:12px;">
-                    <?= __a('Durdur', 'Stop') ?>
-                </button>
-                <button type="button" id="btnCloseTranslate" class="btn btn-primary btn-sm" onclick="closeTranslateModal()" style="display:none; font-size:12px;">
-                    <?= __a('Tamamlandı', 'Done') ?>
-                </button>
+            <div id="modalTranslateTasksList" class="at-list"></div>
+            <div id="modalStatusAlert" class="at-note" hidden></div>
+        </div>
+
+        <div class="at-foot">
+            <span class="at-hint"><?= __a('Kota dolarsa alanlar olduğu gibi kalır', 'If the quota runs out, fields stay as they are') ?></span>
+            <div class="at-actions">
+                <button type="button" id="btnCancelTranslate" class="btn btn-secondary btn-sm" onclick="cancelAutoTranslate()"><?= __a('Durdur', 'Stop') ?></button>
+                <button type="button" id="btnCloseTranslate" class="btn btn-primary btn-sm" onclick="closeTranslateModal()" style="display:none;"><?= __a('Tamamlandı', 'Done') ?></button>
             </div>
         </div>
     </div>
 </div>
 
 <style>
-@keyframes modalSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-@keyframes modalPopIn { 0% { opacity: 0; transform: scale(0.96); } 100% { opacity: 1; transform: scale(1); } }
+/* Otomatik çeviri penceresi ve uyarı çubuğu: renkler panel değişkenlerinden, koyu temaya kendiliğinden uyar */
+.at-backdrop { position: fixed; inset: 0; z-index: 10000; align-items: center; justify-content: center; padding: 16px; background: rgba(15, 23, 42, 0.5); }
+[data-theme="dark"] .at-backdrop { background: rgba(0, 0, 0, 0.6); }
+.at-box { width: 100%; max-width: 620px; max-height: 85vh; display: flex; flex-direction: column; overflow: hidden; background: var(--bg-surface); color: var(--text-main); border: 1px solid var(--border-subtle); border-radius: var(--card-radius); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22); animation: atIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
+.at-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--border-subtle); }
+.at-title { margin: 0; font-size: var(--fs-lg); font-weight: 600; color: var(--text-main); }
+.at-pair { margin-top: 4px; font-size: var(--fs-sm); color: var(--text-muted); }
+.at-code { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.02em; padding: 1px 4px; border: 1px solid var(--border-light); border-radius: 4px; color: var(--text-main); }
+.at-close { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; flex-shrink: 0; padding: 0; background: transparent; border: none; border-radius: var(--r-sm); color: var(--text-muted); cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; }
+.at-close:hover { background: var(--bg-hover); color: var(--text-main); }
+.at-close:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.at-body { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 20px; }
+.at-progress-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: var(--fs-sm); color: var(--text-main); }
+.at-num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+#modalProgressPercent { font-size: var(--fs-xs); color: var(--text-muted); }
+.at-bar { height: 4px; margin-top: 8px; background: var(--border-subtle); border-radius: 2px; overflow: hidden; }
+.at-bar-fill { height: 100%; background: var(--accent-blue); transform: scaleX(0); transform-origin: left; transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.at-stats { margin-top: 8px; font-size: var(--fs-xs); color: var(--text-muted); }
+.at-list { max-height: 240px; overflow-y: auto; border: 1px solid var(--border-subtle); border-radius: 8px; }
+.at-row { display: grid; grid-template-columns: 8px minmax(0, 1fr) auto; align-items: start; line-height: 18px; gap: 12px; padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); font-size: var(--fs-xs); }
+.at-row:last-child { border-bottom: none; }
+.at-dot { width: 8px; height: 8px; margin-top: 5px; border-radius: 50%; background: var(--text-light); align-self: start; }
+.at-row[data-state="translating"] .at-dot { background: none; border: 2px solid var(--accent-blue); border-right-color: transparent; animation: atSpin 0.75s linear infinite; }
+.at-row[data-state="success"] .at-dot { background: var(--success); }
+.at-row[data-state="failed"] .at-dot { background: var(--warning); }
+.at-row-line, .at-row-out { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.at-row-label { font-weight: 500; color: var(--text-main); }
+.at-row-src { color: var(--text-muted); }
+.at-row-out { margin-top: 2px; color: var(--text-main); }
+.at-row-out:empty { display: none; }
+.at-row-status { color: var(--text-muted); white-space: nowrap; }
+.at-row[data-state="failed"] .at-row-status { color: var(--warning-text); }
+.at-note { padding: 12px 16px; border-radius: 8px; font-size: var(--fs-xs); line-height: 1.5; border: 1px solid var(--success-border); background: var(--success-soft); color: var(--success-text); }
+.at-note.is-warning { border-color: var(--warning-border); background: var(--warning-soft); color: var(--warning-text); }
+.at-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 12px 20px; border-top: 1px solid var(--border-subtle); background: var(--bg-surface-2); }
+.at-hint { font-size: var(--fs-xs); color: var(--text-muted); }
+.at-actions { display: flex; gap: 8px; }
+.at-banner { align-items: center; gap: 12px; margin: 16px 20px 0; padding: 12px 16px; background: var(--danger-soft); border: 1px solid var(--danger-border); border-radius: 8px; font-size: var(--fs-sm); color: var(--danger-text); }
+.at-banner-icon { flex-shrink: 0; align-self: flex-start; margin-top: 2px; }
+.at-banner-text { flex: 1; min-width: 0; }
+.at-banner-text strong { font-weight: 600; }
+.at-banner-text div { margin-top: 2px; font-size: var(--fs-xs); }
+.at-banner .at-close { width: 28px; height: 28px; color: var(--danger-text); }
+@keyframes atSpin { to { transform: rotate(360deg); } }
+@keyframes atIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 </style>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>
