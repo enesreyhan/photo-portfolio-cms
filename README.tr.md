@@ -23,6 +23,8 @@ Fotoğrafçılar için çok dilli portfolyo sitesi ve yönetim paneli. Saf PHP i
 - [Güvenlik notları](#güvenlik-notları)
 - [Lisans](#lisans)
 
+Her özelliğin adım adım kullanımı: **[Kullanım rehberi](docs/guide.tr.md)**.
+
 ---
 
 ## Web sitesi
