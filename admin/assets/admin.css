@@ -998,7 +998,7 @@ body.sidebar-collapsed .ui-lang-menu { display: none; }
 
 .card-title {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-main);
     margin: 0;
     display: flex;
@@ -1014,7 +1014,7 @@ body.sidebar-collapsed .ui-lang-menu { display: none; }
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 14px;
+    gap: 16px;
     margin-bottom: 24px;
 }
 
@@ -1022,25 +1022,26 @@ body.sidebar-collapsed .ui-lang-menu { display: none; }
     background: var(--bg-surface);
     border: 1px solid var(--border-subtle);
     border-radius: var(--card-radius);
-    padding: 16px 18px;
+    padding: 16px 20px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
     box-shadow: var(--card-shadow);
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease;
 }
 
 .kpi-card:hover {
     border-color: var(--border-light);
-    transform: translateY(-1px);
 }
 
+a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
 .kpi-icon-box {
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     border-radius: 10px;
-    background: var(--accent-blue-subtle);
-    color: var(--accent-blue);
+    background: var(--bg-surface-2);
+    color: var(--text-muted);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1049,19 +1050,20 @@ body.sidebar-collapsed .ui-lang-menu { display: none; }
 
 .kpi-meta-label {
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 500;
+    line-height: 16px;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 
+/* Rakam: mono künye */
 .kpi-value-num {
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--text-main);
-    line-height: 1.15;
+    line-height: 28px;
     font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
 }
 
 /* ── Düğmeler (Buttons) ── */
@@ -2005,6 +2007,8 @@ body.sidebar-collapsed .ui-lang-menu { display: none; }
     .admin-breadcrumbs .breadcrumb-current { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 38vw; display: inline-block; }
     .topbar-link-btn span { display: none; }
     .admin-content { padding: 18px 16px 40px; }
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .kpi-card { padding: 12px 16px; }
     .page-header-title { font-size: 22px; }
     .card-header, .card-body { padding-left: 16px; padding-right: 16px; }
     html, body { overflow-x: hidden; }

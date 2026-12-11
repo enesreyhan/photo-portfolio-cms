@@ -545,7 +545,6 @@ return [
     'Homepage' => 'Ana Sayfa',
     'Homepage Layout & Template Settings' => 'Ana Sayfa Şablon & Tasarım Ayarları',
     'Homepage Photo Showcase' => 'Ana Sayfa Fotoğraf Seçkisi',
-    'Homepage Showcase' => 'Ana Sayfa Seçkisi',
     'Homepage Templates' => 'Ana Sayfa',
     'Homepage Templates & Showcase' => 'Ana Sayfa & Vitrin',
     'homepage_settings_sub' => 'Ana sayfa fotoğraf vitrini, tam ekran slayt, monografi split, müze paspartu, film şeridi ve ızgara düzenlerini canlı önizleme ile yönetin.',

@@ -542,7 +542,6 @@ return [
     'Homepage' => 'Homepage',
     'Homepage Layout & Template Settings' => 'Homepage Layout & Template Settings',
     'Homepage Photo Showcase' => 'Homepage Photo Showcase',
-    'Homepage Showcase' => 'Homepage Showcase',
     'Homepage Templates' => 'Homepage Templates',
     'Homepage Templates & Showcase' => 'Homepage Templates & Showcase',
     'homepage_settings_sub' => 'Manage homepage showcase, full-bleed slider, monograph split, museum passe-partout, filmstrip, and portfolio grid with live preview.',
