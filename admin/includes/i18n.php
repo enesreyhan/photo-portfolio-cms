@@ -156,7 +156,7 @@ $admin_translations = [
         'direction'           => 'Yön',
         'fallback_lang'       => 'Yedek Dil',
         'completeness'        => 'Çeviri Doluluğu',
-        'story_canvas'        => 'Hikaye Tuvalini Aç →',
+        'story_canvas'        => 'Hikaye tuvalini aç',
 
         // Ana Sayfa Seçkisi
         'homepage_showcase_title' => 'Ana Sayfa Fotoğraf Seçkisi',
@@ -199,14 +199,14 @@ $admin_translations = [
         'translation_studio_title' => 'Merkezi Çeviri Stüdyosu (Toplu Matris)',
         'translation_studio_sub'   => 'Sitedeki tüm dilleri tek ekranda yan yana karşılaştırın, boş alanları tek tıkla otomatik çevirin ve topluca kaydedin.',
         'back_to_languages'        => '← Dil Yönetimine Dön',
-        'translate_all_empty_in_matrix' => 'Tablodaki Tüm Boş Alanları Otomatik Çevir',
-        'translate_column_empty'   => 'Boşları Çevir',
+        'translate_all_empty_in_matrix' => 'Boş alanların hepsini çevir',
+        'translate_column_empty'   => 'Boşları çevir',
         'auto_translated_saved'    => '✓ Çevrildi & Kaydedildi',
-        'tab_portfolio_works'      => 'Portfolyo Çalışmaları',
+        'tab_portfolio_works'      => 'Portfolyo çalışmaları',
         'tab_categories'           => 'Kategoriler',
-        'tab_menus'                => 'Üst Menü Navigasyonu',
-        'tab_slides'               => 'Ana Sayfa Seçkisi',
-        'tab_settings'             => 'Site & SEO Metinleri',
+        'tab_menus'                => 'Üst menü',
+        'tab_slides'               => 'Ana sayfa seçkisi',
+        'tab_settings'             => 'Site ve SEO metinleri',
         'record_item'              => 'Kayıt / Öğe',
 
         // Ayarlar & Özelleştiriciler
@@ -606,7 +606,7 @@ $admin_translations = [
         'direction'           => 'Direction',
         'fallback_lang'       => 'Fallback Language',
         'completeness'        => 'Translation Completeness',
-        'story_canvas'        => 'Open Story Canvas →',
+        'story_canvas'        => 'Open story canvas',
 
         // Homepage Showcase
         'homepage_showcase_title' => 'Homepage Photo Showcase',
@@ -636,14 +636,14 @@ $admin_translations = [
         'translation_studio_title' => 'Central Translation Studio (Bulk Matrix)',
         'translation_studio_sub'   => 'Compare all languages side by side on a single screen, auto-translate empty fields with one click, and save in bulk.',
         'back_to_languages'        => '← Back to Language Management',
-        'translate_all_empty_in_matrix' => 'Auto-Translate All Empty Fields',
-        'translate_column_empty'   => 'Translate Empty',
+        'translate_all_empty_in_matrix' => 'Translate all empty fields',
+        'translate_column_empty'   => 'Translate empty',
         'auto_translated_saved'    => '✓ Translated & Saved',
-        'tab_portfolio_works'      => 'Portfolio Works',
+        'tab_portfolio_works'      => 'Portfolio works',
         'tab_categories'           => 'Categories',
-        'tab_menus'                => 'Top Menu Navigation',
-        'tab_slides'               => 'Homepage Showcase',
-        'tab_settings'             => 'Site & SEO Texts',
+        'tab_menus'                => 'Top menu',
+        'tab_slides'               => 'Homepage showcase',
+        'tab_settings'             => 'Site and SEO texts',
         'record_item'              => 'Record / Item',
 
         // Settings & Customizers
