@@ -100,8 +100,11 @@ foreach ($systemPages as $page) {
 }
 
 // 2. Veritabanındaki Tüm İçerikler (Projeler, Seriler, Tekiller, Jurnal)
+// Adres her dilin slug sütunundan kurulur (slug_hy, slug_zh…); gösterilen, sitenin varsayılan dilindeki adres
+$slugSel = implode(', ', array_map(fn($c) => '`' . $c . '`', get_table_slug_columns($pdo, 'items')));
+$defLang = get_default_language();
 $stmt = $pdo->prepare("
-    SELECT id, type, slug, slug_en, slug_tr, title_tr, title_en, description_tr, description_en, cover_image, location, year, date, status
+    SELECT id, type, {$slugSel}, title_tr, title_en, description_tr, description_en, cover_image, location, year, date, status
     FROM `items`
     WHERE `title_tr` LIKE :q 
        OR `title_en` LIKE :q 
@@ -123,8 +126,7 @@ foreach ($items as $item) {
     $subParts = [];
     if (!empty($item['year'])) $subParts[] = $item['year'];
     if (!empty($item['location'])) $subParts[] = $item['location'];
-    $subParts[] = 'EN: /' . ($item['slug_en'] ?: $item['slug']) . '/';
-    $subParts[] = 'TR: /tr/' . ($item['slug_tr'] ?: $item['slug']) . '/';
+    $subParts[] = parse_url(item_url($item, $defLang), PHP_URL_PATH) ?: '';
     if ($item['status'] === 'draft') $subParts[] = __a('Taslak', 'Draft');
 
     $thumbUrl = null;

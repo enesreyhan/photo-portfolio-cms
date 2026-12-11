@@ -67,15 +67,15 @@ $maintenance_on = (get_setting('maintenance_mode', '0') === '1');
 $ga_on          = (trim((string)get_setting('google_analytics', '')) !== '');
 $status_rows = [
     [
-        'label' => __a('Bakım Modu', 'Maintenance Mode'),
+        'label' => __a('Bakım modu', 'Maintenance mode'),
         'on'    => $maintenance_on,
-        'on_t'  => __a('Açık — ziyaretçiler siteyi göremiyor', 'On — visitors cannot see the site'),
+        'on_t'  => __a('Açık', 'On'),
         'off_t' => __a('Kapalı', 'Off'),
         'warn_when_on' => true,
         'href'  => 'settings.php#bakim-modu',
     ],
     [
-        'label' => __a('Ana Sayfa Seçkisi', 'Homepage Showcase'),
+        'label' => __a('tab_slides'),
         'on'    => $n_slides > 0,
         'on_t'  => sprintf(__a('%d fotoğraf', '%d photos'), $n_slides),
         'off_t' => __a('Boş', 'Empty'),
@@ -97,14 +97,14 @@ $status_rows = [
         'href'  => 'settings.php#sayfalar',
     ],
     [
-        'label' => __a('Yasal Metinler (KVKK)', 'Legal Pages (KVKK)'),
+        'label' => __a('Yasal metinler (KVKK)', 'Legal pages (KVKK)'),
         'on'    => (get_setting('legal_pages_enabled', '1') === '1'),
         'on_t'  => __a('Yayında', 'Live'),
         'off_t' => __a('Gizli', 'Hidden'),
         'href'  => 'settings.php#gizlilik',
     ],
     [
-        'label' => __a('Çerez Onayı', 'Cookie Consent'),
+        'label' => __a('Çerez onayı', 'Cookie consent'),
         'on'    => cookie_consent_enabled(),
         'on_t'  => __a('Açık', 'On'),
         'off_t' => __a('Kapalı', 'Off'),
@@ -116,13 +116,13 @@ $status_rows = [
 // ── Dikkat gerektirenler ──
 $attention = [];
 if ($maintenance_on) {
-    $attention[] = [__a('Bakım modu açık: ziyaretçiler siteyi değil bakım ekranını görüyor.', 'Maintenance mode is on: visitors see the maintenance screen instead of the site.'), 'settings.php#bakim-modu', __a('Bakım Modu', 'Maintenance')];
+    $attention[] = [__a('Bakım modu açık: ziyaretçiler siteyi değil bakım ekranını görüyor', 'Maintenance mode is on: visitors see the maintenance screen instead of the site'), 'settings.php#bakim-modu', __a('Bakım modu', 'Maintenance mode')];
 }
 if ($n_unread > 0) {
-    $attention[] = [sprintf(__a('%d okunmamış mesajınız var.', 'You have %d unread messages.'), $n_unread), 'messages.php', __a('Mesajları Aç', 'Open Messages')];
+    $attention[] = [sprintf(__a('Okunmamış mesaj: %d', 'Unread messages: %d'), $n_unread), 'messages.php', __a('Mesajları aç', 'Open messages')];
 }
 if (!cookie_consent_enabled() && $ga_on) {
-    $attention[] = [__a('Google Analytics açık ama çerez onayı kapalı. KVKK gereği ziyaretçiden onay alınması önerilir.', 'Google Analytics is on but cookie consent is off. Asking visitors for consent is recommended.'), 'settings.php#cerez-onayi', __a('Çerez Onayı', 'Cookie Consent')];
+    $attention[] = [__a('Google Analytics açık ama çerez onayı kapalı. KVKK gereği ziyaretçiden onay alınması önerilir.', 'Google Analytics is on but cookie consent is off. Asking visitors for consent is recommended.'), 'settings.php#cerez-onayi', __a('Çerez onayı', 'Cookie consent')];
 }
 
 $type_labels = [
@@ -146,14 +146,19 @@ require __DIR__ . '/includes/header.php';
 .dash-attention { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
 .dash-attention-item {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    padding: 11px 14px; border-radius: 10px;
-    border: 1px solid var(--warning, #f59e0b);
-    background: rgba(245, 158, 11, 0.08);
-    font-size: 13px; color: var(--text-main);
+    padding: 8px 8px 8px 16px; border-radius: 10px;
+    border: 1px solid var(--warning-border);
+    background: var(--warning-soft);
+    font-size: 13px; line-height: 18px; color: var(--text-main);
 }
+/* Uyarı: durum noktası */
+.dash-attention-item > span { display: inline-flex; align-items: center; gap: 8px; }
+.dash-attention-item > span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--warning); flex-shrink: 0; }
 a.kpi-card { text-decoration: none; color: inherit; }
-a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px var(--accent-blue); }
-.kpi-sub { font-size: 12px; font-weight: 500; color: var(--text-muted); font-family: var(--font-body); }
+/* Okunmamış mesaj varsa etiketin önünde nokta */
+a.kpi-card.is-alert .kpi-meta-label { display: flex; align-items: center; gap: 8px; color: var(--text-main); }
+a.kpi-card.is-alert .kpi-meta-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-blue); }
+.kpi-sub { font-size: 12px; font-weight: 400; color: var(--text-muted); font-family: var(--font-body); white-space: nowrap; }
 .dash-list { display: flex; flex-direction: column; }
 .dash-list-item {
     display: flex; align-items: center; gap: 12px;
@@ -163,26 +168,27 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
 .dash-list-item:first-child { border-top: none; }
 .dash-list-item:hover { background: var(--bg-hover); }
 .dash-list-main { min-width: 0; flex: 1; }
-.dash-list-title { font-size: 14px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.dash-list-sub { font-size: 12px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dash-list-title { font-size: 13px; font-weight: 500; line-height: 18px; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dash-list-sub { font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dash-list-meta { font-size: 12px; color: var(--text-sub); font-family: var(--font-mono); flex-shrink: 0; }
 .dash-unread-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-blue); flex-shrink: 0; }
 .dash-read-dot { width: 8px; height: 8px; flex-shrink: 0; }
-.dash-empty { padding: 22px 20px; font-size: 13px; color: var(--text-muted); }
+.dash-empty { padding: 20px; font-size: 13px; color: var(--text-muted); }
 .dash-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .dash-works { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; padding: 16px 20px 20px; }
 .dash-work { text-decoration: none; color: inherit; min-width: 0; }
-.dash-work-img { position: relative; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: var(--bg-surface-2); }
-.dash-work-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .25s ease; }
-.dash-work:hover .dash-work-img img { transform: scale(1.04); }
-.dash-work-badge { position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: rgba(17, 24, 39, 0.78); color: #fff; }
+.dash-work-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-surface-2); } /* fotoğrafta köşe yuvarlama yok */
+.dash-work-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .15s ease; }
+.dash-work:hover .dash-work-img img { opacity: .88; }
+.dash-work:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.dash-work-badge { position: absolute; top: 8px; left: 8px; font-family: var(--font-mono); font-size: 11px; font-weight: 400; line-height: 16px; padding: 0 4px; border-radius: 4px; background: rgba(17, 24, 39, 0.78); color: #fff; }
 .dash-work .dash-list-title { margin-top: 8px; }
-.status-pill { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 6px; white-space: nowrap; }
-.status-pill.is-on { background: var(--success-soft); color: var(--success-text); }
-.status-pill.is-off { background: var(--bg-surface-2); color: var(--text-muted); }
-.status-pill.is-warn { background: rgba(245, 158, 11, 0.15); color: var(--warning-text); }
-[data-theme="dark"] .status-pill.is-on { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-[data-theme="dark"] .status-pill.is-warn { color: #fbbf24; }
+/* Durum: nokta + sade metin */
+.status-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+.status-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text-light); flex-shrink: 0; }
+.status-pill.is-on::before { background: var(--success); }
+.status-pill.is-warn { color: var(--warning-text); }
+.status-pill.is-warn::before { background: var(--warning); }
 </style>
 
 <div class="page-header-wrap">
@@ -192,11 +198,11 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
     </div>
     <div class="dash-actions">
         <a href="item-edit.php" class="btn btn-primary">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-            <span><?= e(__a('Yeni Çalışma', 'New Work')) ?></span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
+            <span><?= e(__a('Yeni çalışma', 'New work')) ?></span>
         </a>
-        <a href="blog-edit.php" class="btn btn-secondary"><?= e(__a('Yeni Yazı', 'New Post')) ?></a>
-        <a href="media.php" class="btn btn-secondary"><?= e(__a('Fotoğraf Yükle', 'Upload Photos')) ?></a>
+        <a href="blog-edit.php" class="btn btn-secondary"><?= e(__a('Yeni yazı', 'New post')) ?></a>
+        <a href="media.php" class="btn btn-secondary"><?= e(__a('Fotoğraf yükle', 'Upload photos')) ?></a>
     </div>
 </div>
 
@@ -205,7 +211,7 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
     <?php foreach ($attention as [$msg, $href, $btn]): ?>
     <div class="dash-attention-item">
         <span><?= e($msg) ?></span>
-        <a href="<?= e($href) ?>" class="btn btn-secondary btn-sm"><?= e($btn) ?> →</a>
+        <a href="<?= e($href) ?>" class="btn btn-secondary btn-sm"><?= e($btn) ?></a>
     </div>
     <?php endforeach; ?>
 </div>
@@ -213,9 +219,8 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
 
 <div class="kpi-grid">
     <a href="stats.php" class="kpi-card">
-        <div class="kpi-icon-box" style="background:rgba(245,158,11,0.12); color:var(--warning-text);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
         <div>
-            <div class="kpi-meta-label"><?= e(__a('Ziyaretçi · Son 30 Gün', 'Visitors · Last 30 Days')) ?></div>
+            <div class="kpi-meta-label"><?= e(__a('Ziyaretçi · son 30 gün', 'Visitors · last 30 days')) ?></div>
             <?php if ($ga): ?>
                 <div class="kpi-value-num"><?= (int)$ga['active_users'] ?> <span class="kpi-sub"><?= (int)($ga['pageviews'] ?? 0) ?> <?= e(__a('görüntüleme', 'views')) ?></span></div>
             <?php else: ?>
@@ -224,23 +229,20 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
         </div>
     </a>
     <a href="portfolio.php" class="kpi-card">
-        <div class="kpi-icon-box" style="background:rgba(16,185,129,0.12); color:var(--success-text);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M17 3v18"/><path d="M3 12h18"/></svg></div>
         <div>
-            <div class="kpi-meta-label"><?= e(__a('Yayındaki Çalışma', 'Published Works')) ?></div>
+            <div class="kpi-meta-label"><?= e(__a('Yayındaki çalışma', 'Published works')) ?></div>
             <div class="kpi-value-num"><?= $n_works ?> <span class="kpi-sub">/ <?= $n_works_all ?></span></div>
         </div>
     </a>
     <a href="media.php" class="kpi-card">
-        <div class="kpi-icon-box" style="background:rgba(168,85,247,0.12); color:#a855f7;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div>
         <div>
             <div class="kpi-meta-label"><?= e(__a('Medya', 'Media')) ?></div>
             <div class="kpi-value-num"><?= $n_media ?> <span class="kpi-sub"><?= e(__a('fotoğraf', 'photos')) ?></span></div>
         </div>
     </a>
     <a href="messages.php" class="kpi-card<?= $n_unread > 0 ? ' is-alert' : '' ?>">
-        <div class="kpi-icon-box"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
         <div>
-            <div class="kpi-meta-label"><?= e(__a('Okunmamış Mesaj', 'Unread Messages')) ?></div>
+            <div class="kpi-meta-label"><?= e(__a('Okunmamış mesaj', 'Unread messages')) ?></div>
             <div class="kpi-value-num"><?= $n_unread ?></div>
         </div>
     </a>
@@ -251,11 +253,11 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
         <!-- Son düzenlenen çalışmalar -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title"><?= e(__a('Son Düzenlenen Çalışmalar', 'Recently Edited Works')) ?></h2>
-                <a href="portfolio.php" class="btn btn-secondary btn-sm"><?= e(__a('Portfolyo', 'Portfolio')) ?> →</a>
+                <h2 class="card-title"><?= e(__a('Son düzenlenen çalışmalar', 'Recently edited works')) ?></h2>
+                <a href="portfolio.php" class="btn btn-secondary btn-sm"><?= e(__a('Portfolyo', 'Portfolio')) ?></a>
             </div>
             <?php if (!$recent_items): ?>
-                <div class="dash-empty"><?= e(__a('Henüz çalışma yok.', 'No works yet.')) ?> <a href="item-edit.php" style="color:var(--accent-blue);"><?= e(__a('İlk çalışmanızı ekleyin', 'Add your first work')) ?> →</a></div>
+                <div class="dash-empty"><?= e(__a('Henüz çalışma yok.', 'No works yet.')) ?> <a href="item-edit.php" style="color:var(--accent-blue);"><?= e(__a('İlk çalışmanızı ekleyin', 'Add your first work')) ?></a></div>
             <?php else: ?>
             <div class="dash-works">
                 <?php foreach ($recent_items as $it):
@@ -287,8 +289,8 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
         <!-- Son mesajlar -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title"><?= e(__a('Son Mesajlar', 'Recent Messages')) ?></h2>
-                <a href="messages.php" class="btn btn-secondary btn-sm"><?= e(__a('Tümü', 'All')) ?> →</a>
+                <h2 class="card-title"><?= e(__a('Son mesajlar', 'Recent messages')) ?></h2>
+                <a href="messages.php" class="btn btn-secondary btn-sm"><?= e(__a('Tümü', 'All')) ?></a>
             </div>
             <div class="dash-list">
                 <?php if (!$recent_messages): ?>
@@ -312,8 +314,8 @@ a.kpi-card.is-alert { border-color: var(--accent-blue); box-shadow: 0 0 0 1px va
         <!-- Site durumu -->
         <div class="card">
             <div class="card-header">
-                <h2 class="card-title"><?= e(__a('Site Durumu', 'Site Status')) ?></h2>
-                <a href="settings.php" class="btn btn-secondary btn-sm"><?= e(__a('Ayarlar', 'Settings')) ?> →</a>
+                <h2 class="card-title"><?= e(__a('Site durumu', 'Site status')) ?></h2>
+                <a href="settings.php" class="btn btn-secondary btn-sm"><?= e(__a('Ayarlar', 'Settings')) ?></a>
             </div>
             <div class="dash-list">
                 <?php foreach ($status_rows as $row):
