@@ -1598,10 +1598,10 @@ function renderMediaGrid(images) {
                         '<span class="media-exif-pill">' + exifSnippet.join(' • ') + '</span>' +
                     '</div>' : '') +
                 '<div class="media-actions">' +
-                    '<button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center; padding:4px 8px; font-size:12px;" onclick="openDrawer(' + img.id + ')">' +
+                    '<button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="openDrawer(' + img.id + ')">' +
                         (<?= json_encode(__a('Detaylar & EXIF', 'Details & EXIF'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) +
                     '</button>' +
-                    '<a href="' + img.url + '" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="padding:4px 8px; font-size:12px;" title="' + escapeHtml(<?= json_encode(__a('Görseli Yeni Sekmede Aç', 'Open image in new tab'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">' +
+                    '<a href="' + img.url + '" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="' + escapeHtml(<?= json_encode(__a('Görseli Yeni Sekmede Aç', 'Open image in new tab'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">' +
                         <?= json_encode(__a('Aç ↗', 'Open ↗'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> +
                     '</a>' +
                 '</div>' +
@@ -1689,7 +1689,7 @@ function initOrUpdateMap() {
                 '<h4 style="margin:0 0 4px 0; font-size:14px; font-weight:700;">' + (loc.country_flag ? loc.country_flag + ' ' : '') + loc.city_name + ', ' + loc.country_name + '</h4>' +
                 '<div style="font-size:12px; color:var(--accent-blue); font-weight:700; margin-bottom:6px;">' + loc.count + ' ' + <?= json_encode(__a('Fotoğraf', 'Photos'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</div>' +
                 '<div style="font-size:12px; color:var(--text-muted); line-height:1.4; margin-bottom:10px;"><strong>Projeler:</strong> ' + projectsList + '</div>' +
-                '<button type="button" class="btn btn-primary btn-sm" style="width:100%; justify-content:center; font-size:12px;" onclick="filterByMapCity(\'' + loc.city_code + '\')">' +
+                '<button type="button" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;" onclick="filterByMapCity(\'' + loc.city_code + '\')">' +
                     <?= json_encode(__a('Bu Konumdaki Fotoğrafları Gör →', 'See Photos from This Location →'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> +
                 '</button>' +
             '</div>';
@@ -1832,7 +1832,7 @@ function renderDrawerVariants(variants) {
                 '</div>' +
             '</div>' +
             '<div style="display:flex; gap:6px; flex-shrink:0;">' +
-                '<a href="' + v.url + '" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" style="padding:4px 10px; font-size:12px;">' + (window.MEDIA_I18N.open_btn) + '</a>' +
+                '<a href="' + v.url + '" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">' + (window.MEDIA_I18N.open_btn) + '</a>' +
             '</div>' +
         '</div>';
     }).join('');

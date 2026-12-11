@@ -121,10 +121,10 @@ require __DIR__ . '/includes/header.php';
             <thead>
                 <tr>
                     <th style="width:52px; text-align:center;"><?= e(__a('order')) ?></th>
-                    <th style="width:58px;"><?= e(__a('cover_image', 'Kapak')) ?></th>
+                    <th style="width:58px;"><?= e(__a('cover_image')) ?></th>
                     <th><?= e(__a('title')) ?></th>
                     <th style="width:110px;"><?= e(__a('category')) ?></th>
-                    <th style="width:85px;"><?= e(__a('showcase_photos_count', 'Fotoğraf')) ?></th>
+                    <th style="width:85px;"><?= e(__a('showcase_photos_count')) ?></th>
                     <th style="width:90px;"><?= e(__a('status')) ?></th>
                     <th style="text-align:right; width:130px;"><?= e(__a('actions')) ?></th>
                 </tr>
@@ -181,7 +181,7 @@ require __DIR__ . '/includes/header.php';
                         </span>
                     </td>
                     <td style="text-align:right; white-space:nowrap;">
-                        <a href="<?= e($edit_url) ?>" class="btn btn-secondary btn-sm" style="padding:5px 10px;"><?= e(__a('edit')) ?></a>
+                        <a href="<?= e($edit_url) ?>" class="btn btn-secondary btn-sm"><?= e(__a('edit')) ?></a>
                         <details class="row-menu">
                             <summary class="btn btn-secondary btn-sm" aria-label="<?= e(__a('actions')) ?>">⋯</summary>
                             <div class="row-menu-list">

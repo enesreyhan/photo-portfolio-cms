@@ -932,7 +932,7 @@ if (localStorage.getItem('item_edit_right_collapsed') === 'true') {
 <?php
 // Ortak düzenleyici üst çubuğu: geri bağlantısı düzenleyiciye nereden gelindiyse oraya döner
 if ($return_to === 'pages') { $eb_back = ['pages.php' . ($id > 0 ? '?page=' . rawurlencode('item-' . $id) : ''), __a('Sayfalar', 'Pages')]; }
-elseif ($return_to === 'homepage') { $eb_back = ['homepage.php', __a('Ana Sayfa Seçkisi', 'Homepage selection')]; }
+elseif ($return_to === 'homepage') { $eb_back = ['homepage.php', __a('homepage_showcase_title')]; }
 elseif ($curr_type === 'blog') { $eb_back = [url('admin/blog.php'), __a('Blog', 'Blog')]; }
 else { $eb_back = [url('admin/portfolio.php?cat=' . urlencode($curr_type)), __a('Portfolyo', 'Portfolio')]; }
 ob_start(); ?>

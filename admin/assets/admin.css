@@ -135,7 +135,7 @@ h1, h2, h3, h4, h5, .topbar-title, .card-title, .kpi-number, .sidebar-brand-text
     letter-spacing: -0.025em;
 }
 
-code, pre, .font-mono, .nav-counter, .kpi-badge, .admin-table th, .kbd-pill, .mono-text {
+code, pre, .font-mono, .nav-counter, .kpi-badge, .kbd-pill, .mono-text {
     font-family: var(--font-mono);
 }
 
@@ -1036,18 +1036,6 @@ body.sidebar-collapsed .ui-lang-menu { display: none; }
 
 a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
-.kpi-icon-box {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--bg-surface-2);
-    color: var(--text-muted);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-}
-
 .kpi-meta-label {
     font-size: 12px;
     font-weight: 500;
@@ -1065,23 +1053,35 @@ a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset:
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
 }
+.kpi-sub { font-size: 12px; font-weight: 400; color: var(--text-muted); font-family: var(--font-body); white-space: nowrap; }
+.status-pill { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; line-height: 16px; color: var(--text-muted); white-space: nowrap; }
+.status-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--text-light); flex-shrink: 0; }
+.status-pill.is-on::before { background: var(--success); }
+.status-pill.is-warn { color: var(--warning-text); }
+.status-pill.is-warn::before { background: var(--warning); }
+button.status-pill { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 12px; cursor: pointer; transition: color .15s ease; }
+button.status-pill:hover { color: var(--text-main); }
+button.status-pill:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+.lang-tag { font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--text-muted); text-transform: uppercase; }
 
 /* ── Düğmeler (Buttons) ── */
 .btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 15px;
-    border-radius: 6px;
+    padding: 7px 16px;
+    border-radius: 8px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
     cursor: pointer;
     border: 1px solid transparent;
-    transition: all 0.15s ease;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     font-family: inherit;
-    line-height: 1.4;
+    line-height: 20px;
 }
+.btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
 
 .btn-primary {
     background-color: var(--primary);
@@ -1116,15 +1116,16 @@ a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset:
 }
 
 .btn-danger:hover {
-    background-color: #ef4444;
+    background-color: var(--danger);
     color: #ffffff;
-    border-color: #ef4444;
+    border-color: var(--danger);
 }
 
 .btn-sm {
-    padding: 5px 11px;
+    padding: 4px 12px;
     font-size: 12px;
-    border-radius: 6px;
+    line-height: 18px;
+    border-radius: 8px;
 }
 
 /* ── Tablo ── */
@@ -1140,12 +1141,10 @@ a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset:
 }
 
 .admin-table th, .data-table th, .chrono-table th {
-    padding: 13px 20px;
-    font-family: var(--font-mono);
+    padding: 12px 20px;
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-weight: 500;
+    line-height: 16px;
     color: var(--text-muted);
     border-bottom: 1px solid var(--border-subtle);
     background: var(--bg-surface-2);
@@ -1420,7 +1419,7 @@ a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset:
 [data-theme="dark"] .btn-secondary:hover {
     background: var(--bg-hover) !important;
     border-color: var(--border-light) !important;
-    color: #ffffff !important;
+    color: var(--text-main) !important;
 }
 [data-theme="dark"] .date-filter-pill {
     background: var(--bg-surface) !important;
@@ -1430,11 +1429,6 @@ a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset:
 [data-theme="dark"] .kpi-card {
     background: var(--bg-surface) !important;
     border-color: var(--border-card) !important;
-}
-[data-theme="dark"] .kpi-icon-box {
-    background: var(--bg-surface-2) !important;
-    border-color: var(--border-subtle) !important;
-    color: var(--text-main) !important;
 }
 [data-theme="dark"] .customizer-nav-card {
     background: var(--bg-surface) !important;
@@ -2244,7 +2238,7 @@ a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset:
    <div class="row-menu-list"><a href="…">…</a><button class="is-danger">Sil</button></div></details>
    Kapanma ve yukarı açılma: includes/footer.php */
 .row-menu { position: relative; display: inline-block; vertical-align: middle; }
-.row-menu > summary { list-style: none; cursor: pointer; padding: 4px 10px; line-height: 1; }
+.row-menu > summary { list-style: none; cursor: pointer; padding: 4px 10px; line-height: 18px; }
 .row-menu > summary::-webkit-details-marker { display: none; }
 .row-menu-list {
     position: absolute; right: 0; top: calc(100% + 4px); z-index: 30; min-width: 160px;

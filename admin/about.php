@@ -925,9 +925,9 @@ require __DIR__ . '/includes/image_modal.php';
                                     <th style="width:70px;"><?= e(__a('Sıra', 'Order')) ?></th>
                                     <th style="width:90px;"><?= e(__a('Yıl', 'Year')) ?></th>
                                     <th style="width:130px;"><?= e(__a('Kategori', 'Category')) ?></th>
-                                    <th><?= e(__a('Etkinlik / Eser / Başlık', 'Event / Work / Title')) ?></th>
-                                    <th style="width:220px;"><?= e(__a('Bağlantı Linki (URL)', 'Link (URL)')) ?></th>
-                                    <th><?= e(__a('Mekan / Yayın Detayı', 'Venue / Publication Details')) ?></th>
+                                    <th><?= e(__a('Etkinlik / eser / başlık', 'Event / work / title')) ?></th>
+                                    <th style="width:220px;"><?= e(__a('Bağlantı (URL)', 'Link (URL)')) ?></th>
+                                    <th><?= e(__a('Mekan / yayın detayı', 'Venue / publication details')) ?></th>
                                     <th style="width:60px; text-align:center;"><?= e(__a('İşlem', 'Action')) ?></th>
                                 </tr>
                             </thead>

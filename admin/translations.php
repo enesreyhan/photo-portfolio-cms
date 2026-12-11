@@ -264,7 +264,7 @@ if ($target !== 'all') {
     $data_rows = array_merge($with, $without);
 }
 
-$admin_title = __a('Çeviri Tablosu', 'Translation Table');
+$admin_title = __a('Çeviri tablosu', 'Translation table');
 $breadcrumb_root = __a('bc_system', 'Sistem & Ayarlar');
 $breadcrumb_page = __a('translation_studio_title', 'Merkezi Çeviri Stüdyosu');
 
@@ -381,8 +381,8 @@ require_once __DIR__ . '/includes/header.php';
 
 <?php require_once __DIR__ . '/includes/settings_tabs.php'; render_settings_header_and_tabs('diller'); ?>
 <nav class="subnav-tabs" aria-label="<?= e(__a('Diller bölümü', 'Languages section')) ?>" style="margin-bottom:16px;">
-    <a href="languages.php" class="subnav-tab"><?= e(__a('Diller & Panel Dili', 'Languages & Panel Language')) ?></a>
-    <a href="translations.php" class="subnav-tab is-active"><?= e(__a('Çeviri Tablosu', 'Translation Table')) ?></a>
+    <a href="languages.php" class="subnav-tab"><?= e(__a('Diller', 'Languages')) ?></a>
+    <a href="translations.php" class="subnav-tab is-active"><?= e(__a('Çeviri tablosu', 'Translation table')) ?></a>
 </nav>
 <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
     <p class="page-header-sub" style="margin:0; max-width:70ch;"><?= e(__a('translation_studio_sub')) ?></p>

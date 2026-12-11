@@ -23,7 +23,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     $csrf = $_POST['csrf_token'] ?? '';
 
     if (!verify_csrf($csrf)) {
-        flash('error', 'Güvenlik doğrulaması başarısız (CSRF).');
+        flash('error', __a('Güvenlik doğrulaması başarısız (CSRF).', 'Security check failed (CSRF).'));
         redirect('admin/homepage.php');
     }
 
@@ -41,7 +41,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         $is_active      = !empty($_POST['is_active']) ? 1 : 0;
 
         if (empty($image_path)) {
-            flash('error', 'Lütfen bir fotoğraf seçin veya dosya yolu girin.');
+            flash('error', __a('Bir fotoğraf seçin veya dosya yolu girin', 'Choose a photo or enter a file path'));
         } else {
             $maxWeight = (int)$pdo->query("SELECT COALESCE(MAX(`weight`), 0) FROM `homepage_slides`")->fetchColumn();
             $weight = $maxWeight + 10;
@@ -77,7 +77,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     $pdo->prepare("UPDATE `homepage_slides` SET `title_{$lc}` = ?, `description_{$lc}` = ? WHERE `id` = ?")->execute([$l_t, $l_d, $new_slide_id]);
                 } catch (\Throwable $e) {}
             }
-            flash('success', 'Ana sayfa seçkisine yeni fotoğraf eklendi.');
+            flash('success', __a('Fotoğraf seçkiye eklendi', 'Photo added to the showcase'));
         }
         redirect('admin/homepage.php');
     }
@@ -126,9 +126,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     $pdo->prepare("UPDATE `homepage_slides` SET `title_{$lc}` = ?, `description_{$lc}` = ? WHERE `id` = ?")->execute([$l_t, $l_d, $id]);
                 } catch (\Throwable $e) {}
             }
-            flash('success', 'Seçki fotoğrafı başarıyla güncellendi.');
+            flash('success', __a('Fotoğraf güncellendi', 'Photo updated'));
         } else {
-            flash('error', 'Lütfen fotoğraf dosya yolunu boş bırakmayın.');
+            flash('error', __a('Bir fotoğraf seçin veya dosya yolu girin', 'Choose a photo or enter a file path'));
         }
         redirect('admin/homepage.php');
     }
@@ -247,17 +247,17 @@ require __DIR__ . '/includes/header.php';
             <?= e(__a('homepage_showcase_sub')) ?>
         </p>
     </div>
-    <div class="page-header-actions" style="display:flex; flex-wrap:wrap; gap:10px;">
+    <div class="page-header-actions">
         <a href="<?= url($admin_lang . '/') ?>" target="_blank" class="btn btn-secondary" title="<?= e(__a('view_homepage')) ?>">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
             <span><?= e(__a('view_homepage')) ?></span>
         </a>
         <button type="button" class="btn btn-secondary" onclick="openPortfolioImportModal()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z"/></svg>
             <span><?= e(__a('import_from_portfolio')) ?></span>
         </button>
         <button type="button" class="btn btn-primary" onclick="openSlideModal('add')">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
             <span><?= e(__a('add_new_photo')) ?></span>
         </button>
     </div>
@@ -266,37 +266,24 @@ require __DIR__ . '/includes/header.php';
 <!-- Özet kartları -->
 <div class="kpi-grid">
     <div class="kpi-card">
-        <div class="kpi-icon-box">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-        </div>
         <div>
             <div class="kpi-meta-label"><?= e(__a('total_showcase')) ?></div>
-            <div class="kpi-value-num"><?= $total_slides ?> <span style="font-size:12px; font-weight:500; color:var(--text-muted);"><?= e(__a('showcase_photos_count')) ?></span></div>
+            <div class="kpi-value-num"><?= $total_slides ?></div>
         </div>
     </div>
-
     <div class="kpi-card">
-        <div class="kpi-icon-box" style="background:rgba(16,185,129,0.12); color:var(--success-text);">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-        </div>
         <div>
             <div class="kpi-meta-label"><?= e(__a('active_showcase')) ?></div>
-            <div class="kpi-value-num" style="color:var(--success-text);"><?= $active_slides ?> <span style="font-size:12px; font-weight:500; color:var(--text-muted);"><?= e(__a('status_published')) ?></span></div>
+            <div class="kpi-value-num"><?= $active_slides ?> <span class="kpi-sub">/ <?= $total_slides ?></span></div>
         </div>
     </div>
-
 </div>
 
 <!-- Tablo / Liste Görünümü -->
 <div class="card" style="padding: 0; overflow: hidden; margin-bottom: 30px;">
     <div class="card-header">
-        <div class="card-title">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" x2="21" y1="6" y2="6"/><line x1="8" x2="21" y1="12" y2="12"/><line x1="8" x2="21" y1="18" y2="18"/><line x1="3" x2="3.01" y1="6" y2="6"/><line x1="3" x2="3.01" y1="12" y2="12"/><line x1="3" x2="3.01" y1="18" y2="18"/></svg>
-            <span><?= e(__a('homepage_showcase_title')) ?> (<?= e(__a('reorder_drag')) ?>)</span>
-        </div>
-        <div style="font-size:12px; color:var(--text-sub); font-family:var(--font-mono);">
-            auto-sync
-        </div>
+        <div class="card-title"><?= e(__a('Gösterim sırası', 'Display order')) ?></div>
+        <div style="font-size:12px; color:var(--text-muted);"><?= e(__a('reorder_drag')) ?></div>
     </div>
 
     <div class="table-responsive">
@@ -305,7 +292,7 @@ require __DIR__ . '/includes/header.php';
                 <tr>
                     <th style="width: 50px; text-align: center;"><?= e(__a('order')) ?></th>
                     <th style="width: 120px;"><?= e(__a('image')) ?></th>
-                    <th><?= e(__a('title')) ?> & <?= e(__a('description')) ?></th>
+                    <th><?= e(__a('title')) ?></th>
                     <th style="width: 90px; text-align: center;"><?= e(__a('status')) ?></th>
                     <th style="width: 110px; text-align: right;"><?= e(__a('actions')) ?></th>
                 </tr>
@@ -314,9 +301,9 @@ require __DIR__ . '/includes/header.php';
                 <?php if (empty($slides)): ?>
                     <tr>
                         <td colspan="5" style="text-align: center; color: var(--text-sub); padding: 48px 20px;">
-                            <div style="font-size: 16px; font-weight:600; color:var(--text-main); margin-bottom:6px;"><?= e(__a('Henüz ana sayfa seçkisi oluşturulmadı', 'No homepage selection has been created yet')) ?></div>
+                            <div style="font-size: 14px; font-weight:500; color:var(--text-main); margin-bottom:4px;"><?= e(__a('Henüz ana sayfa seçkisi oluşturulmadı', 'No homepage selection has been created yet')) ?></div>
                             <p style="font-size:13px; color:var(--text-sub); margin-bottom:16px;"><?= e(__a('Portfolyodaki projelerden seçebilir veya medya kütüphanesinden yeni fotoğraf ekleyebilirsiniz.', 'You can choose from projects in your portfolio or add new photos from the media library.')) ?></p>
-                            <button type="button" class="btn btn-primary btn-sm" onclick="openPortfolioImportModal()"><?= e(__a('Portfolyodan İçe Aktar', 'Import from Portfolio')) ?></button>
+                            <button type="button" class="btn btn-primary btn-sm" onclick="openPortfolioImportModal()"><?= e(__a('import_from_portfolio')) ?></button>
                         </td>
                     </tr>
                 <?php else: ?>
@@ -353,7 +340,7 @@ require __DIR__ . '/includes/header.php';
                         if (!$slide_title) {
                             $slide_title = item_field($s, 'title', $admin_lang) ?: ($admin_lang === 'tr' ? ($s['title_tr'] ?: $s['title_en']) : ($s['title_en'] ?: $s['title_tr']));
                         }
-                        $slide_title = $slide_title ?: __a('(Başlıksız Kare)', '(Untitled Slide)');
+                        $slide_title = $slide_title ?: __a('(Başlıksız)', '(Untitled)');
 
                         $slide_desc = '';
                         if ($matched_item) {
@@ -367,20 +354,20 @@ require __DIR__ . '/includes/header.php';
                             <td class="drag-handle-cell drag-handle" title="<?= e(__a('Sıralamak için sürükleyin', 'Drag to reorder')) ?>">
                                 <div style="display:flex; align-items:center; justify-content:center; gap:6px;">
                                     <svg class="drag-grip-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></svg>
-                                    <span class="weight-label" style="font-family:var(--font-mono); font-size:12px; color:var(--text-sub); font-weight:600;"><?= $idx + 1 ?></span>
+                                    <span class="weight-label" style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); font-variant-numeric:tabular-nums;"><?= $idx + 1 ?></span>
                                 </div>
                             </td>
                             <td style="width:96px;">
-                                <a href="<?= e($edit_url) ?>" class="drag-handle" title="<?= e(__a('edit')) ?>" style="width:76px; height:50px; border-radius:6px; overflow:hidden; border:1px solid var(--border-color); background:#000; position:relative; box-shadow:0 2px 6px rgba(0,0,0,0.08); display:block; flex-shrink:0;">
+                                <a href="<?= e($edit_url) ?>" class="drag-handle" title="<?= e(__a('edit')) ?>" style="width:76px; height:50px; overflow:hidden; background:var(--bg-surface-2); position:relative; display:block; flex-shrink:0;">
                                     <img src="<?= e($thumb_url) ?>" width="76" height="50" loading="lazy" decoding="async" alt="<?= e($slide_title) ?>" style="width:76px !important; height:50px !important; max-width:76px !important; max-height:50px !important; object-fit:cover; display:block;" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'76\' height=\'50\' fill=\'%23222\'><rect width=\'76\' height=\'50\'/><text x=\'50%25\' y=\'50%25\' fill=\'%23666\' font-size=\'10\' text-anchor=\'middle\' dy=\'.3em\'><?= e(__a('Görsel Yok', 'No Image')) ?></text></svg>'">
                                 </a>
                             </td>
                             <td>
-                                <a href="<?= e($edit_url) ?>" style="font-weight:600; font-size:14px; color:var(--text-main); text-decoration:none; display:inline-block; margin-bottom:3px;">
+                                <a href="<?= e($edit_url) ?>" style="font-weight:500; font-size:14px; line-height:20px; color:var(--text-main); text-decoration:none; display:inline-block; margin-bottom:4px;">
                                     <?= e($slide_title) ?>
                                 </a>
                                 <?php if ($slide_desc !== ''): ?>
-                                    <div style="font-size:12px; color:var(--text-muted); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                                    <div style="font-size:12px; color:var(--text-muted); line-height:16px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
                                         <?= e($slide_desc) ?>
                                     </div>
                                 <?php endif; ?>
@@ -390,8 +377,8 @@ require __DIR__ . '/includes/header.php';
                                     <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
                                     <input type="hidden" name="action" value="toggle">
                                     <input type="hidden" name="id" value="<?= $s['id'] ?>">
-                                    <button type="submit" class="badge <?= $s['is_active'] ? 'badge-success' : 'badge-neutral' ?>" style="cursor: pointer; border: 1px solid transparent;" title="<?= e(__a('status')) ?>">
-                                        <?= $s['is_active'] ? ('● ' . e(__a('status_published'))) : ('○ ' . e(__a('status_site_hidden'))) ?>
+                                    <button type="submit" class="status-pill<?= $s['is_active'] ? ' is-on' : '' ?>" title="<?= e(__a('Görünürlüğü değiştir', 'Toggle visibility')) ?>">
+                                        <?= e($s['is_active'] ? __a('status_published') : __a('status_site_hidden')) ?>
                                     </button>
                                 </form>
                             </td>
@@ -425,8 +412,8 @@ require __DIR__ . '/includes/header.php';
 <div id="slideModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); z-index:99999; align-items:center; justify-content:center;">
     <div style="background:var(--bg-surface); border-radius:10px; width:92%; max-width:680px; max-height:90vh; display:flex; flex-direction:column; box-shadow:var(--card-shadow); overflow:hidden; border:1px solid var(--border-subtle); animation:modalFadeIn 0.18s ease-out;">
         <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid var(--border-subtle); background:var(--bg-surface-2);">
-            <h3 id="modalTitle" style="font-size:16px; font-weight:700; color:var(--text-main); margin:0;"><?= e(__a('slide_modal_add')) ?></h3>
-            <button type="button" onclick="closeSlideModal()" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:22px; line-height:1;">&times;</button>
+            <h3 id="modalTitle" style="font-size:16px; font-weight:600; color:var(--text-main); margin:0;"><?= e(__a('slide_modal_add')) ?></h3>
+            <button type="button" onclick="closeSlideModal()" aria-label="<?= e(__a('cancel')) ?>" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:22px; line-height:1;">&times;</button>
         </div>
         
         <form method="POST" id="slideForm" style="padding:24px; overflow-y:auto;">
@@ -436,17 +423,17 @@ require __DIR__ . '/includes/header.php';
 
             <!-- 1. Fotoğraf Seçici -->
             <div style="margin-bottom:18px;">
-                <label class="form-label" style="font-weight:600;"><?= e(__a('slide_image_url')) ?> *</label>
+                <label class="form-label" for="input_image_path"><?= e(__a('slide_image_url')) ?></label>
                 <div style="display:flex; gap:8px; margin-bottom:10px;">
                     <input type="text" name="image_path" id="input_image_path" class="form-control" placeholder="<?= e(__a('Örn: uploads/photo.jpg', 'e.g. uploads/photo.jpg')) ?>" required oninput="updateImagePreview(this.value)">
-                    <button type="button" class="btn btn-secondary" onclick="openMediaModalForInput('input_image_path')">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                    <button type="button" class="btn btn-secondary" style="flex-shrink:0; white-space:nowrap;" onclick="openMediaModalForInput('input_image_path')">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
                         <span><?= e(__a('slide_choose_media')) ?></span>
                     </button>
                 </div>
 
                 <!-- Canlı Önizleme -->
-                <div id="image_preview_container" style="display:none; width:100%; height:160px; border-radius:6px; overflow:hidden; border:1px solid var(--border-subtle); background:var(--bg-canvas-subtle); position:relative;">
+                <div id="image_preview_container" style="display:none; width:100%; height:160px; overflow:hidden; border:1px solid var(--border-subtle); background:var(--bg-canvas-subtle); position:relative;">
                     <img id="input_image_path_preview" src="" style="width:100%; height:100%; object-fit:cover;" />
                 </div>
             </div>
@@ -494,13 +481,13 @@ require __DIR__ . '/includes/header.php';
                 $lc = $sl['code'];
                 if (in_array($lc, ['tr', 'en'], true)) continue;
             ?>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; background:var(--bg-canvas-subtle); padding:10px; border-radius:6px; border:1px solid var(--border-subtle);">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px; background:var(--bg-canvas-subtle); padding:12px; border-radius:8px; border:1px solid var(--border-subtle);">
                 <div>
-                    <label class="form-label" style="font-size:12px;"><?= e($sl['flag'] ?? '🌐') ?> <?= e(get_localized_language_name($sl['code'], $admin_lang)) ?> <?= e(__a('title')) ?></label>
+                    <label class="form-label" for="f_title_<?= e($lc) ?>" title="<?= e(get_localized_language_name($lc, $admin_lang)) ?>"><?= e(__a('title')) ?> <span class="lang-tag"><?= e($lc) ?></span></label>
                     <input type="text" name="title_<?= e($lc) ?>" id="f_title_<?= e($lc) ?>" class="form-control" placeholder="<?= e($sl['name_native']) ?>">
                 </div>
                 <div>
-                    <label class="form-label" style="font-size:12px;"><?= e($sl['flag'] ?? '🌐') ?> <?= e(get_localized_language_name($sl['code'], $admin_lang)) ?> <?= e(__a('description')) ?></label>
+                    <label class="form-label" for="f_description_<?= e($lc) ?>" title="<?= e(get_localized_language_name($lc, $admin_lang)) ?>"><?= e(__a('description')) ?> <span class="lang-tag"><?= e($lc) ?></span></label>
                     <input type="text" name="description_<?= e($lc) ?>" id="f_description_<?= e($lc) ?>" class="form-control" placeholder="<?= e($sl['name_native']) ?>">
                 </div>
             </div>
@@ -521,11 +508,11 @@ require __DIR__ . '/includes/header.php';
             <div style="margin-bottom:20px;">
                 <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:13px; font-weight:500;">
                     <input type="checkbox" name="is_active" id="f_is_active" value="1" checked style="width:16px; height:16px;">
-                    <span><?= e(__a('status_active')) ?> (<?= e(__a('active_showcase')) ?>)</span>
+                    <span><?= e(__a('status_published')) ?></span>
                 </label>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:16px;">
+            <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid var(--border-subtle); padding-top:16px;">
                 <button type="button" class="btn btn-secondary" onclick="closeSlideModal()"><?= e(__a('cancel')) ?></button>
                 <button type="submit" class="btn btn-primary" id="btnSubmit"><?= e(__a('save')) ?></button>
             </div>
@@ -539,8 +526,8 @@ require __DIR__ . '/includes/header.php';
 <div id="portfolioImportModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); z-index:99999; align-items:center; justify-content:center;">
     <div style="background:var(--bg-surface); border-radius:10px; width:92%; max-width:600px; max-height:85vh; display:flex; flex-direction:column; box-shadow:var(--card-shadow); overflow:hidden; border:1px solid var(--border-subtle); animation:modalFadeIn 0.18s ease-out;">
         <div style="display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid var(--border-subtle); background:var(--bg-surface-2);">
-            <h3 style="font-size:16px; font-weight:700; color:var(--text-main); margin:0;"><?= e(__a('slide_modal_import')) ?></h3>
-            <button type="button" onclick="closePortfolioImportModal()" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:22px; line-height:1;">&times;</button>
+            <h3 style="font-size:16px; font-weight:600; color:var(--text-main); margin:0;"><?= e(__a('slide_modal_import')) ?></h3>
+            <button type="button" onclick="closePortfolioImportModal()" aria-label="<?= e(__a('cancel')) ?>" style="background:transparent; border:none; color:var(--text-muted); cursor:pointer; font-size:22px; line-height:1;">&times;</button>
         </div>
 
         <form method="POST" style="padding:24px;">
@@ -548,9 +535,9 @@ require __DIR__ . '/includes/header.php';
             <input type="hidden" name="action" value="import_portfolio">
 
             <div style="margin-bottom:20px;">
-                <label class="form-label" style="font-weight:600;"><?= e(__a('category')) ?> / <?= e(__a('record_item')) ?></label>
-                <select name="item_id" class="form-control" required style="font-size:14px; padding:10px 12px;">
-                    <option value="">-- <?= e(__a('portfolio_all_categories')) ?> --</option>
+                <label class="form-label" for="import_item_id"><?= e(__a('Çalışma', 'Work')) ?></label>
+                <select name="item_id" id="import_item_id" class="form-control" required>
+                    <option value=""><?= e(__a('Bir çalışma seçin', 'Choose a work')) ?></option>
                     <?php 
                     $curr_type = '';
                     foreach ($portfolio_items as $item): 
@@ -564,14 +551,14 @@ require __DIR__ . '/includes/header.php';
                         $p_loc   = item_field($item, 'location', $admin_lang) ?: ($item['location'] ?: '—');
                     ?>
                         <option value="<?= $item['id'] ?>">
-                            <?= e($p_title) ?> (<?= e($p_loc) ?> • <?= e($item['year'] ?: '—') ?>)
+                            <?= e($p_title) ?> · <?= e($p_loc) ?>, <?= e($item['year'] ?: '—') ?>
                         </option>
                     <?php endforeach; ?>
                     <?php if ($curr_type !== '') echo '</optgroup>'; ?>
                 </select>
             </div>
 
-            <div style="display:flex; justify-content:flex-end; gap:10px; border-top:1px solid var(--border-subtle); padding-top:16px;">
+            <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px solid var(--border-subtle); padding-top:16px;">
                 <button type="button" class="btn btn-secondary" onclick="closePortfolioImportModal()"><?= e(__a('cancel')) ?></button>
                 <button type="submit" class="btn btn-primary"><?= e(__a('import_from_portfolio')) ?></button>
             </div>
@@ -735,8 +722,8 @@ window.addEventListener('click', function(e) {
 
 <style>
 @keyframes modalFadeIn {
-    from { opacity: 0; transform: scale(0.97) translateY(-8px); }
-    to { opacity: 1; transform: scale(1) translateY(0); }
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 </style>
 

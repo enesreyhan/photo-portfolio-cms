@@ -102,7 +102,7 @@ require __DIR__ . '/includes/header.php';
                 <thead>
                     <tr>
                         <th style="width:72px; padding-left:20px;"><?= __a('Kapak', 'Cover') ?></th>
-                        <th><?= __a('Başlık & Özet', 'Title & Excerpt') ?></th>
+                        <th><?= __a('Başlık ve özet', 'Title and excerpt') ?></th>
                         <th style="width:130px;"><?= __a('Tarih', 'Date') ?></th>
                         <th style="width:110px;"><?= __a('Durum', 'Status') ?></th>
                         <th style="width:190px; text-align:right; padding-right:20px;"><?= __a('İşlemler', 'Actions') ?></th>
