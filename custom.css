@@ -13101,6 +13101,11 @@ html.gallery-white:not(.hp-page) .story-nav-arrow {
 .hp-autoplay-toggle .hp-ic-play,
 .hp-autoplay-toggle[aria-pressed="true"] .hp-ic-pause { display: none; }
 .hp-autoplay-toggle[aria-pressed="true"] .hp-ic-play { display: inline; }
+/* Phones: the slide text fills the bottom, so the counter pill moves top right under the menu */
+@media (max-width: 768px) {
+    #hp-container .hp-frame-counter { top: 84px; right: 18px; bottom: auto; left: auto; }
+    html.hp-page:has(#om-site-header.om-pos-bottom) #hp-container .hp-frame-counter { top: 18px; translate: none; }
+}
 
 /* Heading present for screen readers and search engines, not drawn */
 .er-sr-only {
