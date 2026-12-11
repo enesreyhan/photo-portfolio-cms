@@ -339,7 +339,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             : 'redirect_default';
         set_setting('disabled_lang_behavior', $disabled_beh);
 
-        $sw_format = in_array($_POST['lang_switcher_format'] ?? '', ['code', 'flag', 'flag_code', 'native'], true)
+        $sw_format = in_array($_POST['lang_switcher_format'] ?? '', ['code', 'flag', 'flag_code', 'native', 'dropdown'], true)
             ? $_POST['lang_switcher_format']
             : 'code';
         set_setting('lang_switcher_format', $sw_format);
@@ -795,6 +795,7 @@ dialog.lang-edit-dialog::backdrop {
                         <option value="flag" <?= $curr_sw_fmt === 'flag' ? 'selected' : '' ?>><?= e(__a('Yalnızca Bayrak (🇬🇧 / 🇹🇷)', 'Flag only (🇬🇧 / 🇹🇷)')) ?></option>
                         <option value="flag_code" <?= $curr_sw_fmt === 'flag_code' ? 'selected' : '' ?>><?= e(__a('fmt_flag_code', 'Bayrak + Kısa Kod (🇬🇧 EN / 🇹🇷 TR)')) ?></option>
                         <option value="native" <?= $curr_sw_fmt === 'native' ? 'selected' : '' ?>><?= e(__a('fmt_native', 'Tam Dil Adı (English / Türkçe / Հայերեն)')) ?></option>
+                        <option value="dropdown" <?= $curr_sw_fmt === 'dropdown' ? 'selected' : '' ?>><?= e(__a('Açılır Liste (🌐 ⌄, aramalı)', 'Dropdown (🌐 ⌄, with search)')) ?></option>
                     </select>
 
                     <div style="display:flex; flex-direction:column; gap:6px; margin-top:10px;">

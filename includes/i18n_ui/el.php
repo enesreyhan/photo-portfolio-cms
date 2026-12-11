@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => 'Στοίχιση δεξιά (ζευγαρώνει με το διπλανό αριστερό μπλοκ)',
     'Flag only (🇬🇧 / 🇹🇷)' => 'Μόνο σημαία (🇬🇷 / 🇬🇧)',
     'First banner starts' => 'Το πρώτο banner ξεκινά',
+    'Choose language' => 'Επιλογή γλώσσας',
+    'Search languages…' => 'Αναζήτηση γλώσσας…',
+    'No results' => 'Κανένα αποτέλεσμα',
+    'Dropdown (🌐 ⌄, with search)' => 'Αναπτυσσόμενη λίστα (🌐 ⌄, με αναζήτηση)',
 ];

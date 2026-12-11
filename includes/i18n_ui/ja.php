@@ -3444,4 +3444,8 @@ return [
     'Align Right (pairs with adjacent Left block)' => '右揃え（隣の左ブロックと組になります）',
     'Flag only (🇬🇧 / 🇹🇷)' => '国旗のみ (🇯🇵 / 🇬🇧)',
     'First banner starts' => '最初のバナーの開始位置',
+    'Choose language' => '言語を選択',
+    'Search languages…' => '言語を検索…',
+    'No results' => '該当なし',
+    'Dropdown (🌐 ⌄, with search)' => 'ドロップダウン (🌐 ⌄、検索付き)',
 ];
