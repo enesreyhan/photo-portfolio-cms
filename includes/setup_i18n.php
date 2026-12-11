@@ -16,6 +16,7 @@ function setup_strings(): array {
             'err_user' => 'Kullanıcı adı 3-50 karakter olmalı (harf, rakam, _ . -).',
             'err_pw' => 'Parola en az 10 karakter olmalı.', 'err_match' => 'Parolalar eşleşmiyor.',
             'err_email' => 'Geçerli bir e-posta adresi girin.', 'err_exists' => 'Yönetici hesabı zaten oluşturulmuş. Lütfen giriş yapın.',
+            'panel' => 'Yönetim paneli', 'sign_in' => 'Giriş yap', 'err_login' => 'Kullanıcı adı veya parola hatalı.', 'err_lock' => 'Çok fazla hatalı deneme yapıldı. %d dakika sonra tekrar deneyin.', 'theme' => 'Koyu / açık tema',
         ],
         'en' => [
             'choose' => 'Choose the setup language', 'choose_sub' => 'The admin panel will be set up in this language',
@@ -27,6 +28,7 @@ function setup_strings(): array {
             'err_user' => 'Username must be 3-50 characters (letters, digits, _ . -).',
             'err_pw' => 'Password must be at least 10 characters.', 'err_match' => 'Passwords do not match.',
             'err_email' => 'Enter a valid email address.', 'err_exists' => 'An administrator account already exists. Please sign in.',
+            'panel' => 'Admin panel', 'sign_in' => 'Sign in', 'err_login' => 'Incorrect username or password.', 'err_lock' => 'Too many failed attempts. Try again in %d min.', 'theme' => 'Dark / light theme',
         ],
         'de' => [
             'choose' => 'Installationssprache wählen', 'choose_sub' => 'Das Admin-Panel wird in dieser Sprache eingerichtet',
@@ -38,6 +40,7 @@ function setup_strings(): array {
             'err_user' => 'Der Benutzername muss 3-50 Zeichen lang sein (Buchstaben, Ziffern, _ . -).',
             'err_pw' => 'Das Passwort muss mindestens 10 Zeichen lang sein.', 'err_match' => 'Die Passwörter stimmen nicht überein.',
             'err_email' => 'Geben Sie eine gültige E-Mail-Adresse ein.', 'err_exists' => 'Es gibt bereits ein Administratorkonto. Bitte melden Sie sich an.',
+            'panel' => 'Admin-Panel', 'sign_in' => 'Anmelden', 'err_login' => 'Benutzername oder Passwort ist falsch.', 'err_lock' => 'Zu viele fehlgeschlagene Versuche. Bitte in %d Min. erneut versuchen.', 'theme' => 'Dunkles / helles Design',
         ],
         'fr' => [
             'choose' => 'Choisissez la langue d’installation', 'choose_sub' => 'Le panneau d’administration sera configuré dans cette langue',
@@ -49,6 +52,7 @@ function setup_strings(): array {
             'err_user' => 'Le nom d’utilisateur doit comporter 3 à 50 caractères (lettres, chiffres, _ . -).',
             'err_pw' => 'Le mot de passe doit comporter au moins 10 caractères.', 'err_match' => 'Les mots de passe ne correspondent pas.',
             'err_email' => 'Saisissez une adresse e-mail valide.', 'err_exists' => 'Un compte administrateur existe déjà. Veuillez vous connecter.',
+            'panel' => 'Panneau d’administration', 'sign_in' => 'Se connecter', 'err_login' => 'Nom d’utilisateur ou mot de passe incorrect.', 'err_lock' => 'Trop de tentatives échouées. Réessayez dans %d min.', 'theme' => 'Thème sombre / clair',
         ],
         'es' => [
             'choose' => 'Elige el idioma de instalación', 'choose_sub' => 'El panel de administración se configurará en este idioma',
@@ -60,6 +64,7 @@ function setup_strings(): array {
             'err_user' => 'El nombre de usuario debe tener entre 3 y 50 caracteres (letras, números, _ . -).',
             'err_pw' => 'La contraseña debe tener al menos 10 caracteres.', 'err_match' => 'Las contraseñas no coinciden.',
             'err_email' => 'Introduce un correo electrónico válido.', 'err_exists' => 'Ya existe una cuenta de administrador. Inicia sesión.',
+            'panel' => 'Panel de administración', 'sign_in' => 'Iniciar sesión', 'err_login' => 'Nombre de usuario o contraseña incorrectos.', 'err_lock' => 'Demasiados intentos fallidos. Vuelve a intentarlo en %d min.', 'theme' => 'Tema oscuro / claro',
         ],
         'it' => [
             'choose' => 'Scegli la lingua di installazione', 'choose_sub' => 'Il pannello di amministrazione verrà configurato in questa lingua',
@@ -71,6 +76,7 @@ function setup_strings(): array {
             'err_user' => 'Il nome utente deve avere 3-50 caratteri (lettere, cifre, _ . -).',
             'err_pw' => 'La password deve avere almeno 10 caratteri.', 'err_match' => 'Le password non coincidono.',
             'err_email' => 'Inserisci un indirizzo e-mail valido.', 'err_exists' => 'Esiste già un account amministratore. Accedi.',
+            'panel' => 'Pannello di amministrazione', 'sign_in' => 'Accedi', 'err_login' => 'Nome utente o password errati.', 'err_lock' => 'Troppi tentativi non riusciti. Riprova tra %d min.', 'theme' => 'Tema scuro / chiaro',
         ],
         'pt' => [
             'choose' => 'Escolha o idioma da instalação', 'choose_sub' => 'O painel de administração será configurado neste idioma',
@@ -82,6 +88,7 @@ function setup_strings(): array {
             'err_user' => 'O nome de utilizador deve ter 3 a 50 caracteres (letras, números, _ . -).',
             'err_pw' => 'A palavra-passe deve ter pelo menos 10 caracteres.', 'err_match' => 'As palavras-passe não coincidem.',
             'err_email' => 'Introduza um e-mail válido.', 'err_exists' => 'Já existe uma conta de administrador. Inicie sessão.',
+            'panel' => 'Painel de administração', 'sign_in' => 'Iniciar sessão', 'err_login' => 'Nome de utilizador ou palavra-passe incorretos.', 'err_lock' => 'Demasiadas tentativas falhadas. Tente novamente dentro de %d min.', 'theme' => 'Tema escuro / claro',
         ],
         'ru' => [
             'choose' => 'Выберите язык установки', 'choose_sub' => 'Панель управления будет настроена на этом языке',
@@ -93,6 +100,7 @@ function setup_strings(): array {
             'err_user' => 'Имя пользователя: 3–50 символов (буквы, цифры, _ . -).',
             'err_pw' => 'Пароль должен содержать не менее 10 символов.', 'err_match' => 'Пароли не совпадают.',
             'err_email' => 'Введите корректный адрес эл. почты.', 'err_exists' => 'Учётная запись администратора уже существует. Войдите.',
+            'panel' => 'Панель управления', 'sign_in' => 'Войти', 'err_login' => 'Неверное имя пользователя или пароль.', 'err_lock' => 'Слишком много неудачных попыток. Попробуйте ещё раз через %d мин.', 'theme' => 'Тёмная / светлая тема',
         ],
         'el' => [
             'choose' => 'Επιλέξτε γλώσσα εγκατάστασης', 'choose_sub' => 'Ο πίνακας διαχείρισης θα ρυθμιστεί σε αυτή τη γλώσσα',
@@ -104,6 +112,7 @@ function setup_strings(): array {
             'err_user' => 'Το όνομα χρήστη πρέπει να έχει 3-50 χαρακτήρες (γράμματα, ψηφία, _ . -).',
             'err_pw' => 'Ο κωδικός πρέπει να έχει τουλάχιστον 10 χαρακτήρες.', 'err_match' => 'Οι κωδικοί δεν ταιριάζουν.',
             'err_email' => 'Εισαγάγετε έγκυρο email.', 'err_exists' => 'Υπάρχει ήδη λογαριασμός διαχειριστή. Συνδεθείτε.',
+            'panel' => 'Πίνακας διαχείρισης', 'sign_in' => 'Σύνδεση', 'err_login' => 'Λάθος όνομα χρήστη ή κωδικός.', 'err_lock' => 'Πάρα πολλές αποτυχημένες προσπάθειες. Δοκιμάστε ξανά σε %d λεπ.', 'theme' => 'Σκούρο / φωτεινό θέμα',
         ],
         'hy' => [
             'choose' => 'Ընտրեք տեղադրման լեզուն', 'choose_sub' => 'Կառավարման վահանակը կկարգավորվի այս լեզվով',
@@ -115,6 +124,7 @@ function setup_strings(): array {
             'err_user' => 'Օգտանունը պետք է լինի 3-50 նիշ (տառեր, թվեր, _ . -)։',
             'err_pw' => 'Գաղտնաբառը պետք է լինի առնվազն 10 նիշ։', 'err_match' => 'Գաղտնաբառերը չեն համընկնում։',
             'err_email' => 'Մուտքագրեք վավեր էլ. հասցե։', 'err_exists' => 'Ադմինիստրատորի հաշիվն արդեն կա։ Խնդրում ենք մուտք գործել։',
+            'panel' => 'Կառավարման վահանակ', 'sign_in' => 'Մուտք գործել', 'err_login' => 'Օգտանունը կամ գաղտնաբառը սխալ է։', 'err_lock' => 'Չափազանց շատ սխալ փորձեր։ Կրկին փորձեք %d րոպե անց։', 'theme' => 'Մուգ / բաց թեմա',
         ],
         'hyw' => [
             'choose' => 'Ընտրեցէք տեղադրման լեզուն', 'choose_sub' => 'Կառավարման վահանակը պիտի կարգաւորուի այս լեզուով',
@@ -126,6 +136,7 @@ function setup_strings(): array {
             'err_user' => 'Օգտանունը պէտք է ըլլայ 3-50 նիշ (տառեր, թիւեր, _ . -)։',
             'err_pw' => 'Գաղտնաբառը պէտք է ըլլայ առնուազն 10 նիշ։', 'err_match' => 'Գաղտնաբառերը իրարու չեն համապատասխաներ։',
             'err_email' => 'Մուտքագրեցէք վաւեր ել-նամակի հասցէ։', 'err_exists' => 'Վարիչի հաշիւը արդէն գոյութիւն ունի։ Խնդրեմ մուտք գործեցէք։',
+            'panel' => 'Կառավարման վահանակ', 'sign_in' => 'Մուտք գործել', 'err_login' => 'Օգտանունը կամ գաղտնաբառը սխալ է։', 'err_lock' => 'Չափազանց շատ սխալ փորձեր։ %d վայրկեան ետք կրկին փորձեցէք։', 'theme' => 'Մութ / բաց թեմա',
         ],
         'ar' => [
             'choose' => 'اختر لغة التثبيت', 'choose_sub' => 'سيتم إعداد لوحة التحكم بهذه اللغة',
@@ -137,6 +148,7 @@ function setup_strings(): array {
             'err_user' => 'يجب أن يتكون اسم المستخدم من 3 إلى 50 حرفًا (أحرف، أرقام، _ . -).',
             'err_pw' => 'يجب ألا تقل كلمة المرور عن 10 أحرف.', 'err_match' => 'كلمتا المرور غير متطابقتين.',
             'err_email' => 'أدخل بريدًا إلكترونيًا صالحًا.', 'err_exists' => 'يوجد حساب مسؤول بالفعل. يرجى تسجيل الدخول.',
+            'panel' => 'لوحة الإدارة', 'sign_in' => 'تسجيل الدخول', 'err_login' => 'اسم المستخدم أو كلمة المرور غير صحيحة.', 'err_lock' => 'محاولات فاشلة كثيرة جدًا. حاول مرة أخرى بعد %d دقيقة.', 'theme' => 'السمة الداكنة / الفاتحة',
         ],
         'ur' => [
             'choose' => 'تنصیب کی زبان منتخب کریں', 'choose_sub' => 'ایڈمن پینل اسی زبان میں ترتیب دیا جائے گا',
@@ -148,6 +160,7 @@ function setup_strings(): array {
             'err_user' => 'صارف نام 3 سے 50 حروف کا ہونا چاہیے (حروف، ہندسے، _ . -)۔',
             'err_pw' => 'پاس ورڈ کم از کم 10 حروف کا ہونا چاہیے۔', 'err_match' => 'پاس ورڈ مماثل نہیں ہیں۔',
             'err_email' => 'درست ای میل درج کریں۔', 'err_exists' => 'ایڈمن اکاؤنٹ پہلے سے موجود ہے۔ براہ کرم لاگ ان کریں۔',
+            'panel' => 'انتظامی پینل', 'sign_in' => 'لاگ اِن کریں', 'err_login' => 'صارف نام یا پاس ورڈ غلط ہے۔', 'err_lock' => 'بہت زیادہ ناکام کوششیں۔ %d منٹ بعد دوبارہ کوشش کریں۔', 'theme' => 'گہری / ہلکی تھیم',
         ],
         'hi' => [
             'choose' => 'इंस्टॉलेशन की भाषा चुनें', 'choose_sub' => 'एडमिन पैनल इसी भाषा में सेट किया जाएगा',
@@ -159,6 +172,7 @@ function setup_strings(): array {
             'err_user' => 'उपयोगकर्ता नाम 3-50 अक्षरों का होना चाहिए (अक्षर, अंक, _ . -)।',
             'err_pw' => 'पासवर्ड कम से कम 10 अक्षरों का होना चाहिए।', 'err_match' => 'पासवर्ड मेल नहीं खाते।',
             'err_email' => 'मान्य ईमेल पता दर्ज करें।', 'err_exists' => 'एडमिन खाता पहले से मौजूद है। कृपया लॉग इन करें।',
+            'panel' => 'प्रशासन पैनल', 'sign_in' => 'साइन इन करें', 'err_login' => 'उपयोगकर्ता नाम या पासवर्ड गलत है।', 'err_lock' => 'बहुत अधिक असफल प्रयास। %d मिनट बाद फिर से प्रयास करें।', 'theme' => 'गहरी / हल्की थीम',
         ],
         'ms' => [
             'choose' => 'Pilih bahasa pemasangan', 'choose_sub' => 'Panel pentadbir akan disediakan dalam bahasa ini',
@@ -170,6 +184,7 @@ function setup_strings(): array {
             'err_user' => 'Nama pengguna mesti 3-50 aksara (huruf, nombor, _ . -).',
             'err_pw' => 'Kata laluan mesti sekurang-kurangnya 10 aksara.', 'err_match' => 'Kata laluan tidak sepadan.',
             'err_email' => 'Masukkan alamat e-mel yang sah.', 'err_exists' => 'Akaun pentadbir sudah wujud. Sila log masuk.',
+            'panel' => 'Panel pentadbir', 'sign_in' => 'Log masuk', 'err_login' => 'Nama pengguna atau kata laluan salah.', 'err_lock' => 'Terlalu banyak percubaan gagal. Cuba lagi dalam %d minit.', 'theme' => 'Tema gelap / cerah',
         ],
         'zh' => [
             'choose' => '选择安装语言', 'choose_sub' => '管理面板将以此语言设置',
@@ -181,6 +196,7 @@ function setup_strings(): array {
             'err_user' => '用户名须为 3-50 个字符（字母、数字、_ . -）。',
             'err_pw' => '密码至少需要 10 个字符。', 'err_match' => '两次输入的密码不一致。',
             'err_email' => '请输入有效的电子邮件地址。', 'err_exists' => '管理员账户已存在，请登录。',
+            'panel' => '管理面板', 'sign_in' => '登录', 'err_login' => '用户名或密码错误。', 'err_lock' => '失败次数过多，请在 %d 分钟后重试。', 'theme' => '深色 / 浅色主题',
         ],
         'ja' => [
             'choose' => 'インストール言語を選択', 'choose_sub' => '管理パネルはこの言語で設定されます',
@@ -192,6 +208,7 @@ function setup_strings(): array {
             'err_user' => 'ユーザー名は3〜50文字（英字、数字、_ . -）にしてください。',
             'err_pw' => 'パスワードは10文字以上にしてください。', 'err_match' => 'パスワードが一致しません。',
             'err_email' => '有効なメールアドレスを入力してください。', 'err_exists' => '管理者アカウントは既に存在します。ログインしてください。',
+            'panel' => '管理パネル', 'sign_in' => 'ログイン', 'err_login' => 'ユーザー名またはパスワードが正しくありません。', 'err_lock' => '失敗した試行が多すぎます。%d 分後にもう一度お試しください。', 'theme' => 'ダーク / ライトテーマ',
         ],
         'ko' => [
             'choose' => '설치 언어 선택', 'choose_sub' => '관리자 패널이 이 언어로 설정됩니다',
@@ -203,6 +220,7 @@ function setup_strings(): array {
             'err_user' => '사용자 이름은 3~50자여야 합니다 (문자, 숫자, _ . -).',
             'err_pw' => '비밀번호는 10자 이상이어야 합니다.', 'err_match' => '비밀번호가 일치하지 않습니다.',
             'err_email' => '올바른 이메일 주소를 입력하세요.', 'err_exists' => '관리자 계정이 이미 있습니다. 로그인하세요.',
+            'panel' => '관리자 패널', 'sign_in' => '로그인', 'err_login' => '사용자 이름 또는 비밀번호가 올바르지 않습니다.', 'err_lock' => '실패한 시도가 너무 많습니다. %d분 후에 다시 시도해 주세요.', 'theme' => '다크 / 라이트 테마',
         ],
     ];
 }
