@@ -329,7 +329,6 @@ function design_editor_fields_base(): array {
             'section' => 'menu', 'sub' => 'drawer', 'type' => 'choice', 'default' => 'rounded',
             'tr' => 'Kutunun köşeleri', 'en' => 'Box corners',
             'choices' => ['pill' => ['tr' => 'Yuvarlak', 'en' => 'Round'], 'rounded' => ['tr' => 'Hafif yuvarlak', 'en' => 'Rounded'], 'square' => ['tr' => 'Köşeli', 'en' => 'Sharp']],
-            'show_if' => ['header_drawer_style' => ['card_top_right']],
         ],
         'header_drawer_font_size' => [
             'section' => 'menu', 'sub' => 'drawer', 'type' => 'choice', 'default' => 'normal',
