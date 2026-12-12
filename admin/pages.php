@@ -596,7 +596,7 @@ function pages_table_rows(array $keys, array $nodes, string $parent = ''): strin
 .pg-node.drop-before > .pg-row { box-shadow:inset 0 2px 0 var(--accent-blue, #2563eb); }
 .pg-node.drop-after > .pg-row { box-shadow:inset 0 -2px 0 var(--accent-blue, #2563eb); }
 .pg-empty { margin:6px 16px; font-size:13px; color:var(--text-muted); }
-.pg-menu { position:fixed; z-index:10050; min-width:220px; padding:6px; background:var(--bg-surface); border:1px solid var(--border-card); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.16); }
+.pg-menu { position:fixed; z-index:10050; min-width:220px; max-width:calc(100vw - 16px); padding:6px; background:var(--bg-surface); border:1px solid var(--border-card); border-radius:10px; box-shadow:0 12px 32px rgba(0,0,0,.16); }
 .pg-menu[hidden] { display:none; }
 .pg-menu a, .pg-menu button { all:unset; box-sizing:border-box; display:block; width:100%; padding:8px 10px; border-radius:6px; font-size:13px; color:var(--text-main); cursor:pointer; }
 .pg-menu a:hover, .pg-menu button:hover, .pg-menu a:focus-visible, .pg-menu button:focus-visible { background:var(--bg-surface-2, rgba(0,0,0,.05)); outline:none; }
@@ -877,8 +877,11 @@ textarea.pg-in { min-height:74px; resize:vertical; }
     function closeMenus() { menu.hidden = true; createMenu.hidden = true; }
     function place(m, btn, alignLeft) {
         m.hidden = false;
+        m.style.left = '0px'; // önceki konum genişliği daraltmasın
         var r = btn.getBoundingClientRect(), w = m.offsetWidth, h = m.offsetHeight;
-        var left = alignLeft ? r.left : Math.min(r.right - w, window.innerWidth - w - 8), top = r.bottom + 4;
+        // Sola hizalı menü sağdan taşacaksa düğmenin sağ kenarına hizalanır
+        var left = alignLeft && r.left + w <= window.innerWidth - 8 ? r.left : r.right - w, top = r.bottom + 4;
+        left = Math.min(left, window.innerWidth - w - 8);
         if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 4);
         m.style.left = Math.max(8, left) + 'px';
         m.style.top = top + 'px';
