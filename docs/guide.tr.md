@@ -65,7 +65,7 @@ Her fotoğrafın kendi altyazısı ve odak noktası vardır, kapak da yapılabil
 
 Bir çalışmanın adını değiştirdiğinizde önceki adresini **Eski adresler (buraya yönlendirilir)** alanına yazın, örneğin `/tr/eski-ad/`. Eski adresi açan ziyaretçiler ve arama motorları kalıcı (301) yönlendirmeyle yeni adrese gider; bağlantılar ve sıralamalar korunur.
 
-Sayfa ve kategori adları, her dildeki adresleriyle birlikte **Site ayarları › URL Yönetimi**'nden değiştirilir.
+Sayfa ve kategori adları, her dildeki adresleriyle birlikte **Site ayarları › URL yönetimi**'nden değiştirilir.
 
 ## Ana sayfa
 
@@ -95,7 +95,7 @@ Otomatik çeviri Google Translate'in ücretsiz hizmetini, olmazsa MyMemory'yi ku
 
 ## Blog, Hakkımda ve İletişim
 
-- **Blog:** **Site ayarları › Sayfalar & Özellikler**'den açılır. Yazıların başlığı, adresi, özeti, konusu ya da yeri, gövdesi, odak noktalı kapağı, durumu (yayında, gizli bağlantı, taslak), tarihi ve sırası vardır. Blogun görünümü tasarım düzenleyiciden ayarlanır.
+- **Blog:** **Site ayarları › Sayfalar & özellikler**'den açılır. Yazıların başlığı, adresi, özeti, konusu ya da yeri, gövdesi, odak noktalı kapağı, durumu (yayında, gizli bağlantı, taslak), tarihi ve sırası vardır. Blogun görünümü tasarım düzenleyiciden ayarlanır.
 - **Hakkımda:** biyografi, portre ve sergi, dergi, kitap, basın, TV ve ödüllerden oluşan bir zaman çizelgesi; her kayıtta yıl, bağlantı ve mekân.
 - **İletişim:** form her mesajı **Gelen mesajlar**'a kaydeder ve **Site ayarları › Genel**'deki iletişim adresine e-postayla gönderir. E-posta PHP `mail()` ile gider, yani sunucunuzun e-posta gönderebilmesi gerekir; yerel makinede hiçbir şey gönderilmez. İstenmeyen mesajlar CAPTCHA olmadan süzülür: gizli tuzak alanlar, süre kontrolü, bağlantı sınırı ve adres başına sınır (10 dakikada 5, günde 15 mesaj). Google Maps API anahtarıyla (**Entegrasyonlar**) iletişim sayfasında harita gösterilebilir.
 
@@ -104,7 +104,7 @@ Otomatik çeviri Google Translate'in ücretsiz hizmetini, olmazsa MyMemory'yi ku
 - Dosyaları kütüphaneye sürükleyerek birçoğunu birden yükleyin. Her yükleme AVIF ve WebP'ye dönüştürülür, EXIF bilgisi (makine, objektif, diyafram, enstantane, ISO, tarih) okunur.
 - Klasörler, arama ve süzgeçler (ülke, şehir, yıl, makine…) büyük arşivlerde işinizi kolaylaştırır. `/` tuşu arama kutusuna geçer.
 - Bir fotoğrafı silmeden önce kütüphane onun nerede kullanıldığını gösterir.
-- **Site ayarları › Sayfalar & Özellikler** fotoğrafların sitede nasıl görüntüleneceğini belirler: tam ekran görüntüleyici, düğmeleri (sayaç, slayt gösterisi, yakınlaştırma, makine ve EXIF bilgisi) ve sağ tık/sürükleme koruması.
+- **Site ayarları › Sayfalar & özellikler** fotoğrafların sitede nasıl görüntüleneceğini belirler: tam ekran görüntüleyici, düğmeleri (sayaç, slayt gösterisi, yakınlaştırma, makine ve EXIF bilgisi) ve sağ tık/sürükleme koruması.
 
 ## İstatistikler
 
@@ -129,7 +129,7 @@ Otomatik çeviri Google Translate'in ücretsiz hizmetini, olmazsa MyMemory'yi ku
 
 ## Yedek
 
-**Site ayarları › Hesap & Yedek › Veritabanı Yedeği & İndir** bütün veritabanını (`site.db`) indirir. Fotoğraflar bunun içinde değildir: `uploads/` klasörünü ayrıca yedekleyin (`processed_images/` orijinallerden yeniden üretilebilir). Geri yüklemek için indirdiğiniz dosyayı sunucudaki `site.db`'nin yerine koyun.
+**Site ayarları › Hesap & yedek › Veritabanı yedeği & indir** bütün veritabanını (`site.db`) indirir. Fotoğraflar bunun içinde değildir: `uploads/` klasörünü ayrıca yedekleyin (`processed_images/` orijinallerden yeniden üretilebilir). Geri yüklemek için indirdiğiniz dosyayı sunucudaki `site.db`'nin yerine koyun.
 
 Panel parolası da aynı sekmeden değiştirilir (en az 10 karakter). Giriş yapamıyorsanız README'deki [Parolayı unuttuysanız](../README.tr.md#parolayı-unuttuysanız) bölümüne bakın.
 
@@ -178,4 +178,4 @@ Site klasöründe `php scripts/<ad>.php` ile çalıştırın.
 | `/rss.xml`, `/atom.xml` | Son çalışmaların akışları |
 | `/robots.txt` | `/admin/` dışında her şeye izin verir, site haritasını gösterir |
 
-Sayfalar Open Graph ve Schema.org verisi taşır. Bir sayfa paylaşıldığında görünen görsel **Site ayarları › Logo › Sosyal Medya Paylaşım Kapağı**'ndan ayarlanır; çalışmalar kendi kapaklarını kullanır.
+Sayfalar Open Graph ve Schema.org verisi taşır. Bir sayfa paylaşıldığında görünen görsel **Site ayarları › Logo › Sosyal medya paylaşım kapağı**'ndan ayarlanır; çalışmalar kendi kapaklarını kullanır.

@@ -249,9 +249,9 @@ try {
     $all_categories = $pdo->query("SELECT * FROM `categories` ORDER BY `weight` ASC, `id` ASC")->fetchAll(PDO::FETCH_ASSOC);
 } catch (\Throwable $e) {}
 
-$admin_title     = __a('URL Yönetimi', 'URL Management');
+$admin_title     = __a('URL yönetimi', 'URL management');
 $breadcrumb_root = __a('bc_system', 'Sistem');
-$breadcrumb_page = __a('URL Yönetimi', 'URL Management');
+$breadcrumb_page = __a('URL yönetimi', 'URL management');
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -261,7 +261,7 @@ require __DIR__ . '/includes/header.php';
 <div class="card">
     <div class="card-header">
         <div>
-            <h2 class="card-title"><?= e(__a('URL Yönetimi', 'URL Management')) ?></h2>
+            <h2 class="card-title"><?= e(__a('URL yönetimi', 'URL management')) ?></h2>
             <p class="card-sub"><?= __a('Portfolyo, Blog, Hakkımda, İletişim ve diğer tüm sayfaların görünen isimlerini ve URL adreslerini dilediğiniz gibi değiştirebilirsiniz. Değiştirdiğiniz ana isimler yönetim panelindeki şablonlar ve menülerle otomatik senkronize olur.', 'Customize page names and permalinks. Changes automatically sync across panel templates, sidebars, and public navigation.') ?></p>
         </div>
         <button type="submit" form="pageNamesForm" class="btn btn-primary" style="padding:10px 22px;">
@@ -276,7 +276,7 @@ require __DIR__ . '/includes/header.php';
     <div class="card-header" style="flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
         <div style="display:flex; align-items:center; gap:8px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-muted);"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            <span style="font-size:13px; font-weight:700; color:var(--text-main);"><?= __a('Düzenlenecek Dil Seçimi:', 'Select Language to Edit:') ?></span>
+            <span style="font-size:13px; font-weight:500; color:var(--text-main);"><?= __a('Düzenlenecek dil seçimi:', 'Select language to edit:') ?></span>
         </div>
         <div class="admin-tabs" id="pnLangTabs" style="border:none; margin:0; flex-wrap:wrap;">
             <?php 
@@ -286,7 +286,7 @@ require __DIR__ . '/includes/header.php';
                 $is_act = ($lc === $preferred_lang);
             ?>
             <button type="button" class="tab-btn <?= $is_act ? 'active' : '' ?>" onclick="switchPageNamesTab('<?= e($lc) ?>', this)">
-                <?= e($sl['flag'] ?? '🌐') ?> <?= e($sl['name_native'] ?: strtoupper($lc)) ?>
+                <?= e($sl['name_native'] ?: strtoupper($lc)) ?> <span class="lang-tag"><?= e(strtoupper($lc)) ?></span>
             </button>
             <?php endforeach; ?>
         </div>
@@ -308,10 +308,10 @@ require __DIR__ . '/includes/header.php';
         <div class="card" style="margin-bottom:24px;">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
                 <div>
-                    <h3 class="card-title"><?= __a('1. Portfolyo Ana Başlığı & Kategorileri', '1. Portfolio Main Name & Categories') ?> (<?= e(strtoupper($lc)) ?>)</h3>
+                    <h3 class="card-title"><?= __a('1. Portfolyo ana başlığı & kategorileri', '1. Portfolio main name & categories') ?> (<?= e(strtoupper($lc)) ?>)</h3>
                     <p style="margin:2px 0 0; font-size:12px; color:var(--text-muted);"><?= __a('Portfolyo genel başlığını değiştirdiğinizde sol menüdeki şablon isimleri de ("... Ana Sayfa", "... İç Sayfalar") otomatik güncellenir.', 'Changing the Portfolio main name will automatically update all templates and panel sidebar links.') ?></p>
                 </div>
-                <a href="<?= url('admin/portfolio.php') ?>" class="btn btn-secondary btn-sm"><?= __a('Portfolyo Yönetimi →', 'Portfolio Manager →') ?></a>
+                <a href="<?= url('admin/portfolio.php') ?>" class="btn btn-secondary btn-sm"><?= __a('Portfolyo yönetimi', 'Portfolio manager') ?></a>
             </div>
 
             <div class="table-responsive">
@@ -330,7 +330,7 @@ require __DIR__ . '/includes/header.php';
                                 <div style="display:flex; align-items:center; gap:8px;">
                                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-sub);"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
                                     <div>
-                                        <div style="font-weight:700; font-size:14px; color:var(--text-main);"><?= __a('Paneldeki Portfolyo Menü Adı', 'Portfolio Name in Admin Menu') ?></div>
+                                        <div style="font-weight:600; font-size:14px; color:var(--text-main);"><?= __a('Paneldeki portfolyo menü adı', 'Portfolio name in admin menu') ?></div>
                                         <span style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);"><?= __a('Yalnızca yönetim panelinin sol menüsünde görünür', 'Shown only in the admin sidebar') ?></span>
                                     </div>
                                 </div>
@@ -377,7 +377,7 @@ require __DIR__ . '/includes/header.php';
         <!-- 2. SABİT SAYFALAR -->
         <div class="card" style="margin-bottom:24px;">
             <div class="card-header">
-                <h3 class="card-title"><?= __a('2. Sabit Sayfalar (Blog, Hakkımda, İletişim vb.)', '2. Static Pages (Blog, About, Contact etc.)') ?> (<?= e(strtoupper($lc)) ?>)</h3>
+                <h3 class="card-title"><?= __a('2. Sabit sayfalar (Blog, Hakkımda, İletişim vb.)', '2. Static pages (Blog, About, Contact etc.)') ?> (<?= e(strtoupper($lc)) ?>)</h3>
                 <p style="margin:2px 0 0; font-size:12px; color:var(--text-muted);"><?= __a('Örn: Blog sayfasını "Yazılar", "Haberler", "Günlük" veya "Journal" olarak değiştirebilirsiniz.', 'Rename pages to anything you like. The top menu updates automatically.') ?></p>
             </div>
 
@@ -415,7 +415,7 @@ require __DIR__ . '/includes/header.php';
                             </td>
                             <td style="padding-right:24px;">
                                 <?php if ($is_home_row): ?>
-                                    <span style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono);">/<?= e($lc) ?>/ (<?= __a('Ana Sayfa Kök Dizini', 'Homepage Root') ?>)</span>
+                                    <span style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono);">/<?= e($lc) ?>/ (<?= __a('Ana sayfa kök dizini', 'Homepage root') ?>)</span>
                                 <?php else: ?>
                                     <div style="display:flex; align-items:center; gap:4px;">
                                         <span style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono);">/<?= e($lc) ?>/</span>

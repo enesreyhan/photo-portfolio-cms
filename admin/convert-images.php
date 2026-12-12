@@ -84,13 +84,13 @@ if (is_dir($proc_dir)) {
     }
 }
 
-$admin_title = __a('Görsel Dönüştürücü', 'Image Converter');
+$admin_title = __a('Görsel dönüştürücü', 'Image converter');
 require __DIR__ . '/includes/header.php';
 ?>
 
 <div class="page-header-wrap">
     <div>
-        <h1 class="page-header-title"><?= e(__a('Görsel Dönüştürücü', 'Image Converter')) ?></h1>
+        <h1 class="page-header-title"><?= e(__a('Görsel dönüştürücü', 'Image converter')) ?></h1>
         <p class="page-header-sub"><?= e(__a('Yüklenen fotoğrafların hızlı açılan AVIF ve WebP sürümlerini ve küçük boyutlarını üretir.', 'Generates fast-loading AVIF and WebP versions and smaller sizes of uploaded photos.')) ?></p>
     </div>
 </div>
@@ -106,31 +106,31 @@ require __DIR__ . '/includes/header.php';
 
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:32px;">
             <div style="background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:10px; padding:20px;">
-                <div style="font-size:12px; color:var(--text-sub); text-transform:uppercase; font-weight:600;"><?= e(__a('convert_stat_orig', 'Orijinal Fotoğraflar')) ?></div>
-                <div style="font-size:28px; font-weight:700; color:var(--text-main); margin-top:8px;"><?= $source_count ?></div>
+                <div style="font-size:12px; color:var(--text-sub); font-weight:500;"><?= e(__a('convert_stat_orig', 'Orijinal Fotoğraflar')) ?></div>
+                <div style="font-size:28px; font-weight:500; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--text-main); line-height:36px; margin-top:8px;"><?= $source_count ?></div>
                 <div style="font-size:12px; color:var(--text-sub); margin-top:4px;"><?= e(__a('convert_stat_orig_sub', 'content/ klasöründe')) ?></div>
             </div>
 
             <div style="background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:10px; padding:20px;">
-                <div style="font-size:12px; color:var(--text-sub); text-transform:uppercase; font-weight:600;"><?= e(__a('convert_stat_avif', 'Hazır AVIF Varyantları')) ?></div>
-                <div style="font-size:28px; font-weight:700; color:#34d399; margin-top:8px;"><?= $proc_avif_count ?></div>
-                <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">600w, 920w, 1800w, 2560w</div>
+                <div style="font-size:12px; color:var(--text-sub); font-weight:500;"><?= e(__a('convert_stat_avif', 'Hazır AVIF Varyantları')) ?></div>
+                <div style="font-size:28px; font-weight:500; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--text-main); line-height:36px; margin-top:8px;"><?= $proc_avif_count ?></div>
+                <div style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); margin-top:4px;">600w, 920w, 1800w, 2560w</div>
             </div>
 
             <div style="background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:10px; padding:20px;">
-                <div style="font-size:12px; color:var(--text-sub); text-transform:uppercase; font-weight:600;"><?= e(__a('convert_stat_webp', 'Hazır WebP Varyantları')) ?></div>
-                <div style="font-size:28px; font-weight:700; color:#60a5fa; margin-top:8px;"><?= $proc_webp_count ?></div>
-                <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">600w, 920w, 1800w</div>
+                <div style="font-size:12px; color:var(--text-sub); font-weight:500;"><?= e(__a('convert_stat_webp', 'Hazır WebP Varyantları')) ?></div>
+                <div style="font-size:28px; font-weight:500; font-family:var(--font-mono); font-variant-numeric:tabular-nums; color:var(--text-main); line-height:36px; margin-top:8px;"><?= $proc_webp_count ?></div>
+                <div style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); margin-top:4px;">600w, 920w, 1800w</div>
             </div>
         </div>
 
         <div id="progressContainer" style="display:none; margin-bottom:24px;">
-            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:600; margin-bottom:8px;">
+            <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:500; margin-bottom:8px;">
                 <span id="progressText"><?= e(__a('convert_progress_converting', 'Dönüştürülüyor...')) ?></span>
-                <span id="progressPercent">0%</span>
+                <span id="progressPercent" style="font-family:var(--font-mono); font-variant-numeric:tabular-nums;">0%</span>
             </div>
-            <div style="background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-radius:6px; height:12px; overflow:hidden;">
-                <div id="progressBar" style="background:linear-gradient(90deg, #10b981, #3b82f6); width:0%; height:100%; transition:width 0.2s ease;"></div>
+            <div style="background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-radius:4px; height:4px; overflow:hidden;">
+                <div id="progressBar" style="background:var(--accent-blue); width:100%; height:100%; transform:scaleX(0); transform-origin:left; transition:transform 0.2s ease;"></div>
             </div>
         </div>
 
@@ -166,7 +166,7 @@ function processBatch(offset) {
         .then(function(data) {
             if (data.success) {
                 var pct = data.percent;
-                document.getElementById('progressBar').style.width = pct + '%';
+                document.getElementById('progressBar').style.transform = 'scaleX(' + (pct / 100) + ')';
                 document.getElementById('progressPercent').textContent = pct + '%';
                 document.getElementById('progressText').textContent = data.offset + ' / ' + data.total + ' ' + <?= json_encode(__a('convert_js_photos_processed', 'fotoğraf işlendi...')) ?>;
 

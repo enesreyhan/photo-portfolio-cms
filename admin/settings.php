@@ -409,83 +409,17 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <style>
-/* ── Modül Açma / Kapama Anahtarı (Toggle Switch) ── */
-.legal-switch-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-    user-select: none;
-    background: var(--bg-surface, #f8fafc);
-    padding: 4px 10px 4px 6px;
-    border-radius: 999px;
-    border: 1px solid var(--border-color, #e2e8f0);
-    transition: all 0.2s ease;
-}
-.legal-switch-wrap:hover {
-    border-color: var(--primary, #2563eb);
-}
-.legal-switch-wrap input {
-    position: absolute;
-    opacity: 0;
-    width: 0;
-    height: 0;
-    pointer-events: none;
-}
-.legal-switch-slider {
-    position: relative;
-    display: inline-block;
-    width: 36px;
-    height: 20px;
-    background-color: #cbd5e1;
-    border-radius: 999px;
-    transition: all 0.2s ease-in-out;
-}
-.legal-switch-slider::before {
-    position: absolute;
-    content: "";
-    height: 14px;
-    width: 14px;
-    left: 3px;
-    top: 3px;
-    background-color: #ffffff;
-    border-radius: 50%;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
-    transition: all 0.2s ease-in-out;
-}
-.legal-switch-wrap input:checked + .legal-switch-slider {
-    background-color: #16a34a;
-}
-.legal-switch-wrap input:checked + .legal-switch-slider::before {
-    transform: translateX(16px);
-}
-.legal-badge-pill {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.03em;
-    padding: 2px 7px;
-    border-radius: 6px;
-    transition: all 0.2s ease;
-}
-.badge-state-on {
-    background: var(--success-soft);
-    color: var(--success-text);
-}
-.badge-state-off {
-    background: var(--bg-canvas-subtle);
-    color: var(--text-muted);
-}
-[data-theme="dark"] .legal-switch-slider {
-    background-color: #383838;
-}
-[data-theme="dark"] .badge-state-on {
-    background: rgba(16, 185, 129, 0.2);
-    color: #6ee7b7;
-}
-[data-theme="dark"] .badge-state-off {
-    background: var(--bg-surface-2);
-    color: var(--text-muted);
-}
+/* ── Modül açma / kapama anahtarı ── */
+.legal-switch-wrap { display:inline-flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+.legal-switch-wrap input { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+.legal-switch-slider { position:relative; display:inline-block; width:36px; height:20px; background-color:var(--border-light); border-radius:10px; transition:background-color .15s ease; }
+.legal-switch-slider::before { position:absolute; content:""; height:14px; width:14px; left:3px; top:3px; background-color:#fff; border-radius:50%; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:transform .15s ease; }
+.legal-switch-wrap input:checked + .legal-switch-slider { background-color:var(--success); }
+.legal-switch-wrap input:checked + .legal-switch-slider::before { transform:translateX(16px); }
+.legal-switch-wrap input:focus-visible + .legal-switch-slider { outline:2px solid var(--focus-ring); outline-offset:2px; }
+.legal-badge-pill { font-size:13px; line-height:20px; font-weight:400; }
+.badge-state-on { color:var(--text-main); }
+.badge-state-off { color:var(--text-muted); }
 
 /* Ayar Merkezi Kutucukları */
 .settings-hub-grid {
@@ -503,12 +437,10 @@ require __DIR__ . '/includes/header.php';
     text-decoration: none;
     color: inherit;
     background: var(--bg-surface);
-    transition: all 0.16s ease;
+    transition: border-color 0.15s ease;
 }
 .customizer-nav-card:hover {
-    border-color: var(--primary, #2563eb);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(0,0,0,0.07);
+    border-color: var(--text-light);
 }
 .customizer-icon {
     width: 38px;
@@ -534,7 +466,7 @@ require __DIR__ . '/includes/header.php';
 .seo-lang-tab {
     padding: 8px 14px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-muted);
     background: transparent;
     border: none;
@@ -547,7 +479,7 @@ require __DIR__ . '/includes/header.php';
 }
 .seo-lang-tab.active {
     color: var(--text-main);
-    border-bottom-color: #0284c7;
+    border-bottom-color: var(--text-main);
 }
 </style>
 
@@ -582,7 +514,7 @@ require_once __DIR__ . '/includes/settings_tabs.php';
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title"><?= e(__a('Site Kimliği & İletişim', 'Site Identity & Contact')) ?></h2>
+                <h2 class="card-title"><?= e(__a('Site kimliği & iletişim', 'Site identity & contact')) ?></h2>
                 <p class="card-sub"><?= e(__a('Arama motorlarında ve tarayıcı sekmesinde görünen site adı, açıklama ve sosyal medya hesaplarınız.', 'Site name and description shown in search engines and browser tabs, plus your social accounts.')) ?></p>
             </div>
         </div>
@@ -596,11 +528,10 @@ require_once __DIR__ . '/includes/settings_tabs.php';
                 <div class="seo-lang-tabs">
                     <?php foreach ($site_languages as $idx => $sl):
                         $lc = $sl['code'];
-                        $flag = ($lc === 'tr') ? '🇹🇷' : (($lc === 'en') ? '🇬🇧' : (in_array($lc, ['hy', 'hyw'], true) ? '🇦🇲' : '🌐'));
                     ?>
                         <button type="button" class="seo-lang-tab <?= $idx === 0 ? 'active' : '' ?>" id="seoTabBtn_<?= e($lc) ?>" onclick="switchSeoLang('<?= e($lc) ?>')">
-                            <span><?= $flag ?></span>
                             <span><?= e($sl['name_native']) ?></span>
+                            <span class="lang-tag"><?= e(strtoupper($lc)) ?></span>
                         </button>
                     <?php endforeach; ?>
                 </div>
@@ -610,24 +541,24 @@ require_once __DIR__ . '/includes/settings_tabs.php';
                 ?>
                 <div class="seo-lang-pane" id="seoPane_<?= e($lc) ?>" style="<?= $idx === 0 ? '' : 'display:none;' ?>">
                     <div class="form-group">
-                        <label class="form-label"><?= e(__a('Site Başlığı', 'Site Title')) ?> (<?= strtoupper($lc) ?>)</label>
+                        <label class="form-label"><?= e(__a('Site başlığı', 'Site title')) ?> (<?= strtoupper($lc) ?>)</label>
                         <input type="text" name="site_title_<?= e($lc) ?>" class="form-control" value="<?= e(get_setting('site_title_' . $lc, get_setting('site_title_en', site_owner_name()))) ?>">
                     </div>
                     <div class="form-group">
-                        <label class="form-label"><?= e(__a('Site Açıklaması (Google’da görünen kısa metin)', 'Site Description (shown in Google results)')) ?> (<?= strtoupper($lc) ?>)</label>
+                        <label class="form-label"><?= e(__a('Site açıklaması (Google’da görünen kısa metin)', 'Site description (shown in Google results)')) ?> (<?= strtoupper($lc) ?>)</label>
                         <textarea name="site_desc_<?= e($lc) ?>" class="form-control" rows="2"><?= e(get_setting('site_desc_' . $lc)) ?></textarea>
                     </div>
                 </div>
                 <?php endforeach; ?>
 
                 <div class="form-group" style="margin-top:16px;">
-                    <label class="form-label"><?= e(__a('Site Sahibi (Ad Soyad / Stüdyo)', 'Site Owner (Name / Studio)')) ?></label>
+                    <label class="form-label"><?= e(__a('Site sahibi (ad soyad / stüdyo)', 'Site owner (name / studio)')) ?></label>
                     <input type="text" name="site_owner_name" class="form-control" maxlength="120" value="<?= e(get_setting('site_owner_name')) ?>" placeholder="<?= e(site_owner_name()) ?>">
                     <p class="form-hint"><?= e(__a('Telif uyarısı, Google yapısal verisi, yasal metin künyesi, RSS yazarı ve panel başlığında kullanılır.', 'Used in the copyright notice, Google structured data, legal notice, feed author and admin header.')) ?></p>
                 </div>
 
                 <div class="form-group" style="margin-top:16px;">
-                    <label class="form-label"><?= e(__a('İletişim E-Postası', 'Contact Email')) ?></label>
+                    <label class="form-label"><?= e(__a('İletişim e-postası', 'Contact email')) ?></label>
                     <input type="email" name="contact_email" class="form-control" value="<?= e(get_setting('contact_email', '')) ?>">
                     <p class="form-hint"><?= e(__a('İletişim formundan gelen mesajların bildirimi bu adrese gönderilir.', 'Contact form notifications are sent to this address.')) ?></p>
                 </div>
@@ -640,7 +571,7 @@ require_once __DIR__ . '/includes/settings_tabs.php';
 
                 <!-- ── SOSYAL MEDYA HESAPLARI (tek yer) ── -->
                 <div id="sosyal-medya" style="margin-top:22px;">
-                    <h3 class="card-title" style="font-size:14px;"><?= e(__a('Sosyal Medya Hesapları', 'Social Media Accounts')) ?></h3>
+                    <h3 class="card-title" style="font-size:14px;"><?= e(__a('Sosyal medya hesapları', 'Social media accounts')) ?></h3>
                     <p class="form-hint" style="margin-bottom:12px;"><?= e(__a('Adresleri burada girin. İkonların üst menüde veya alt bilgide görünüp görünmeyeceğini Temalar › Özelleştir › Menü / Alt Bilgi bölümlerinden seçersiniz.', 'Enter the addresses here. Choose whether icons appear in the header or footer under Themes › Customise › Menu / Footer.')) ?></p>
                     <div class="form-grid-2">
                         <?php
@@ -659,7 +590,7 @@ require_once __DIR__ . '/includes/settings_tabs.php';
                         </div>
                         <?php endforeach; ?>
                     </div>
-                    <div class="setting-row-desc" style="margin-top:2px;"><?= e(__a('Görünürlük:', 'Visibility:')) ?> <a href="templates.php?design=menu"><?= e(__a('Üst Menü', 'Header')) ?></a> · <a href="templates.php?design=footer"><?= e(__a('Alt Bilgi', 'Footer')) ?></a></div>
+                    <div class="setting-row-desc" style="margin-top:2px;"><?= e(__a('Görünürlük:', 'Visibility:')) ?> <a href="templates.php?design=menu"><?= e(__a('Üst menü', 'Header')) ?></a> · <a href="templates.php?design=footer"><?= e(__a('Alt bilgi', 'Footer')) ?></a></div>
                 </div>
 
                 <div class="settings-save-bar">
@@ -710,7 +641,7 @@ require_once __DIR__ . '/includes/settings_tabs.php';
     <div class="card" id="duyuru-bandi">
         <div class="card-header">
             <div>
-                <h2 class="card-title"><?= e(__a('Duyuru Bandı', 'Announcement Bar')) ?></h2>
+                <h2 class="card-title"><?= e(__a('Duyuru bandı', 'Announcement bar')) ?></h2>
                 <p class="card-sub"><?= e(__a('Sergi, kitap ya da atölye gibi kısa bir duyuruyu sitenin altında ince bir bantta gösterir. Ziyaretçi kapatabilir; bitiş tarihinden sonra kendiliğinden kalkar.', 'Shows a short notice (exhibition, book, workshop) in a slim bar at the bottom of the site. Visitors can close it; it disappears after the end date.')) ?></p>
             </div>
         </div>
@@ -750,7 +681,7 @@ require_once __DIR__ . '/includes/settings_tabs.php';
     <div class="card" id="bakim-modu">
         <div class="card-header">
             <div>
-                <h2 class="card-title"><?= e(__a('Bakım Modu', 'Maintenance Mode')) ?></h2>
+                <h2 class="card-title"><?= e(__a('Bakım modu', 'Maintenance mode')) ?></h2>
                 <p class="card-sub"><?= e(__a('Açıkken ziyaretçiler siteyi değil, aşağıdaki bilgilendirme ekranını görür. Siz yönetici olarak siteyi normal görmeye devam edersiniz.', 'When on, visitors see the notice below instead of the site. As an admin you still see the site normally.')) ?></p>
             </div>
             <?= st_switch('maintenance_mode', $maintenance_mode, 'modBadgeMaint', $L_on, $L_off, 'maintenanceToggle') ?>
@@ -811,7 +742,7 @@ $b_og_image        = get_setting('default_og_image', '');
             <div>
                 <h2 class="card-title" style="font-size: 16px; margin:0; display:flex; align-items:center; gap:8px;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--accent-blue);"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                    <span><?= e(__a('Logo, Amblem & Favicon Dosyaları', 'Logo, Emblem & Favicon Files')) ?></span>
+                    <span><?= e(__a('Logo, amblem & favicon dosyaları', 'Logo, emblem & favicon files')) ?></span>
                 </h2>
                 <span style="font-size: 12px; color: var(--text-muted);"><?= e(__a('Sitenizin amblemini, tam logosunu, tarayıcı sekme ikonunu (favicon) ve sosyal medya paylaşım kapağını buradan yükleyebilir, değiştirebilir veya tek tıkla kaldırabilirsiniz.', 'Upload, change, or remove your site emblem, full logo, browser tab favicon, and social share image from one place.')) ?></span>
             </div>
@@ -826,7 +757,7 @@ $b_og_image        = get_setting('default_og_image', '');
         <div class="card-body" style="padding: 20px; display:flex; flex-direction:column; gap:20px;">
             <div class="settings-hint-card" style="margin-bottom:0;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/></svg>
-                <span><?= e(__a('Burada logo dosyalarını yüklersiniz. Logonun üst menüde nasıl görüneceğini (amblem, tam logo, sadece isim, boyut) seçmek için:', 'Upload logo files here. To choose how the logo appears in the header (emblem, full logo, name only, size):')) ?> <a href="templates.php?design=logo"><?= e(__a('Üst Menü › Logo', 'Header › Logo')) ?> →</a></span>
+                <span><?= e(__a('Burada logo dosyalarını yüklersiniz. Logonun üst menüde nasıl görüneceğini (amblem, tam logo, sadece isim, boyut) seçmek için:', 'Upload logo files here. To choose how the logo appears in the header (emblem, full logo, name only, size):')) ?> <a href="templates.php?design=logo"><?= e(__a('Üst menü › Logo', 'Header › Logo')) ?> →</a></span>
             </div>
 
             <!-- 3 Sütunlu Kartlar: 1. Amblem, 2. Tam Logo, 3. Favicon & Sosyal Paylaşım -->
@@ -837,7 +768,7 @@ $b_og_image        = get_setting('default_og_image', '');
                     <div>
                         <div style="padding:12px 16px; border-bottom:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div>
-                                <div style="font-weight:700; font-size:14px; color:var(--text-main);"><?= e(__a('1. Amblem (Sembol)', '1. Emblem (Symbol)')) ?></div>
+                                <div style="font-weight:600; font-size:14px; color:var(--text-main);"><?= e(__a('1. Amblem (sembol)', '1. Emblem (symbol)')) ?></div>
                                 <div style="font-size:12px; color:var(--text-muted);"><?= e(__a('Kare veya ikonik sembol (SVG, PNG, WEBP)', 'Square/iconic symbol (SVG, PNG, WEBP)')) ?></div>
                             </div>
                             <label class="legal-switch-wrap">
@@ -860,7 +791,7 @@ $b_og_image        = get_setting('default_og_image', '');
                                     <?php endif; ?>
                                 </div>
                                 <div style="flex:1; min-width:0;">
-                                    <div style="font-size:12px; font-weight:700; margin-bottom:4px;"><?= e(__a('Koyu Zemin Amblemi (Açık Renk)', 'Dark Surface Emblem (Light)')) ?></div>
+                                    <div style="font-size:12px; font-weight:500; margin-bottom:4px;"><?= e(__a('Koyu zemin amblemi (açık renk)', 'Dark surface emblem (light)')) ?></div>
                                     <input type="file" name="file_symbol_dark" accept=".svg,.png,.webp,.jpg,.jpeg,.ico" class="form-control" style="font-size:12px; padding:3px 6px; background:#1e293b; color:#fff; border-color:#334155;">
                                     <input type="text" name="brand_symbol_dark" value="<?= e($b_symbol_dark) ?>" class="form-control" style="font-size:12px; padding:3px 6px; margin-top:4px; background:#1e293b; color:#cbd5e1; border-color:#334155;" placeholder="assets/brand/symbol-dark.svg">
                                 </div>
@@ -870,13 +801,13 @@ $b_og_image        = get_setting('default_og_image', '');
                             <div style="background:#f4f2ed; color:#111; border:1px solid var(--border-light); border-radius:6px; padding:10px 12px; display:flex; align-items:center; gap:12px;">
                                 <div style="width:48px; height:48px; border-radius:6px; background:#ffffff; border:1px solid rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
                                     <?php if ($b_symbol_enabled === '1' && !empty($b_symbol_light)): ?>
-                                        <img src="<?= e(url($b_symbol_light)) ?>" alt="<?= e(__a('Amblem (Açık)', 'Symbol (Light)')) ?>" style="max-width:34px; max-height:34px; object-fit:contain;">
+                                        <img src="<?= e(url($b_symbol_light)) ?>" alt="<?= e(__a('Amblem (açık)', 'Symbol (light)')) ?>" style="max-width:34px; max-height:34px; object-fit:contain;">
                                     <?php else: ?>
                                         <span style="font-size:12px; opacity:0.5;"><?= e(__a('Yok', 'None')) ?></span>
                                     <?php endif; ?>
                                 </div>
                                 <div style="flex:1; min-width:0;">
-                                    <div style="font-size:12px; font-weight:700; margin-bottom:4px;"><?= e(__a('Açık Zemin Amblemi (Koyu Renk)', 'Light Surface Emblem (Dark)')) ?></div>
+                                    <div style="font-size:12px; font-weight:500; margin-bottom:4px;"><?= e(__a('Açık zemin amblemi (koyu renk)', 'Light surface emblem (dark)')) ?></div>
                                     <input type="file" name="file_symbol_light" accept=".svg,.png,.webp,.jpg,.jpeg,.ico" class="form-control" style="font-size:12px; padding:3px 6px;">
                                     <input type="text" name="brand_symbol_light" value="<?= e($b_symbol_light) ?>" class="form-control" style="font-size:12px; padding:3px 6px; margin-top:4px;" placeholder="assets/brand/symbol-light.svg">
                                 </div>
@@ -885,8 +816,8 @@ $b_og_image        = get_setting('default_og_image', '');
                     </div>
 
                     <div style="padding:10px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; gap:8px;">
-                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_symbol')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
-                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_symbol')"><?= e(__a('Amblemi Kaldır', 'Remove Emblem')) ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_symbol')"><?= e(__a('Varsayılana dön', 'Reset default')) ?></button>
+                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_symbol')"><?= e(__a('Amblemi kaldır', 'Remove emblem')) ?></button>
                     </div>
                 </div>
 
@@ -895,7 +826,7 @@ $b_og_image        = get_setting('default_og_image', '');
                     <div>
                         <div style="padding:12px 16px; border-bottom:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div>
-                                <div style="font-weight:700; font-size:14px; color:var(--text-main);"><?= e(__a('2. Site Logosu (Tam Logo)', '2. Site Logo (Full Logo)')) ?></div>
+                                <div style="font-weight:600; font-size:14px; color:var(--text-main);"><?= e(__a('2. Site logosu (tam logo)', '2. Site logo (full logo)')) ?></div>
                                 <div style="font-size:12px; color:var(--text-muted);"><?= e(__a('Yatay veya tam marka logosu (SVG, PNG, WEBP)', 'Horizontal or full brand logo (SVG, PNG, WEBP)')) ?></div>
                             </div>
                             <label class="legal-switch-wrap">
@@ -918,7 +849,7 @@ $b_og_image        = get_setting('default_og_image', '');
                                     <?php endif; ?>
                                 </div>
                                 <div style="flex:1; min-width:0;">
-                                    <div style="font-size:12px; font-weight:700; margin-bottom:4px;"><?= e(__a('Koyu Zemin Logosu (Açık Renk)', 'Dark Surface Logo (Light)')) ?></div>
+                                    <div style="font-size:12px; font-weight:500; margin-bottom:4px;"><?= e(__a('Koyu zemin logosu (açık renk)', 'Dark surface logo (light)')) ?></div>
                                     <input type="file" name="file_logo_dark" accept=".svg,.png,.webp,.jpg,.jpeg" class="form-control" style="font-size:12px; padding:3px 6px; background:#1e293b; color:#fff; border-color:#334155;">
                                     <input type="text" name="brand_logo_dark" value="<?= e($b_logo_dark) ?>" class="form-control" style="font-size:12px; padding:3px 6px; margin-top:4px; background:#1e293b; color:#cbd5e1; border-color:#334155;" placeholder="assets/brand/symbol-dark.svg">
                                 </div>
@@ -928,13 +859,13 @@ $b_og_image        = get_setting('default_og_image', '');
                             <div style="background:#f4f2ed; color:#111; border:1px solid var(--border-light); border-radius:6px; padding:10px 12px; display:flex; align-items:center; gap:12px;">
                                 <div style="width:68px; height:48px; border-radius:6px; background:#ffffff; border:1px solid rgba(0,0,0,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0; padding:4px;">
                                     <?php if ($b_logo_enabled === '1' && !empty($b_logo_light)): ?>
-                                        <img src="<?= e(url($b_logo_light)) ?>" alt="<?= e(__a('Logo (Açık)', 'Logo (Light)')) ?>" style="max-width:58px; max-height:36px; object-fit:contain;">
+                                        <img src="<?= e(url($b_logo_light)) ?>" alt="<?= e(__a('Logo (açık)', 'Logo (light)')) ?>" style="max-width:58px; max-height:36px; object-fit:contain;">
                                     <?php else: ?>
                                         <span style="font-size:12px; opacity:0.5;"><?= e(__a('Yok', 'None')) ?></span>
                                     <?php endif; ?>
                                 </div>
                                 <div style="flex:1; min-width:0;">
-                                    <div style="font-size:12px; font-weight:700; margin-bottom:4px;"><?= e(__a('Açık Zemin Logosu (Koyu Renk)', 'Light Surface Logo (Dark)')) ?></div>
+                                    <div style="font-size:12px; font-weight:500; margin-bottom:4px;"><?= e(__a('Açık zemin logosu (koyu renk)', 'Light surface logo (dark)')) ?></div>
                                     <input type="file" name="file_logo_light" accept=".svg,.png,.webp,.jpg,.jpeg" class="form-control" style="font-size:12px; padding:3px 6px;">
                                     <input type="text" name="brand_logo_light" value="<?= e($b_logo_light) ?>" class="form-control" style="font-size:12px; padding:3px 6px; margin-top:4px;" placeholder="assets/brand/symbol-light.svg">
                                 </div>
@@ -943,8 +874,8 @@ $b_og_image        = get_setting('default_og_image', '');
                     </div>
 
                     <div style="padding:10px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; gap:8px;">
-                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_logo')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
-                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_logo')"><?= e(__a('Logoyu Kaldır', 'Remove Logo')) ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_logo')"><?= e(__a('Varsayılana dön', 'Reset default')) ?></button>
+                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_logo')"><?= e(__a('Logoyu kaldır', 'Remove logo')) ?></button>
                     </div>
                 </div>
 
@@ -953,7 +884,7 @@ $b_og_image        = get_setting('default_og_image', '');
                     <div>
                         <div style="padding:12px 16px; border-bottom:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; align-items:center; justify-content:space-between; gap:8px;">
                             <div>
-                                <div style="font-weight:700; font-size:14px; color:var(--text-main);"><?= e(__a('3. Favicon & Sosyal Paylaşım İkonu', '3. Favicon & Social Share Image')) ?></div>
+                                <div style="font-weight:600; font-size:14px; color:var(--text-main);"><?= e(__a('3. Favicon & sosyal paylaşım ikonu', '3. Favicon & social share image')) ?></div>
                                 <div style="font-size:12px; color:var(--text-muted);"><?= e(__a('Sekme ikonu ve WhatsApp/X önizleme görseli', 'Browser tab icon & social preview image')) ?></div>
                             </div>
                             <label class="legal-switch-wrap">
@@ -976,7 +907,7 @@ $b_og_image        = get_setting('default_og_image', '');
                                     <?php endif; ?>
                                 </div>
                                 <div style="flex:1; min-width:0;">
-                                    <div style="font-size:12px; font-weight:700; margin-bottom:4px; color:var(--text-main);"><?= e(__a('Tarayıcı Sekme İkonu (Favicon)', 'Browser Tab Icon (Favicon)')) ?></div>
+                                    <div style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--text-main);"><?= e(__a('Tarayıcı sekme ikonu (favicon)', 'Browser tab icon (favicon)')) ?></div>
                                     <input type="file" name="file_favicon" accept=".png,.svg,.ico,.webp,.jpg,.jpeg" class="form-control" style="font-size:12px; padding:3px 6px;">
                                     <input type="text" name="brand_favicon" value="<?= e($b_favicon) ?>" class="form-control" style="font-size:12px; padding:3px 6px; margin-top:4px;" placeholder="assets/brand/favicon.png">
                                 </div>
@@ -992,7 +923,7 @@ $b_og_image        = get_setting('default_og_image', '');
                                     <?php endif; ?>
                                 </div>
                                 <div style="flex:1; min-width:0;">
-                                    <div style="font-size:12px; font-weight:700; margin-bottom:4px; color:var(--text-main);"><?= e(__a('Sosyal Medya Paylaşım Kapağı (OG Image)', 'Social Share Preview Image (OG)')) ?></div>
+                                    <div style="font-size:12px; font-weight:500; margin-bottom:4px; color:var(--text-main);"><?= e(__a('Sosyal medya paylaşım kapağı (OG image)', 'Social share preview image (OG)')) ?></div>
                                     <input type="file" name="file_og_image" accept=".jpg,.jpeg,.png,.webp" class="form-control" style="font-size:12px; padding:3px 6px;">
                                     <input type="text" name="default_og_image" value="<?= e($b_og_image) ?>" class="form-control" style="font-size:12px; padding:3px 6px; margin-top:4px;" placeholder="uploads/share.jpg">
                                 </div>
@@ -1001,8 +932,8 @@ $b_og_image        = get_setting('default_og_image', '');
                     </div>
 
                     <div style="padding:10px 16px; border-top:1px solid var(--border-subtle); background:var(--bg-surface-2); display:flex; gap:8px;">
-                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_favicon')"><?= e(__a('Varsayılana Dön', 'Reset Default')) ?></button>
-                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_favicon')"><?= e(__a('Favicon\'u Kaldır', 'Remove Favicon')) ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('reset_favicon')"><?= e(__a('Varsayılana dön', 'Reset default')) ?></button>
+                        <button type="button" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;" onclick="triggerSettingsBrandAction('remove_favicon')"><?= e(__a('Favicon\'u kaldır', 'Remove favicon')) ?></button>
                     </div>
                 </div>
 
@@ -1019,7 +950,7 @@ $b_og_image        = get_setting('default_og_image', '');
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title"><?= e(__a('Hangi Sayfalar Yayında?', 'Which Pages Are Live?')) ?></h2>
+                <h2 class="card-title"><?= e(__a('Hangi sayfalar yayında?', 'Which pages are live?')) ?></h2>
                 <p class="card-sub"><?= e(__a('Kapalı sayfalar menüden kalkar ve ziyaretçilere gösterilmez. Anahtarlar anında kaydedilir.', 'Hidden pages are removed from the menu and not shown to visitors. Switches save instantly.')) ?></p>
             </div>
         </div>
@@ -1044,28 +975,28 @@ $b_og_image        = get_setting('default_og_image', '');
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title"><?= e(__a('Fotoğraf Görüntüleme & Koruma', 'Photo Viewing & Protection')) ?></h2>
+                <h2 class="card-title"><?= e(__a('Fotoğraf görüntüleme & koruma', 'Photo viewing & protection')) ?></h2>
                 <p class="card-sub"><?= e(__a('Fotoğraflara tıklandığında açılan tam ekran görüntüleyici ve kopyalama koruması. Anahtarlar anında kaydedilir.', 'The fullscreen viewer that opens when a photo is clicked, and copy protection. Switches save instantly.')) ?></p>
             </div>
         </div>
         <div class="setting-rows">
             <div class="setting-row">
                 <div class="setting-row-text">
-                    <div class="setting-row-title"><?= e(__a('Sağ Tık & Sürükleme Koruması', 'Right-Click & Drag Protection')) ?></div>
+                    <div class="setting-row-title"><?= e(__a('Sağ tık & sürükleme koruması', 'Right-click & drag protection')) ?></div>
                     <div class="setting-row-desc"><?= e(__a('Fotoğrafların sağ tıkla kaydedilmesini ve sürüklenmesini engeller, telif (©) uyarısı gösterir.', 'Blocks right-click saving and dragging of photos and shows a copyright (©) notice.')) ?></div>
                 </div>
                 <?= st_switch('image_protection_enabled', $image_protection_enabled, 'modBadgeImgProt', $L_on, $L_off, 'imageProtToggle') ?>
             </div>
             <div class="setting-row">
                 <div class="setting-row-text">
-                    <div class="setting-row-title"><?= e(__a('Tam Ekran Görüntüleyici (Lightbox)', 'Fullscreen Viewer (Lightbox)')) ?></div>
+                    <div class="setting-row-title"><?= e(__a('Tam ekran görüntüleyici (Lightbox)', 'Fullscreen viewer (Lightbox)')) ?></div>
                     <div class="setting-row-desc"><?= e(__a('Kapalıyken fotoğraflara tıklamak büyük görünüm açmaz.', 'When off, clicking a photo does not open a large view.')) ?></div>
                 </div>
                 <?= st_switch('inner_enable_lightbox', $lb_enabled, 'lbMasterBadge', $L_on, $L_off) ?>
             </div>
             <div class="setting-row setting-row-stack">
                 <div class="setting-row-text">
-                    <div class="setting-row-title"><?= e(__a('Görüntüleyicide Gösterilecek Düğmeler', 'Buttons Shown in the Viewer')) ?></div>
+                    <div class="setting-row-title"><?= e(__a('Görüntüleyicide gösterilecek düğmeler', 'Buttons shown in the viewer')) ?></div>
                 </div>
                 <div class="check-grid">
                     <?php
@@ -1100,7 +1031,7 @@ $b_og_image        = get_setting('default_og_image', '');
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title"><?= e(__a('Yasal Metinler', 'Legal Pages')) ?></h2>
+                <h2 class="card-title"><?= e(__a('Yasal metinler', 'Legal pages')) ?></h2>
                 <p class="card-sub"><?= e(__a('KVKK Aydınlatma Metni sayfası. Açıkken alt bilgide bağlantısı görünür.', 'Privacy Notice page. When on, a link appears in the footer.')) ?></p>
             </div>
             <?= st_switch('legal_pages_enabled', $legal_pages_enabled, 'legalStatusBadge', $L_live, $L_hidden, 'legalPagesToggle') ?>
@@ -1108,9 +1039,9 @@ $b_og_image        = get_setting('default_og_image', '');
         <div class="setting-rows">
             <div class="setting-row">
                 <div class="setting-row-text">
-                    <div class="setting-row-title"><?= e(__a('Aydınlatma Metni', 'Privacy Notice')) ?></div>
+                    <div class="setting-row-title"><?= e(__a('Aydınlatma metni', 'Privacy notice')) ?></div>
                 </div>
-                <a href="legal.php?doc=aydinlatma&lang=tr" class="btn btn-secondary btn-sm"><?= e(__a('Metni Düzenle', 'Edit Text')) ?> →</a>
+                <a href="legal.php?doc=aydinlatma&lang=tr" class="btn btn-secondary btn-sm"><?= e(__a('Metni düzenle', 'Edit text')) ?></a>
             </div>
         </div>
     </div>
@@ -1124,17 +1055,17 @@ $cc_ga_id    = trim(get_setting('google_analytics', ''));
 $cc_fields   = cookie_consent_fields();
 $cc_labels   = [
     'title'          => __a('Başlık', 'Title'),
-    'message'        => __a('Bilgilendirme Metni', 'Message'),
-    'accept'         => __a('"Kabul Et" Butonu', '"Accept" Button'),
-    'reject'         => __a('"Reddet" Butonu', '"Reject" Button'),
-    'customize'      => __a('"Tercihleri Yönet" Butonu', '"Manage Preferences" Button'),
-    'save'           => __a('"Tercihleri Kaydet" Butonu', '"Save Preferences" Button'),
-    'necessary'      => __a('Zorunlu Çerezler Başlığı', 'Necessary Cookies Title'),
-    'necessary_desc' => __a('Zorunlu Çerezler Açıklaması', 'Necessary Cookies Description'),
-    'always_on'      => __a('"Her zaman aktif" Etiketi', '"Always active" Label'),
-    'analytics'      => __a('Analitik Çerezler Başlığı', 'Analytics Cookies Title'),
-    'analytics_desc' => __a('Analitik Çerezler Açıklaması', 'Analytics Cookies Description'),
-    'policy'         => __a('Politika Bağlantı Metni', 'Policy Link Text'),
+    'message'        => __a('Bilgilendirme metni', 'Message'),
+    'accept'         => __a('"Kabul Et" düğmesi', '"Accept" button'),
+    'reject'         => __a('"Reddet" düğmesi', '"Reject" button'),
+    'customize'      => __a('"Tercihleri Yönet" düğmesi', '"Manage Preferences" button'),
+    'save'           => __a('"Tercihleri Kaydet" düğmesi', '"Save Preferences" button'),
+    'necessary'      => __a('Zorunlu çerezler başlığı', 'Necessary cookies title'),
+    'necessary_desc' => __a('Zorunlu çerezler açıklaması', 'Necessary cookies description'),
+    'always_on'      => __a('"Her zaman aktif" etiketi', '"Always active" label'),
+    'analytics'      => __a('Analitik çerezler başlığı', 'Analytics cookies title'),
+    'analytics_desc' => __a('Analitik çerezler açıklaması', 'Analytics cookies description'),
+    'policy'         => __a('Politika bağlantı metni', 'Policy link text'),
 ];
 ?>
 <div class="card" id="cerez-onayi">
@@ -1142,52 +1073,48 @@ $cc_labels   = [
         <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
         <input type="hidden" name="action" value="save_cookie_consent">
 
-        <div class="card-header" style="padding: 14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div class="card-header">
             <div>
-                <h2 class="card-title" style="font-size: 14px; margin:0; display:flex; align-items:center; gap:8px;">
-                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--warning-text);"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><circle cx="8.5" cy="8.5" r="1"/><circle cx="16" cy="15.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="11" cy="17" r="1"/><circle cx="7" cy="14" r="1"/></svg>
-                    <span><?= e(__a('Çerez Onayı (KVKK / GDPR)', 'Cookie Consent (KVKK / GDPR)')) ?></span>
-                </h2>
-                <span style="font-size: 12px; color: var(--text-muted);"><?= e(__a('Site ilk açıldığında ziyaretçiye çerez tercihini soran bildirimi gösterir. Tüm aktif dillerde çalışır.', 'Shows a banner asking visitors for their cookie choice on first visit. Works in all active languages.')) ?></span>
+                <h2 class="card-title"><?= e(__a('Çerez onayı', 'Cookie consent')) ?></h2>
+                <p class="card-sub"><?= e(__a('Site ilk açıldığında ziyaretçiye çerez tercihini soran bildirimi gösterir. Tüm aktif dillerde çalışır.', 'Shows a banner asking visitors for their cookie choice on first visit. Works in all active languages.')) ?></p>
             </div>
             <button type="submit" class="btn btn-primary btn-sm">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
                 <span><?= e(__a('Kaydet', 'Save')) ?></span>
             </button>
         </div>
 
-        <div class="card-body" style="padding: 18px 20px; display:flex; flex-direction:column; gap:18px;">
+        <div class="card-body" style="padding:20px; display:flex; flex-direction:column; gap:16px;">
             <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap:16px;">
-                <div style="padding:16px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-body); display:flex; justify-content:space-between; align-items:flex-start; gap:10px;">
+                <div style="padding:16px; border:1px solid var(--border-color); border-radius:8px; background:var(--bg-body); display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
                     <div>
-                        <div style="font-weight:700; font-size:14px; color:var(--text-main);"><?= e(__a('Çerez Onay Bildirimi', 'Cookie Consent Banner')) ?></div>
-                        <div style="font-size:12px; color:var(--text-muted); margin-top:2px;"><?= e(__a('Açıkken Google Analytics yalnızca ziyaretçi onay verirse yüklenir.', 'When on, Google Analytics loads only after the visitor consents.')) ?></div>
+                        <div style="font-weight:500; font-size:14px; line-height:20px; color:var(--text-main);"><?= e(__a('Çerez onay bildirimi', 'Cookie consent banner')) ?></div>
+                        <div style="font-size:12px; line-height:16px; color:var(--text-muted); margin-top:4px;"><?= e(__a('Açıkken Google Analytics yalnızca ziyaretçi onay verirse yüklenir.', 'When on, Google Analytics loads only after the visitor consents.')) ?></div>
                     </div>
                     <label class="legal-switch-wrap">
-                        <input type="checkbox" name="cookie_consent_enabled" value="1" id="cookieConsentToggle" <?= $cc_enabled ? 'checked' : '' ?> onchange="toggleSiteModule('cookie_consent_enabled', this.checked, 'modBadgeCookie', null); syncCookieToggles(this.checked);">
+                        <input type="checkbox" name="cookie_consent_enabled" value="1" id="cookieConsentToggle" <?= $cc_enabled ? 'checked' : '' ?> onchange="toggleSiteModule('cookie_consent_enabled', this.checked, 'modBadgeCookie', null);">
                         <span class="legal-switch-slider"></span>
-                        <span id="modBadgeCookie" class="legal-badge-pill <?= $cc_enabled ? 'badge-state-on' : 'badge-state-off' ?>">
-                            <?= $cc_enabled ? e(__a('Aktif', 'Active')) : e(__a('Pasif', 'Off')) ?>
-                        </span>
+                        <span id="modBadgeCookie" class="legal-badge-pill <?= $cc_enabled ? 'badge-state-on' : 'badge-state-off' ?>" data-on="<?= e($L_on) ?>" data-off="<?= e($L_off) ?>"><?= e($cc_enabled ? $L_on : $L_off) ?></span>
                     </label>
                 </div>
 
-                <div style="padding:16px; border:1px solid var(--border-color); border-radius:10px; background:var(--bg-body);">
-                    <label class="form-label" for="cookieBannerPosition" style="font-size:13px;"><?= e(__a('Görünüm', 'Layout')) ?></label>
-                    <select name="cookie_banner_position" id="cookieBannerPosition" class="form-control" style="font-size:13px;">
+                <div style="padding:16px; border:1px solid var(--border-color); border-radius:8px; background:var(--bg-body);">
+                    <label class="form-label" for="cookieBannerPosition"><?= e(__a('Görünüm', 'Layout')) ?></label>
+                    <select name="cookie_banner_position" id="cookieBannerPosition" class="form-control">
                         <option value="box" <?= $cc_position !== 'bar' ? 'selected' : '' ?>><?= e(__a('Sol alt köşede kutu', 'Box in bottom-left corner')) ?></option>
                         <option value="bar" <?= $cc_position === 'bar' ? 'selected' : '' ?>><?= e(__a('Sayfa altında tam genişlik şerit', 'Full-width bar at the bottom')) ?></option>
                     </select>
                 </div>
             </div>
 
-            <div style="padding:12px 14px; border-radius:10px; background:var(--bg-body); border:1px dashed var(--border-color); font-size:12px; color:var(--text-muted); line-height:1.6;">
-                <strong style="color:var(--text-main);"><?= e(__a('Nasıl çalışır?', 'How it works')) ?></strong><br>
-                <?= e(__a('• "Kabul Et" ve "Reddet" eşit görünür; analitik tercih kutusu varsayılan olarak kapalıdır (KVKK Çerez Rehberi).', '• "Accept" and "Reject" have equal weight; the analytics switch is off by default (KVKK Cookie Guide / GDPR).')) ?><br>
-                <?= e(__a('• Ziyaretçinin kararı 180 gün saklanır. Footer\'daki "Çerez Tercihleri" bağlantısından istediği zaman değiştirebilir.', '• The visitor\'s choice is kept for 180 days and can be changed anytime via the "Cookie Preferences" footer link.')) ?><br>
-                <?= e(__a('• Google Analytics: ', '• Google Analytics: ')) ?><code><?= $cc_ga_id !== '' ? e($cc_ga_id) : e(__a('tanımlı değil', 'not set')) ?></code>
-                · <?= e(__a('Onay sürümü: ', 'Consent version: ')) ?><code>v<?= (int)$cc_version ?></code>
-                <br><?= e(__a('• Boş bıraktığınız metin alanlarında her dil için hazır çeviri kullanılır.', '• Empty text fields use the built-in translation for each language.')) ?>
+            <div style="padding:12px 16px; border-radius:8px; background:var(--bg-body); border:1px solid var(--border-color); font-size:12px; line-height:1.6; color:var(--text-muted);">
+                <div style="font-weight:500; color:var(--text-main);"><?= e(__a('Nasıl çalışır?', 'How it works')) ?></div>
+                <ul style="margin:4px 0 0; padding-left:16px;">
+                    <li><?= e(__a('"Kabul Et" ve "Reddet" eşit görünür; analitik tercih kutusu varsayılan olarak kapalıdır (KVKK Çerez Rehberi).', '"Accept" and "Reject" have equal weight; the analytics switch is off by default (KVKK Cookie Guide / GDPR).')) ?></li>
+                    <li><?= e(__a('Ziyaretçinin kararı 180 gün saklanır. Alt bilgideki "Çerez Tercihleri" bağlantısından istediği zaman değiştirebilir.', 'The visitor\'s choice is kept for 180 days and can be changed anytime via the "Cookie Preferences" footer link.')) ?></li>
+                    <li><?= e(__a('Boş bıraktığınız metin alanlarında her dil için hazır çeviri kullanılır.', 'Empty text fields use the built-in translation for each language.')) ?></li>
+                </ul>
+                <div style="margin-top:8px; font-family:var(--font-mono); font-size:11px;">Google Analytics <span style="color:var(--text-main);"><?= $cc_ga_id !== '' ? e($cc_ga_id) : e(__a('tanımlı değil', 'not set')) ?></span> · <?= e(__a('Onay sürümü', 'Consent version')) ?> <span style="color:var(--text-main);">v<?= (int)$cc_version ?></span></div>
             </div>
 
             <?php foreach ($site_languages as $idx => $sl):
@@ -1197,9 +1124,9 @@ $cc_labels   = [
                     $defaults[$ck] = site_t($dtr, $den, $lc);
                 }
             ?>
-            <details <?= $idx === 0 ? 'open' : '' ?> style="border:1px solid var(--border-color); border-radius:10px; background:var(--bg-body);">
-                <summary style="padding:12px 16px; cursor:pointer; font-weight:700; font-size:14px; color:var(--text-main);">
-                    <?= e(($sl['flag'] ?? '🌐') . ' ' . $sl['name_native']) ?> <span style="font-weight:500; color:var(--text-muted); font-size:12px;">(<?= e(strtoupper($lc)) ?>) — <?= e(__a('Bildirim Metinleri', 'Banner Texts')) ?></span>
+            <details <?= $idx === 0 ? 'open' : '' ?> style="border:1px solid var(--border-color); border-radius:8px; background:var(--bg-body);">
+                <summary style="padding:12px 16px; cursor:pointer; font-weight:500; font-size:14px; color:var(--text-main);">
+                    <?= e($sl['name_native']) ?> <span class="lang-tag"><?= e(strtoupper($lc)) ?></span>
                 </summary>
                 <div style="padding:4px 16px 16px; display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px;">
                     <?php foreach ($cc_fields as $ck => $_unused):
@@ -1207,29 +1134,29 @@ $cc_labels   = [
                         $is_long = in_array($ck, ['message', 'necessary_desc', 'analytics_desc'], true);
                     ?>
                     <div style="<?= $ck === 'message' ? 'grid-column:1 / -1;' : '' ?>">
-                        <label class="form-label" style="font-size:12px;"><?= e($cc_labels[$ck] ?? $ck) ?></label>
+                        <label class="form-label" for="<?= e($fname) ?>"><?= e($cc_labels[$ck] ?? $ck) ?></label>
                         <?php if ($is_long): ?>
-                            <textarea name="<?= e($fname) ?>" class="form-control" rows="<?= $ck === 'message' ? 3 : 2 ?>" style="font-size:13px;" placeholder="<?= e($defaults[$ck]) ?>"><?= e(get_setting($fname, '')) ?></textarea>
+                            <textarea name="<?= e($fname) ?>" id="<?= e($fname) ?>" class="form-control" rows="<?= $ck === 'message' ? 3 : 2 ?>" placeholder="<?= e($defaults[$ck]) ?>"><?= e(get_setting($fname, '')) ?></textarea>
                         <?php else: ?>
-                            <input type="text" name="<?= e($fname) ?>" class="form-control" style="font-size:13px;" placeholder="<?= e($defaults[$ck]) ?>" value="<?= e(get_setting($fname, '')) ?>">
+                            <input type="text" name="<?= e($fname) ?>" id="<?= e($fname) ?>" class="form-control" placeholder="<?= e($defaults[$ck]) ?>" value="<?= e(get_setting($fname, '')) ?>">
                         <?php endif; ?>
                     </div>
                     <?php endforeach; ?>
                     <div style="grid-column:1 / -1;">
-                        <label class="form-label" style="font-size:12px;"><?= e(__a('Politika Bağlantısı (boşsa Aydınlatma Metni sayfası)', 'Policy Link (defaults to Privacy Notice page)')) ?></label>
-                        <input type="text" name="cookie_banner_policy_url_<?= e($lc) ?>" class="form-control" style="font-size:13px;" placeholder="<?= e(cookie_consent_policy_url($lc) ?: '/' . $lc . '/...') ?>" value="<?= e(get_setting('cookie_banner_policy_url_' . $lc, '')) ?>">
+                        <label class="form-label" for="cookie_banner_policy_url_<?= e($lc) ?>"><?= e(__a('Politika bağlantısı (boşsa aydınlatma metni sayfası)', 'Policy link (defaults to the privacy notice page)')) ?></label>
+                        <input type="text" name="cookie_banner_policy_url_<?= e($lc) ?>" id="cookie_banner_policy_url_<?= e($lc) ?>" class="form-control" placeholder="<?= e(cookie_consent_policy_url($lc) ?: '/' . $lc . '/...') ?>" value="<?= e(get_setting('cookie_banner_policy_url_' . $lc, '')) ?>">
                     </div>
                 </div>
             </details>
             <?php endforeach; ?>
         </div>
     </form>
-    <div style="padding: 0 20px 18px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+    <div style="padding:0 20px 20px; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
         <span style="font-size:12px; color:var(--text-muted);"><?= e(__a('Metinlerde ya da çerez kullanımında önemli bir değişiklik yaptıysanız, daha önce karar vermiş ziyaretçilere bildirimi tekrar gösterebilirsiniz.', 'If you changed the texts or how cookies are used, you can show the banner again to visitors who already decided.')) ?></span>
         <form method="POST" action="settings.php#cerez-onayi" data-confirm="<?= e(__a('Bütün ziyaretçilere çerez bildirimi yeniden gösterilsin mi?', 'Show the cookie banner to all visitors again?')) ?>" data-confirm-ok="<?= e(__a('Yeniden göster', 'Show again')) ?>">
             <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
             <input type="hidden" name="action" value="reset_cookie_consent">
-            <button type="submit" class="btn btn-secondary btn-sm"><?= e(__a('Herkesten Yeniden Onay İste', 'Ask Everyone Again')) ?></button>
+            <button type="submit" class="btn btn-secondary btn-sm"><?= e(__a('Herkesten yeniden onay iste', 'Ask everyone again')) ?></button>
         </form>
     </div>
 </div>
@@ -1242,7 +1169,7 @@ $cc_labels   = [
     <div class="card">
         <div class="card-header">
             <div>
-                <h2 class="card-title"><?= e(__a('Google Hizmetleri', 'Google Services')) ?></h2>
+                <h2 class="card-title"><?= e(__a('Google hizmetleri', 'Google services')) ?></h2>
                 <p class="card-sub"><?= e(__a('Ziyaretçi istatistikleri ve harita için kullanılan anahtarlar. Emin değilseniz değiştirmeyin.', 'Keys used for visitor statistics and maps. Leave them as they are if unsure.')) ?></p>
             </div>
         </div>
@@ -1254,20 +1181,20 @@ $cc_labels   = [
 
                 <div class="form-grid-2">
                     <div class="form-group">
-                        <label class="form-label"><?= e(__a('Google Analytics Ölçüm Kimliği', 'Google Analytics Measurement ID')) ?></label>
+                        <label class="form-label"><?= e(__a('Google Analytics ölçüm kimliği', 'Google Analytics Measurement ID')) ?></label>
                         <input type="text" name="google_analytics" class="form-control" value="<?= e(get_setting('google_analytics', '')) ?>" placeholder="G-XXXXXXXXXX">
                         <p class="form-hint"><?= e(__a('Siteye ziyaretçi takibi ekler. Çerez onayı açıksa yalnızca onay verenlerde çalışır.', 'Adds visitor tracking. If cookie consent is on, it only runs for visitors who accept.')) ?></p>
                     </div>
                 </div>
                 <div class="setting-row" style="padding:12px 14px; margin:0 0 16px; border:1px solid var(--border-subtle); border-radius:10px;">
                     <div class="setting-row-text">
-                        <div class="setting-row-title"><?= e(__a('İstatistikler Bağlantısı (GA4 Mülk ID & Service Account)', 'Statistics Connection (GA4 Property ID & Service Account)')) ?></div>
+                        <div class="setting-row-title"><?= e(__a('İstatistikler bağlantısı (GA4 mülk ID & Service Account)', 'Statistics connection (GA4 property ID & Service Account)')) ?></div>
                         <div class="setting-row-desc"><?= e(__a('Paneldeki İstatistikler sayfasının Google’dan veri çekmesi için. Bağlantı testi ve JSON dosyası yükleme ile birlikte orada ayarlanır.', 'Lets the Statistics page fetch data from Google. Set up there, with a connection test and JSON file upload.')) ?></div>
                     </div>
-                    <a href="stats.php#baglanti" class="btn btn-secondary btn-sm"><?= e(__a('Bağlantı Ayarları', 'Connection Settings')) ?> →</a>
+                    <a href="stats.php#baglanti" class="btn btn-secondary btn-sm"><?= e(__a('Bağlantı ayarları', 'Connection settings')) ?> →</a>
                 </div>
                 <div class="form-group">
-                    <label class="form-label"><?= e(__a('Google Haritalar API Anahtarı', 'Google Maps API Key')) ?></label>
+                    <label class="form-label"><?= e(__a('Google Haritalar API anahtarı', 'Google Maps API key')) ?></label>
                     <input type="text" name="google_maps_api_key" class="form-control" placeholder="AIzaSy..." value="<?= e(get_setting('google_maps_api_key')) ?>">
                     <p class="form-hint"><?= e(__a('İletişim sayfasındaki harita için.', 'For the map on the contact page.')) ?></p>
                 </div>
@@ -1322,7 +1249,7 @@ $cc_labels   = [
             <div class="card-body" style="display:flex; flex-direction:column; gap:12px;">
                 <div style="background:var(--bg-body); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
                     <div>
-                        <div style="font-weight:700; font-size:13px; color:var(--text-main);">site.db (SQLite)</div>
+                        <div style="font-weight:600; font-size:13px; color:var(--text-main);">site.db (SQLite)</div>
                         <div style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono); margin-top:2px;">
                             <?php 
                             $db_path = dirname(__DIR__) . '/site.db';
@@ -1339,13 +1266,13 @@ $cc_labels   = [
 
                 <div style="background:var(--bg-body); border:1px solid var(--border-color); border-radius:10px; padding:14px 16px; display:flex; align-items:center; justify-content:space-between; gap:12px;">
                     <div>
-                        <div style="font-weight:700; font-size:13px; color:var(--text-main);"><?= e(__a('Görsel Dönüştürücü (AVIF / WebP)', 'Image Converter (AVIF / WebP)')) ?></div>
+                        <div style="font-weight:600; font-size:13px; color:var(--text-main);"><?= e(__a('Görsel dönüştürücü (AVIF / WebP)', 'Image converter (AVIF / WebP)')) ?></div>
                         <div style="font-size:12px; color:var(--text-muted); margin-top:2px;">
                             <?= e(__a('Yüklenen fotoğrafların yeni nesil formatlarını ve küçük boyutlarını üretir.', 'Generates next-gen AVIF/WebP formats and responsive thumbnails.')) ?>
                         </div>
                     </div>
                     <a href="convert-images.php" class="btn btn-secondary btn-sm">
-                        <?= e(__a('Dönüştürücüyü Aç →', 'Open Converter →')) ?>
+                        <?= e(__a('Dönüştürücüyü aç', 'Open converter')) ?>
                     </a>
                 </div>
             </div>
@@ -1353,7 +1280,7 @@ $cc_labels   = [
     </div>
     <div class="settings-hint-card">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
-        <span><?= e(__a('Panel dili ve site dilleri:', 'Panel language and site languages:')) ?> <a href="languages.php"><?= e(__a('Diller & Çeviri', 'Languages & Translation')) ?> →</a></span>
+        <span><?= e(__a('Panel dili ve site dilleri:', 'Panel language and site languages:')) ?> <a href="languages.php"><?= e(__a('Diller & çeviri', 'Languages & translation')) ?> →</a></span>
     </div>
 </section>
 
@@ -1419,14 +1346,6 @@ function toggleSiteModule(moduleKey, isChecked, badgeId, cardBadgeId) {
 }
 
 // Çerez kartındaki anahtar ile rozetini senkron tut
-function syncCookieToggles(on) {
-    var b = document.getElementById('modBadgeCookie');
-    if (!b) return;
-    var en = (window.ADMIN_LANG === 'en');
-    b.className = 'legal-badge-pill ' + (on ? 'badge-state-on' : 'badge-state-off');
-    b.innerText = on ? (en ? 'Active' : 'Aktif') : (en ? 'Off' : 'Pasif');
-}
-
 // ── Sekmeler: adres çubuğundaki #bölüm ile çalışır (kaydettikten sonra aynı sekmeye döner) ──
 (function () {
     var tabs = document.querySelectorAll('.st-tab[data-tab]');

@@ -97,7 +97,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 }
 
 $active_title = item_field($slide, 'title', $admin_lang) ?: ($admin_lang === 'tr' ? ($slide['title_tr'] ?: $slide['title_en']) : ($slide['title_en'] ?: $slide['title_tr']));
-$active_title = $active_title ?: __a('Seçkiyi Düzenle', 'Edit Showcase Slide');
+$active_title = $active_title ?: __a('Seçkiyi düzenle', 'Edit showcase slide');
 
 $admin_title     = $active_title;
 $breadcrumb_root = __a('menu_homepage', 'Ana Sayfa');
@@ -116,7 +116,7 @@ require __DIR__ . '/includes/image_modal.php';
         <?php if ($matched_item): ?>
             <a href="item-edit.php?id=<?= (int)$matched_item['id'] ?>&return=homepage" class="btn btn-secondary">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                <span><?= e(__a('Portfolyo Çalışmasına Git →', 'Go to Portfolio Work →')) ?></span>
+                <span><?= e(__a('Portfolyo çalışmasına git', 'Go to portfolio work')) ?></span>
             </a>
         <?php endif; ?>
         <a href="homepage.php" class="btn btn-secondary"><?= e(__a('cancel')) ?></a>
@@ -128,16 +128,16 @@ require __DIR__ . '/includes/image_modal.php';
 </div>
 
 <?php if ($matched_item): ?>
-<div style="background:rgba(37,99,235,0.06); border:1px solid rgba(37,99,235,0.22); border-radius:10px; padding:12px 18px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+<div style="background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:10px; padding:12px 18px; margin-bottom:20px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
     <div style="display:flex; align-items:center; gap:12px;">
-        <span style="font-size:22px;">📁</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true" style="color:var(--text-muted); flex-shrink:0;"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
         <div>
             <strong style="color:var(--text-main); font-size:14px;"><?= e(__a('Bu görsel bir portfolyo çalışmasına bağlıdır:', 'This slide is linked to a portfolio work:')) ?> <?= e(item_field($matched_item, 'title', $admin_lang) ?: ($matched_item['title_en'] ?: $matched_item['title_tr'])) ?></strong>
             <div style="font-size:12px; color:var(--text-muted); margin-top:2px;"><?= e(__a('Galeri fotoğrafları, editoryal metinler ve tüm portfolyo detayları için portfolyo düzenleyicisini kullanabilirsiniz.', 'Use the full portfolio editor to manage gallery photos, markdown narrative, and project metadata.')) ?></div>
         </div>
     </div>
     <a href="item-edit.php?id=<?= (int)$matched_item['id'] ?>&return=homepage" class="btn btn-primary btn-sm">
-        <?= e(__a('Portfolyo Düzenleyiciyi Aç →', 'Open Portfolio Editor →')) ?>
+        <?= e(__a('Portfolyo düzenleyiciyi aç', 'Open portfolio editor')) ?>
     </a>
 </div>
 <?php endif; ?>
@@ -174,14 +174,14 @@ require __DIR__ . '/includes/image_modal.php';
         </div>
 
         <div class="form-group" style="margin-bottom:14px;">
-            <label class="form-label"><?= e(__a('Tıklama Bağlantısı (URL)', 'Click Link (URL)')) ?></label>
+            <label class="form-label"><?= e(__a('Tıklama bağlantısı (URL)', 'Click link (URL)')) ?></label>
             <input type="text" name="link_url" class="form-control" value="<?= e($slide['link_url'] ?? '') ?>" placeholder="<?= e(__a('Örn: projects/albino-families-tanzania/', 'e.g. projects/albino-families-tanzania/')) ?>">
         </div>
 
         <div style="padding-top:10px; border-top:1px solid var(--border-subtle);">
             <label style="display:flex; align-items:center; gap:8px; cursor:pointer; font-size:14px; font-weight:600; color:var(--text-main);">
                 <input type="checkbox" name="is_active" value="1" <?= !empty($slide['is_active']) ? 'checked' : '' ?> style="width:16px; height:16px;">
-                <span><?= e(__a('Ana Sayfada Yayında Göster', 'Publish on Homepage')) ?></span>
+                <span><?= e(__a('Ana sayfada yayında göster', 'Publish on homepage')) ?></span>
             </label>
         </div>
     </div>

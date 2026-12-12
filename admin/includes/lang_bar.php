@@ -53,7 +53,6 @@ function lang_bar_languages(): array {
         $out[] = [
             'code'     => $code,
             'name'     => (string)($l['name_native'] ?: strtoupper($code)),
-            'flag'     => (string)($l['flag'] ?? '🌐'),
             'fallback' => (string)($l['fallback_lang'] ?? 'en'),
             'dir'      => (string)($l['direction'] ?? 'ltr'),
         ];
@@ -130,18 +129,18 @@ function lang_bar(array $o = []): void {
     ?>
 <style>
 .lang-bar { position: sticky; top: calc(var(--admin-topbar-h, 60px) + 8px); z-index: 40; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 18px; padding: 8px 10px; background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 10px; box-shadow: 0 4px 14px rgba(15, 23, 42, .05); }
-.lang-bar .lb-label { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted, #64748b); padding-left: 4px; }
+.lang-bar .lb-label { font-size: 12px; font-weight: 500; color: var(--text-muted); padding-left: 4px; }
 .lang-bar .lb-langs { display: flex; gap: 6px; flex-wrap: wrap; }
-.lang-bar .lb-lang { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 999px; background: transparent; color: var(--text-main, #0f172a); font: 600 13px/1.2 inherit; cursor: pointer; }
+.lang-bar .lb-lang { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 8px; background: transparent; color: var(--text-main); font: 500 13px/1.2 inherit; cursor: pointer; transition: background-color .15s ease, border-color .15s ease, color .15s ease; }
 .lang-bar .lb-lang:hover { border-color: var(--text-muted, #94a3b8); }
 .lang-bar .lb-lang[aria-selected="true"] { background: var(--text-main, #0f172a); border-color: var(--text-main, #0f172a); color: var(--bg-surface, #fff); }
-.lang-bar .lb-lang:focus-visible, .lang-bar .lb-btn:focus-visible, .lang-bar .lb-act:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
-.lang-bar .lb-count { font: 600 12px/1 var(--font-mono, monospace); padding: 3px 6px; border-radius: 999px; background: var(--warning-soft); color: var(--warning-text); }
-.lang-bar .lb-count.is-full { background: var(--success-soft); color: #166534; }
-.lang-bar .lb-count.is-empty { background: var(--danger-soft); color: #991b1b; }
+.lang-bar .lb-lang:focus-visible, .lang-bar .lb-btn:focus-visible, .lang-bar .lb-act:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.lang-bar .lb-count { font: 400 12px/1 var(--font-mono, monospace); font-variant-numeric: tabular-nums; color: var(--warning-text); }
+.lang-bar .lb-count.is-full { color: inherit; opacity: .6; }
+.lang-bar .lb-count.is-empty { color: var(--danger-text); }
 .lang-bar .lb-tools { display: flex; align-items: center; gap: 8px; margin-left: auto; flex-wrap: wrap; }
 .lang-bar .lb-src-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-sub, #475569); cursor: pointer; user-select: none; }
-.lang-bar .lb-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 6px; background: var(--bg-surface, #fff); color: var(--text-main, #0f172a); font: 600 13px/1.2 inherit; cursor: pointer; text-decoration: none; }
+.lang-bar .lb-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 8px; background: var(--bg-surface); color: var(--text-main); font: 500 13px/1.2 inherit; cursor: pointer; text-decoration: none; }
 .lang-bar .lb-btn:hover { border-color: var(--text-muted, #94a3b8); }
 .lang-bar .lb-menu { position: relative; }
 .lang-bar .lb-menu-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 50; min-width: 290px; padding: 6px; background: var(--bg-surface, #fff); border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 10px; box-shadow: 0 12px 30px rgba(15, 23, 42, .14); }
@@ -156,10 +155,7 @@ function lang_bar(array $o = []): void {
 .lb-hidden-ui { display: none !important; }
 .lang-bar [hidden] { display: none !important; }
 .lb-pane[hidden] { display: none !important; }
-.lb-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; font: 600 12px/1.5 var(--font-mono, monospace); color: var(--text-muted, #64748b); background: var(--bg-hover, rgba(148,163,184,.12)); vertical-align: middle; }
-[data-theme="dark"] .lang-bar .lb-count { background: rgba(245, 158, 11, .18); color: #fcd34d; }
-[data-theme="dark"] .lang-bar .lb-count.is-full { background: rgba(34, 197, 94, .18); color: #86efac; }
-[data-theme="dark"] .lang-bar .lb-count.is-empty { background: rgba(239, 68, 68, .18); color: #fca5a5; }
+.lb-tag { display: inline-block; margin-left: 6px; font: 400 11px/1.5 var(--font-mono, monospace); letter-spacing: .02em; color: var(--text-muted); vertical-align: middle; }
 @media (max-width: 760px) { .lang-bar { position: static; } .lang-bar .lb-tools { margin-left: 0; } .lang-bar .lb-label { flex-basis: 100%; } }
 </style>
 <script>
@@ -232,7 +228,7 @@ function lang_bar(array $o = []): void {
         var wrap = bar.querySelector('.lb-langs');
         wrap.innerHTML = cfg.langs.map(function (l) {
             return '<button type="button" role="tab" class="lb-lang" data-lang="' + l.code + '" aria-selected="false">' +
-                '<span aria-hidden="true">' + l.flag + '</span><span>' + l.name.replace(/</g, '&lt;') + '</span><span class="lb-count" hidden></span></button>';
+                '<span>' + l.name.replace(/</g, '&lt;') + '</span><span class="lb-count" hidden></span></button>';
         }).join('');
 
         function updateCounts() {
@@ -274,7 +270,7 @@ function lang_bar(array $o = []): void {
                 var ref = document.createElement('div');
                 ref.className = 'lb-ref';
                 ref.setAttribute('dir', sl.dir || 'ltr');
-                var lab = document.createElement('b'); lab.textContent = sl.flag + ' ' + sl.name + ':';
+                var lab = document.createElement('b'); lab.textContent = sl.name;
                 ref.appendChild(lab); ref.appendChild(document.createTextNode(text));
                 var a = anchorFor(tgt);
                 a.parentNode.insertBefore(ref, a.nextSibling);
@@ -403,9 +399,9 @@ function lb_panes(callable $fn): void {
     }
 }
 
-/** Alan etiketinin yanına küçük dil işareti: "Başlık · 🇦🇲 HY" */
+/** Alan etiketinin yanına küçük dil işareti: "Başlık HY" */
 function lb_tag(array $l): string {
-    return '<span class="lb-tag">' . e($l['flag']) . ' ' . e(strtoupper($l['code'])) . '</span>';
+    return '<span class="lb-tag">' . e(strtoupper($l['code'])) . '</span>';
 }
 
 /**
@@ -468,7 +464,7 @@ function lang_missing_filter(string $rows_selector): void {
         <select id="<?= e($id) ?>" data-rows="<?= e($rows_selector) ?>">
             <option value=""><?= e(__a('Hepsi', 'All')) ?></option>
             <?php foreach ($langs as $l): ?>
-            <option value="<?= e($l['code']) ?>"><?= e(sprintf(__a('%s eksik olanlar', 'Missing %s'), $l['flag'] . ' ' . $l['name'])) ?></option>
+            <option value="<?= e($l['code']) ?>"><?= e(sprintf(__a('%s eksik olanlar', 'Missing %s'), $l['name'])) ?></option>
             <?php endforeach; ?>
         </select>
     </label>
@@ -494,10 +490,8 @@ function lang_missing_filter(string $rows_selector): void {
     .lb-filter select { padding: 5px 8px; border: 1px solid var(--border-subtle, #e5e7eb); border-radius: 6px; background: var(--bg-surface, #fff); color: var(--text-main, #0f172a); font: inherit; font-size: 12px; }
     .lb-filtered-out { display: none !important; }
     .lb-chips { display: inline-flex; gap: 4px; flex-wrap: wrap; vertical-align: middle; }
-    .lb-chip { display: inline-block; padding: 1px 6px; border-radius: 999px; font: 600 12px/1.6 var(--font-mono, monospace); background: var(--warning-soft); color: var(--warning-text); }
-    .lb-chip.is-empty { background: var(--danger-soft); color: #991b1b; }
-    [data-theme="dark"] .lb-chip { background: rgba(245,158,11,.18); color: #fcd34d; }
-    [data-theme="dark"] .lb-chip.is-empty { background: rgba(239,68,68,.18); color: #fca5a5; }
+    .lb-chip { display: inline-block; font: 400 11px/1.6 var(--font-mono, monospace); letter-spacing: .02em; color: var(--warning-text); }
+    .lb-chip.is-empty { color: var(--danger-text); }
     </style>
     <?php
 }

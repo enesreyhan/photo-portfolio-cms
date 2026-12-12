@@ -1059,6 +1059,7 @@ a.kpi-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset:
 .status-pill.is-on::before { background: var(--success); }
 .status-pill.is-warn { color: var(--warning-text); }
 .status-pill.is-warn::before { background: var(--warning); }
+.status-pill.is-info::before { background: var(--accent-blue); }
 button.status-pill { background: none; border: 0; padding: 4px 0; font: inherit; font-size: 12px; cursor: pointer; transition: color .15s ease; }
 button.status-pill:hover { color: var(--text-main); }
 button.status-pill:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
@@ -1180,28 +1181,27 @@ button.status-pill:focus-visible { outline: 2px solid var(--focus-ring); outline
     color: var(--text-main);
 }
 
-/* Rozetler (Badges) */
+/* Rozetler: nötr künye + anlamı olanlarda durum noktası (status-pill ile aynı dil) */
 .badge {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 3px 9px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
-    font-family: var(--font-body);
-    letter-spacing: -0.01em;
+    gap: 6px;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font: 500 12px/16px var(--font-body);
+    letter-spacing: 0;
+    white-space: nowrap;
+    background: var(--bg-surface-2);
+    color: var(--text-sub);
+    border: 1px solid var(--border-subtle);
 }
-
-.badge-success { background: var(--success-soft); color: var(--success-text); border: 1px solid var(--success-border); }
-.badge-warning { background: var(--warning-soft); color: var(--warning-text); border: 1px solid var(--warning-border); }
-.badge-avif { background: var(--success-soft); color: var(--success-text); border: 1px solid var(--success-border); }
-.badge-webp { background: var(--info-soft); color: var(--info-text); border: 1px solid var(--info-border); }
-.badge-neutral { background: var(--bg-surface-2); color: var(--text-muted); border: 1px solid var(--border-subtle); }
-/* Ortak bileşen: ROZET renkleri — tehlike, bilgi ve mor (kategori ayrımı için) */
-.badge-danger { background: var(--danger-soft); color: var(--danger-text); border: 1px solid var(--danger-border); }
-.badge-info { background: var(--info-soft); color: var(--info-text); border: 1px solid var(--info-border); }
-.badge-violet { background: var(--violet-soft); color: var(--violet-text); border: 1px solid var(--violet-border); }
+.badge-success::before, .badge-published::before, .badge-warning::before, .badge-draft::before,
+.badge-danger::before, .badge-info::before { content: ''; width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.badge-success::before, .badge-published::before { background: var(--success); }
+.badge-warning::before, .badge-draft::before { background: var(--warning); }
+.badge-danger::before { background: var(--danger); }
+.badge-info::before { background: var(--accent-blue); }
+.badge-avif, .badge-webp { font-family: var(--font-mono); font-size: 11px; font-weight: 400; }
 
 /* Bildirim Kutuları (Flash Alerts) */
 .flash-alert {
@@ -1405,11 +1405,6 @@ button.status-pill:focus-visible { outline: 2px solid var(--focus-ring); outline
 }
 [data-theme="dark"] .admin-table tbody tr:hover td, [data-theme="dark"] .data-table tbody tr:hover td, [data-theme="dark"] .chrono-table tbody tr:hover td {
     background: var(--bg-hover) !important;
-}
-[data-theme="dark"] .badge-neutral {
-    background: var(--bg-surface-2) !important;
-    border-color: var(--border-subtle) !important;
-    color: var(--text-muted) !important;
 }
 [data-theme="dark"] .btn-secondary {
     background: var(--bg-surface-2) !important;

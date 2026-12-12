@@ -188,13 +188,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 $is_new = ($id === 0);
 $is_page = ($post_type === 'page');
 $page_title_val = $is_new
-    ? ($is_page ? __a('Yeni sayfa', 'New page') : __a('Yeni Yazı Ekle', 'Add New Article'))
+    ? ($is_page ? __a('Yeni sayfa', 'New page') : __a('Yeni yazı ekle', 'Add new article'))
     : (($admin_lang === 'en' && !empty($post['title_en'])) ? $post['title_en'] : ($post['title_tr'] ?: $post['title_en']));
 
 if ($is_404) $page_title_val = __a('404 sayfası', '404 page');
-$admin_title     = $is_new ? ($is_page ? __a('Yeni sayfa', 'New page') : __a('Yeni Blog Yazısı Ekle', 'Add New Blog Post')) : (($is_page ? __a('Sayfayı düzenle: ', 'Edit page: ') : __a('Yazıyı Düzenle: ', 'Edit Article: ')) . e($page_title_val));
+$admin_title     = $is_new ? ($is_page ? __a('Yeni sayfa', 'New page') : __a('Yeni blog yazısı ekle', 'Add new blog post')) : (($is_page ? __a('Sayfayı düzenle: ', 'Edit page: ') : __a('Yazıyı düzenle: ', 'Edit article: ')) . e($page_title_val));
 $breadcrumb_root = __a('Sayfalar', 'Pages');
-$breadcrumb_page = $is_new ? ($is_page ? __a('Yeni sayfa', 'New page') : __a('Yeni Blog Yazısı', 'New Blog Post')) : e($page_title_val);
+$breadcrumb_page = $is_new ? ($is_page ? __a('Yeni sayfa', 'New page') : __a('Yeni blog yazısı', 'New blog post')) : e($page_title_val);
 
 $post_date = $post['date'] ?? date('Y-m-d');
 if (!empty($post_date)) {
@@ -244,7 +244,7 @@ require __DIR__ . '/includes/image_modal.php';
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     white-space: nowrap;
 }
 .blog-lang-tab:hover {
@@ -252,7 +252,7 @@ require __DIR__ . '/includes/image_modal.php';
 }
 .blog-lang-tab.active {
     color: var(--text-main);
-    border-bottom-color: #0284c7;
+    border-bottom-color: var(--text-main);
 }
 
 /* Zengin Editör Araç Çubuğu */
@@ -280,7 +280,7 @@ require __DIR__ . '/includes/image_modal.php';
     cursor: pointer;
     font-size: 13px;
     font-weight: 600;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     padding: 0;
 }
 .rt-btn:hover {
@@ -290,8 +290,8 @@ require __DIR__ . '/includes/image_modal.php';
 }
 .rt-btn.active {
     background: var(--bg-surface);
-    color: #0284c7;
-    border-color: #0284c7;
+    color: var(--accent-blue);
+    border-color: var(--accent-blue);
 }
 .rt-sep {
     width: 1px;
@@ -314,8 +314,7 @@ require __DIR__ . '/includes/image_modal.php';
     overflow-y: auto;
 }
 .blog-rich-editable:focus {
-    border-color: #0284c7;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    border-color: var(--accent-blue);
 }
 .blog-rich-editable:empty:before {
     content: attr(data-placeholder);
@@ -329,7 +328,7 @@ require __DIR__ . '/includes/image_modal.php';
 }
 .blog-rich-editable h2 {
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
     margin: 2rem 0 1rem 0;
     color: var(--text-main);
 }
@@ -340,7 +339,7 @@ require __DIR__ . '/includes/image_modal.php';
     color: var(--text-main);
 }
 .blog-rich-editable blockquote {
-    border-left: 3px solid #0284c7;
+    border-left: 3px solid var(--border-light);
     padding-left: 16px;
     margin: 1.5rem 0;
     font-style: italic;
@@ -436,24 +435,25 @@ require __DIR__ . '/includes/image_modal.php';
     border: 1px solid var(--border-color);
     background: var(--bg-body);
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .status-pill-opt input[type="radio"]:checked + label {
     background: var(--bg-surface);
     color: var(--text-main);
-    border-color: #0284c7;
-    box-shadow: 0 0 0 1px #0284c7;
+    border-color: var(--text-main);
+    box-shadow: 0 0 0 1px var(--text-main);
 }
 .status-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
 }
-.status-dot.dot-published { background: #10b981; }
-.status-dot.dot-draft { background: #f59e0b; }
+.status-dot.dot-published { background: var(--success); }
+.status-dot.dot-draft { background: var(--text-light); }
+.status-dot.dot-unlisted { background: var(--accent-blue); }
 
 /* Slug Giriş Grubu */
 .slug-input-wrap {
@@ -506,11 +506,10 @@ require __DIR__ . '/includes/image_modal.php';
     <!-- ── DİL SEKMELERİ: gizli; ortak dil çubuğu bunları kullanır ── -->
     <div class="blog-lang-tabs">
         <?php foreach ($site_languages as $idx => $sl):
-            $flag = $sl['flag'] ?? (($sl['code'] === 'tr') ? '🇹🇷' : (($sl['code'] === 'en') ? '🇬🇧' : (in_array($sl['code'], ['hy', 'hyw'], true) ? '🇦🇲' : '🌐')));
         ?>
             <button type="button" class="blog-lang-tab <?= $idx === 0 ? 'active' : '' ?>" onclick="switchLangTab('<?= e($sl['code']) ?>')" id="tabBtn_<?= e($sl['code']) ?>">
-                <span><?= $flag ?></span>
                 <span><?= e($sl['name_native'] ?: strtoupper($sl['code'])) ?></span>
+                <span class="lang-tag"><?= e(strtoupper($sl['code'])) ?></span>
             </button>
         <?php endforeach; ?>
     </div>
@@ -545,8 +544,8 @@ require __DIR__ . '/includes/image_modal.php';
                     <div class="card-body">
                         <!-- Başlık -->
                         <div class="form-group" style="margin-bottom:16px;">
-                            <label class="form-label" style="font-size:13px; font-weight:700;">
-                                <?= __a('Yazı Başlığı', 'Article Title') ?>
+                            <label class="form-label" style="font-size:13px;">
+                                <?= __a('Yazı başlığı', 'Article title') ?>
                                 <span style="color:var(--danger-text);">*</span>
                             </label>
                             <input type="text"
@@ -562,7 +561,7 @@ require __DIR__ . '/includes/image_modal.php';
 
                         <!-- Slug / Kalıcı Bağlantı -->
                         <div class="form-group" style="margin-bottom:16px;"<?= $is_404 ? ' hidden' : '' ?>>
-                            <label class="form-label" style="font-size:12px; font-weight:600;">
+                            <label class="form-label" style="font-size:12px;">
                                 <?= __a('Sayfa adresi', 'Page address') ?>
                             </label>
                             <div class="slug-input-wrap">
@@ -582,8 +581,8 @@ require __DIR__ . '/includes/image_modal.php';
 
                         <!-- Kısa Özet (Excerpt) -->
                         <div class="form-group" style="margin-bottom:16px;"<?= $is_404 ? ' hidden' : '' ?>>
-                            <label class="form-label" style="font-size:12px; font-weight:600;">
-                                <?= __a('Kısa Özet & Giriş Notu (Excerpt)', 'Short Excerpt & Lead Note') ?>
+                            <label class="form-label" style="font-size:12px;">
+                                <?= __a('Kısa özet & giriş notu (excerpt)', 'Short excerpt & lead note') ?>
                             </label>
                             <textarea name="description_<?= e($lc) ?>"
                                       id="input_desc_<?= e($lc) ?>"
@@ -595,8 +594,8 @@ require __DIR__ . '/includes/image_modal.php';
 
                         <!-- Kategori / Etiket / Konum -->
                         <div class="form-group" style="margin-bottom:0;"<?= $is_page ? ' hidden' : '' ?>>
-                            <label class="form-label" style="font-size:12px; font-weight:600;">
-                                <?= __a('Kategori / Konu Etiketi veya Saha Lokasyonu', 'Category / Topic Tag or Field Location') ?>
+                            <label class="form-label" style="font-size:12px;">
+                                <?= __a('Kategori / konu etiketi veya saha lokasyonu', 'Category / topic tag or field location') ?>
                             </label>
                             <input type="text"
                                    name="location_<?= e($lc) ?>"
@@ -614,9 +613,9 @@ require __DIR__ . '/includes/image_modal.php';
                 <!-- Zengin Yazı Editörü Kartı -->
                 <div class="card">
                     <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3 class="card-title" style="font-size:14px; font-weight:700; display:flex; align-items:center; gap:8px;">
+                        <h3 class="card-title" style="font-size:14px; display:flex; align-items:center; gap:8px;">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                            <span><?= __a('Yazı Metni & Editoryal İçerik', 'Article Body & Editorial Content') ?></span>
+                            <span><?= __a('Yazı metni & editoryal içerik', 'Article body & editorial content') ?></span>
                         </h3>
                         <span style="font-size:12px; color:var(--text-muted);"><?= strtoupper($lc) ?></span>
                     </div>
@@ -633,66 +632,66 @@ require __DIR__ . '/includes/image_modal.php';
                                 <em>I</em>
                             </button>
                             <!-- Altı Çizili -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'underline')" title="<?= __a('Altı Çizili', 'Underline') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'underline')" title="<?= __a('Altı çizili', 'Underline') ?>">
                                 <u>U</u>
                             </button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Başlık 2 (H2) -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'h2')" title="<?= __a('Bölüm Başlığı (H2)', 'Heading 2') ?>" style="font-size:12px; font-weight:700;">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'h2')" title="<?= __a('Bölüm başlığı (H2)', 'Heading 2') ?>" style="font-size:12px; font-weight:600;">
                                 H2
                             </button>
                             <!-- Başlık 3 (H3) -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'h3')" title="<?= __a('Alt Başlık (H3)', 'Heading 3') ?>" style="font-size:12px; font-weight:700;">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'h3')" title="<?= __a('Alt başlık (H3)', 'Heading 3') ?>" style="font-size:12px; font-weight:600;">
                                 H3
                             </button>
                             <!-- Paragraf (Normal Metin) -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'p')" title="<?= __a('Normal Paragraf', 'Paragraph') ?>" style="font-size:12px;">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'p')" title="<?= __a('Normal paragraf', 'Paragraph') ?>" style="font-size:12px;">
                                 ¶
                             </button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Alıntı (Blockquote) -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'blockquote')" title="<?= __a('Blok Alıntı', 'Blockquote') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execFormat('<?= e($lc) ?>', 'blockquote')" title="<?= __a('Blok alıntı', 'Blockquote') ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
                             </button>
 
                             <!-- Madde İşaretli Liste -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'insertUnorderedList')" title="<?= __a('Madde İşaretli Liste', 'Bullet List') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'insertUnorderedList')" title="<?= __a('Madde işaretli liste', 'Bullet list') ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                             </button>
                             <!-- Numaralı Liste -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'insertOrderedList')" title="<?= __a('Numaralı Liste', 'Numbered List') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'insertOrderedList')" title="<?= __a('Numaralı liste', 'Numbered list') ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/><path d="M6 18H4c0-1 2-2 2-3s-1-1.5-2-1"/></svg>
                             </button>
                             <!-- Yatay Çizgi -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'insertHorizontalRule')" title="<?= __a('Yatay Ayraç Çizgi', 'Horizontal Rule') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'insertHorizontalRule')" title="<?= __a('Yatay ayraç çizgi', 'Horizontal rule') ?>">
                                 ―
                             </button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Bağlantı / Link -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertLink('<?= e($lc) ?>')" title="<?= __a('Bağlantı / Link Ekle', 'Insert Link') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertLink('<?= e($lc) ?>')" title="<?= __a('Bağlantı / link ekle', 'Insert link') ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                             </button>
                             <!-- Bağlantıyı Kaldır -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'unlink')" title="<?= __a('Bağlantıyı Kaldır', 'Remove Link') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'unlink')" title="<?= __a('Bağlantıyı kaldır', 'Remove link') ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.16 11.75-1.72 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
                             </button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Görsel Ekle (Medya Kütüphanesinden) -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertBlogImage('<?= e($lc) ?>')" title="<?= __a('Medya Kütüphanesinden Fotoğraf Ekle', 'Insert Image from Media Library') ?>" style="display:inline-flex; align-items:center; gap:5px; width:auto; padding:0 8px; color:#0284c7; font-weight:600;">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertBlogImage('<?= e($lc) ?>')" title="<?= __a('Medya kütüphanesinden fotoğraf ekle', 'Insert image from media library') ?>" style="display:inline-flex; align-items:center; gap:4px; width:auto; padding:0 8px;">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                                <span><?= __a('Görsel Ekle', 'Add Photo') ?></span>
+                                <span><?= __a('Görsel ekle', 'Add photo') ?></span>
                             </button>
 
                             <!-- YouTube Video Ekle -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertYoutubeVideo('<?= e($lc) ?>')" title="<?= __a('YouTube Video Ekle', 'Insert YouTube Video') ?>" style="display:inline-flex; align-items:center; gap:5px; width:auto; padding:0 8px;">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertYoutubeVideo('<?= e($lc) ?>')" title="<?= __a('YouTube video ekle', 'Insert YouTube video') ?>" style="display:inline-flex; align-items:center; gap:5px; width:auto; padding:0 8px;">
                                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><polygon points="10 15 15 12 10 9 10 15"/></svg>
                                 <span><?= __a('Video', 'Video') ?></span>
                             </button>
@@ -700,14 +699,14 @@ require __DIR__ . '/includes/image_modal.php';
                             <div class="rt-sep"></div>
 
                             <!-- Biçimlendirmeyi Temizle -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'removeFormat')" title="<?= __a('Biçimlendirmeyi Temizle', 'Clear Formatting') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execCmd('<?= e($lc) ?>', 'removeFormat')" title="<?= __a('Biçimlendirmeyi temizle', 'Clear formatting') ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
                             </button>
 
                             <!-- HTML Kaynak Kodu Modu -->
-                            <button type="button" class="rt-btn" onclick="toggleHtmlSource('<?= e($lc) ?>')" id="htmlToggleBtn_<?= e($lc) ?>" style="margin-left:auto; width:auto; padding:0 10px; font-size:12px; display:inline-flex; align-items:center; gap:5px;" title="<?= __a('HTML Kaynak Kodu Görünümü', 'HTML Source View') ?>">
+                            <button type="button" class="rt-btn" onclick="toggleHtmlSource('<?= e($lc) ?>')" id="htmlToggleBtn_<?= e($lc) ?>" style="margin-left:auto; width:auto; padding:0 10px; font-size:12px; display:inline-flex; align-items:center; gap:5px;" title="<?= __a('HTML kaynak kodu görünümü', 'HTML source view') ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                                <span id="htmlToggleLabel_<?= e($lc) ?>"><?= __a('Kaynak Kodu', 'HTML Source') ?></span>
+                                <span id="htmlToggleLabel_<?= e($lc) ?>"><?= __a('Kaynak kodu', 'HTML source') ?></span>
                             </button>
                         </div>
 
@@ -743,14 +742,14 @@ require __DIR__ . '/includes/image_modal.php';
             <!-- Yayın Ayarları Kartı -->
             <div class="card" style="margin-bottom:20px;">
                 <div class="card-header">
-                    <h3 class="card-title" style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
-                        <?= __a('Yayın Durumu & Tarih', 'Publishing & Date') ?>
+                    <h3 class="card-title" style="font-size:14px;">
+                        <?= __a('Yayın durumu & tarih', 'Publishing & date') ?>
                     </h3>
                 </div>
                 <div class="card-body">
                     <!-- Durum (Published / Draft) -->
                     <div class="form-group" style="margin-bottom:16px;">
-                        <label class="form-label" style="font-size:12px; font-weight:600;"><?= __a('Görünürlük Durumu', 'Visibility Status') ?></label>
+                        <label class="form-label" style="font-size:12px;"><?= __a('Görünürlük durumu', 'Visibility status') ?></label>
                         <div class="status-pill-group">
                             <div class="status-pill-opt">
                                 <input type="radio" name="status" id="status_published" value="published" <?= $post_status === 'published' ? 'checked' : '' ?>>
@@ -762,8 +761,8 @@ require __DIR__ . '/includes/image_modal.php';
                             <div class="status-pill-opt">
                                 <input type="radio" name="status" id="status_unlisted" value="unlisted" <?= $post_status === 'unlisted' ? 'checked' : '' ?>>
                                 <label for="status_unlisted">
-                                    <span class="status-dot" style="background:#f59e0b;"></span>
-                                    <span><?= __a('Gizli Link', 'Unlisted') ?></span>
+                                    <span class="status-dot dot-unlisted"></span>
+                                    <span><?= __a('Gizli link', 'Unlisted') ?></span>
                                 </label>
                             </div>
                             <div class="status-pill-opt">
@@ -778,13 +777,13 @@ require __DIR__ . '/includes/image_modal.php';
 
                     <!-- Yayın Tarihi -->
                     <div class="form-group" style="margin-bottom:16px;"<?= $is_page ? ' hidden' : '' ?>>
-                        <label class="form-label" style="font-size:12px; font-weight:600;"><?= __a('Yayın Tarihi', 'Publish Date') ?></label>
+                        <label class="form-label" style="font-size:12px;"><?= __a('Yayın tarihi', 'Publish date') ?></label>
                         <input type="date" name="date" class="form-control" value="<?= e($post_date) ?>" required>
                     </div>
 
                     <!-- Sıralama Ağırlığı -->
                     <div class="form-group" style="margin-bottom:20px;"<?= $is_page ? ' hidden' : '' ?>>
-                        <label class="form-label" style="font-size:12px; font-weight:600;"><?= __a('Sıra', 'Order') ?></label>
+                        <label class="form-label" style="font-size:12px;"><?= __a('Sıra', 'Order') ?></label>
                         <input type="number" name="weight" class="form-control" value="<?= e($post_weight) ?>" placeholder="0">
                         <small class="form-hint" style="font-size:12px; color:var(--text-muted); margin-top:4px; display:block;">
                             <?= __a('Küçük sayılar en önce listelenir. Varsayılan: 0', 'Lower numbers appear first. Default: 0') ?>
@@ -823,8 +822,8 @@ require __DIR__ . '/includes/image_modal.php';
             <!-- Kapak Görseli Kartı -->
             <div class="card" style="margin-bottom:20px;"<?= $is_404 ? ' hidden' : '' ?>>
                 <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
-                    <h3 class="card-title" style="font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">
-                        <?= __a('Öne Çıkan Kapak Fotoğrafı', 'Featured Cover Photo') ?>
+                    <h3 class="card-title" style="font-size:14px;">
+                        <?= __a('Öne çıkan kapak fotoğrafı', 'Featured cover photo') ?>
                     </h3>
                     <?php if (!empty($post_cover)): ?>
                         <button type="button" class="btn btn-secondary btn-sm" onclick="removeCoverImage()" style="font-size:12px; padding:2px 8px; color:var(--danger-text);" id="btnRemoveCover">
@@ -845,22 +844,22 @@ require __DIR__ . '/includes/image_modal.php';
                         $focal_x = $focal_parts[0] ?? '50%';
                         $focal_y = $focal_parts[1] ?? '50%';
                     ?>
-                    <div class="cover-preview-box" id="coverPreviewBox" onclick="handleCoverBoxClick(event)" style="position:relative; cursor:crosshair; overflow:hidden;" title="<?= __a('Kapak Görselini Değiştir veya Odak Noktası Belirle', 'Change Cover Photo or Set Focal Point') ?>">
+                    <div class="cover-preview-box" id="coverPreviewBox" onclick="handleCoverBoxClick(event)" style="position:relative; cursor:crosshair; overflow:hidden;" title="<?= __a('Kapak görselini değiştir veya odak noktası belirle', 'Change cover photo or set focal point') ?>">
                         <?php if (!empty($post_cover)): ?>
                             <img src="<?= e(url(ltrim($post_cover, '/'))) ?>" alt="Kapak" id="coverPreviewImg" class="cover-preview-img" style="object-position:<?= e($post_focal) ?>;">
                             <div id="cover_focal_pin" class="focal-crosshair-pin" style="position:absolute; left:<?= e($focal_x) ?>; top:<?= e($focal_y) ?>; width:20px; height:20px; border-radius:50%; border:2px solid #fff; background:rgba(37,99,235,0.85); box-shadow:0 0 0 2px rgba(0,0,0,0.45); transform:translate(-50%, -50%); pointer-events:none; z-index:4;"></div>
                             <div class="cover-placeholder" id="coverPlaceholder" style="display:none;">
                                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="margin-bottom:6px;"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                                <div style="font-size:12px; font-weight:600;"><?= __a('Kapak Fotoğrafı Seç', 'Select Cover Photo') ?></div>
-                                <div style="font-size:12px; opacity:0.8;"><?= __a('Medya Kütüphanesinden', 'From Media Library') ?></div>
+                                <div style="font-size:12px; font-weight:600;"><?= __a('Kapak fotoğrafı seç', 'Select cover photo') ?></div>
+                                <div style="font-size:12px; opacity:0.8;"><?= __a('Medya kütüphanesinden', 'From media library') ?></div>
                             </div>
                         <?php else: ?>
                             <img src="" alt="<?= e(__a('Kapak', 'Cover')) ?>" id="coverPreviewImg" class="cover-preview-img" style="display:none;">
                             <div id="cover_focal_pin" class="focal-crosshair-pin" style="position:absolute; left:50%; top:50%; width:20px; height:20px; border-radius:50%; border:2px solid #fff; background:rgba(37,99,235,0.85); box-shadow:0 0 0 2px rgba(0,0,0,0.45); transform:translate(-50%, -50%); pointer-events:none; z-index:4; display:none;"></div>
                             <div class="cover-placeholder" id="coverPlaceholder">
                                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="margin-bottom:6px;"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                                <div style="font-size:12px; font-weight:600;"><?= __a('Kapak Fotoğrafı Seç', 'Select Cover Photo') ?></div>
-                                <div style="font-size:12px; opacity:0.8;"><?= __a('Medya Kütüphanesinden', 'From Media Library') ?></div>
+                                <div style="font-size:12px; font-weight:600;"><?= __a('Kapak fotoğrafı seç', 'Select cover photo') ?></div>
+                                <div style="font-size:12px; opacity:0.8;"><?= __a('Medya kütüphanesinden', 'From media library') ?></div>
                             </div>
                         <?php endif; ?>
                     </div>
@@ -873,7 +872,7 @@ require __DIR__ . '/includes/image_modal.php';
 
                     <button type="button" class="btn btn-secondary btn-sm" style="width:100%; justify-content:center;" onclick="chooseCoverImage()">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                        <span><?= __a('Medya Kütüphanesini Aç', 'Open Media Library') ?></span>
+                        <span><?= __a('Medya kütüphanesini aç', 'Open media library') ?></span>
                     </button>
                     <small class="form-hint" style="font-size:12px; color:var(--text-muted); margin-top:8px; display:block;">
                         <?= __a('Blog listelerinde ve yazı manşetinde öne çıkan ana görseldir.', 'Main visual displayed on article lists and header.') ?>
@@ -890,7 +889,7 @@ require __DIR__ . '/includes/image_modal.php';
                            class="btn btn-danger btn-sm"
                            style="width:100%; justify-content:center; color:var(--danger-text); background:transparent; border-color:rgba(239, 68, 68, 0.4);">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
-                            <span><?= $is_page ? __a('Bu sayfayı sil', 'Delete this page') : __a('Bu Yazıyı Sil', 'Delete This Article') ?></span>
+                            <span><?= $is_page ? __a('Bu sayfayı sil', 'Delete this page') : __a('Bu yazıyı sil', 'Delete this article') ?></span>
                         </a>
                     </div>
                 </div>
@@ -1040,7 +1039,7 @@ function toggleHtmlSource(lang) {
         editor.style.display = 'none';
         rawArea.style.display = 'block';
         rawArea.focus();
-        btnLabel.textContent = <?= json_encode(__a('Görsel Editör', 'Visual Editor'), JSON_UNESCAPED_UNICODE) ?>;
+        btnLabel.textContent = <?= json_encode(__a('Görsel editör', 'Visual editor'), JSON_UNESCAPED_UNICODE) ?>;
         btn.classList.add('active');
         htmlMode[lang] = true;
     } else {
@@ -1049,7 +1048,7 @@ function toggleHtmlSource(lang) {
         rawArea.style.display = 'none';
         editor.style.display = 'block';
         editor.focus();
-        btnLabel.textContent = <?= json_encode(__a('Kaynak Kodu', 'HTML Source'), JSON_UNESCAPED_UNICODE) ?>;
+        btnLabel.textContent = <?= json_encode(__a('Kaynak kodu', 'HTML source'), JSON_UNESCAPED_UNICODE) ?>;
         btn.classList.remove('active');
         htmlMode[lang] = false;
         updateWordStats(lang);

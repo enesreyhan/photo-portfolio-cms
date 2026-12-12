@@ -44,8 +44,8 @@ $cc_labels = [
     'contact_page_note'     => __a('Yanıt notu', 'Response note'),
 ];
 
-$admin_title     = __a('İletişim Sayfası', 'Contact Page');
-$breadcrumb_page = __a('İletişim Sayfası', 'Contact Page');
+$admin_title     = __a('İletişim sayfası', 'Contact page');
+$breadcrumb_page = __a('İletişim sayfası', 'Contact page');
 
 require __DIR__ . '/includes/header.php';
 
@@ -57,7 +57,7 @@ foreach ($cc_langs as $l) { $cc_preview[$l['code']] = url($l['code'] . '/' . get
 
 <div class="page-header-wrap">
     <div>
-        <h1 class="page-header-title"><?= e(__a('İletişim Sayfası', 'Contact Page')) ?></h1>
+        <h1 class="page-header-title"><?= e(__a('İletişim sayfası', 'Contact page')) ?></h1>
         <p class="page-header-sub"><?= e(__a('Ziyaretçinin iletişim sayfasında okuduğu metinler. Düzen ve görünüm Tasarım bölümünde.', 'The texts visitors read on the contact page. Layout and look are in Design.')) ?></p>
     </div>
     <div class="page-header-actions">

@@ -179,7 +179,7 @@ require __DIR__ . '/includes/header.php';
         <h1 class="page-header-title" style="display:flex; align-items:center; gap:10px;">
             <span><?= e(__a('menu_messages', 'Gelen Mesajlar')) ?></span>
             <?php if ($count_unread > 0): ?>
-                <span class="badge" style="background:#ef4444; color:#fff; font-size:12px; font-weight:700; padding:2px 8px; border-radius:10px;"><?= $count_unread ?> <?= e(__a('Yeni', 'New')) ?></span>
+                <span class="status-pill is-info" style="font-size:13px; font-weight:400; letter-spacing:0;"><?= e(sprintf(__a('Okunmamış mesaj: %d', 'Unread messages: %d'), $count_unread)) ?></span>
             <?php endif; ?>
         </h1>
         <p class="page-header-sub"><?= e(__a('Web sitesi iletişim formundan iletilen doğrudan mesajlar ve iş birliği talepleri.', 'Direct messages and collaboration requests submitted from the website contact form.')) ?></p>
@@ -191,7 +191,7 @@ require __DIR__ . '/includes/header.php';
                 <input type="hidden" name="action" value="mark_all_read">
                 <button type="submit" class="btn btn-secondary" title="<?= e(__a('Tüm okunmamış mesajları okundu say', 'Mark all unread messages as read')) ?>">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
-                    <span><?= e(__a('Tümünü Okundu İşaretle', 'Mark All as Read')) ?></span>
+                    <span><?= e(__a('Tümünü okundu işaretle', 'Mark all as read')) ?></span>
                 </button>
             </form>
         <?php endif; ?>
@@ -226,7 +226,7 @@ require __DIR__ . '/includes/header.php';
             </div>
             <button type="submit" class="btn btn-secondary" style="height:34px; padding:0 12px; font-size:12px;"><?= e(__a('Ara', 'Search')) ?></button>
             <?php if ($search !== ''): ?>
-                <a href="?filter=<?= e($filter) ?>" class="btn btn-secondary" style="height:34px; padding:0 10px; font-size:12px; color:var(--danger-text);" title="<?= e(__a('Aramayı Temizle', 'Clear Search')) ?>">&times;</a>
+                <a href="?filter=<?= e($filter) ?>" class="btn btn-secondary" style="height:34px; padding:0 10px; font-size:12px; color:var(--danger-text);" title="<?= e(__a('Aramayı temizle', 'Clear search')) ?>">&times;</a>
             <?php endif; ?>
         </form>
     </div>
@@ -243,8 +243,8 @@ require __DIR__ . '/includes/header.php';
         <div id="bulkBar" style="display:none; padding:10px 20px; background:rgba(253, 208, 0, 0.12); border-bottom:1px solid rgba(253, 208, 0, 0.3); align-items:center; justify-content:space-between;">
             <span style="font-size:13px; font-weight:600;"><span id="selectedCount">0</span> <?= e(__a('mesaj seçildi', 'messages selected')) ?></span>
             <div style="display:flex; gap:8px;">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="submitBulk('mark_read')"><?= e(__a('Okundu İşaretle', 'Mark as Read')) ?></button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="submitBulk('mark_unread')"><?= e(__a('Okunmadı İşaretle', 'Mark as Unread')) ?></button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="submitBulk('mark_read')"><?= e(__a('Okundu işaretle', 'Mark as read')) ?></button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="submitBulk('mark_unread')"><?= e(__a('Okunmadı işaretle', 'Mark as unread')) ?></button>
                 <button type="button" class="btn btn-danger btn-sm" onclick="adminConfirm(<?= e(json_encode(__a('Seçili mesajlar kalıcı olarak silinecek. Bu işlem geri alınamaz.', 'The selected messages will be deleted permanently. This cannot be undone.'))) ?>).then(function (ok) { if (ok) submitBulk('delete'); });"><?= e(__a('Sil', 'Delete')) ?></button>
             </div>
         </div>
@@ -281,7 +281,7 @@ require __DIR__ . '/includes/header.php';
                         $is_unread = (int)$m['is_read'] === 0;
                         $m_name = $m['name'] ?: __a('İsimsiz', 'Anonymous');
                         $m_email = $m['email'];
-                        $m_subject = $m['subject'] ?: __a('Konu Belirtilmedi', 'Subject Not Specified');
+                        $m_subject = $m['subject'] ?: __a('Konu belirtilmedi', 'Subject not specified');
                         $m_preview = mb_substr(strip_tags($m['message']), 0, 75, 'UTF-8');
                         if (mb_strlen($m['message'], 'UTF-8') > 75) $m_preview .= '...';
                         // SQLite CURRENT_TIMESTAMP değeri UTC'dir; panelde İstanbul saatiyle göster
@@ -299,7 +299,7 @@ require __DIR__ . '/includes/header.php';
                             </td>
                             <td style="text-align:center; padding:0 4px;">
                                 <?php if ($is_unread): ?>
-                                    <span class="status-dot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#ef4444;" title="<?= e(__a('Okunmamış Yeni Mesaj', 'Unread New Message')) ?>"></span>
+                                    <span class="status-dot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent-blue);" title="<?= e(__a('Okunmamış', 'Unread')) ?>"></span>
                                 <?php else: ?>
                                     <span class="status-dot" style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--border-subtle); opacity:0.5;" title="<?= e(__a('Okundu', 'Read')) ?>"></span>
                                 <?php endif; ?>
@@ -324,7 +324,7 @@ require __DIR__ . '/includes/header.php';
                                 <span style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono); white-space:nowrap;"><?= $m_date ?></span>
                             </td>
                             <td style="text-align:right; white-space:nowrap;">
-                                <button type="button" class="btn btn-secondary btn-sm" onclick="openMsgModal(<?= (int)$m['id'] ?>)" title="<?= e(__a('Detayı Oku', 'Read Details')) ?>" style="padding:4px 8px; font-size:12px;">
+                                <button type="button" class="btn btn-secondary btn-sm" onclick="openMsgModal(<?= (int)$m['id'] ?>)" title="<?= e(__a('Detayı oku', 'Read details')) ?>" style="padding:4px 8px; font-size:12px;">
                                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                                     <span><?= e(__a('Oku', 'Read')) ?></span>
                                 </button>
@@ -387,7 +387,7 @@ require __DIR__ . '/includes/header.php';
         <!-- Modal Başlık -->
         <div class="modal-header" style="display:flex; justify-content:space-between; align-items:center; padding:18px 24px; border-bottom:1px solid var(--border-subtle);">
             <div>
-                <h3 id="modalMsgSubject" style="margin:0; font-size:16px; font-weight:700; color:var(--text-main);"><?= e(__a('Mesaj Detayı', 'Message Details')) ?></h3>
+                <h3 id="modalMsgSubject" style="margin:0; font-size:16px; font-weight:600; color:var(--text-main);"><?= e(__a('Mesaj detayı', 'Message details')) ?></h3>
                 <span id="modalMsgDate" style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono);"></span>
             </div>
             <button type="button" class="modal-close" onclick="closeMsgModal()" style="background:none; border:none; font-size:24px; cursor:pointer; color:var(--text-sub); line-height:1;">&times;</button>
@@ -399,15 +399,15 @@ require __DIR__ . '/includes/header.php';
             <div style="background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-radius:6px; padding:14px 18px; margin-bottom:20px;">
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:12px; font-size:13px;">
                     <div>
-                        <span style="color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:2px;"><?= e(__a('Gönderen:', 'Sender:')) ?></span>
+                        <span style="color:var(--text-muted); font-size:12px; display:block; margin-bottom:4px;"><?= e(__a('Gönderen', 'Sender')) ?></span>
                         <strong id="modalMsgName" style="color:var(--text-main); font-size:14px;"></strong>
                     </div>
                     <div>
-                        <span style="color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:2px;"><?= e(__a('E-posta Adresi:', 'Email Address:')) ?></span>
-                        <a id="modalMsgEmail" href="#" style="color:#fdd000; font-weight:600; text-decoration:none;"></a>
+                        <span style="color:var(--text-muted); font-size:12px; display:block; margin-bottom:4px;"><?= e(__a('E-posta adresi', 'Email address')) ?></span>
+                        <a id="modalMsgEmail" href="#" style="color:var(--accent-blue); text-decoration:none;"></a>
                     </div>
                     <div>
-                        <span style="color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:2px;"><?= e(__a('IP Adresi:', 'IP Address:')) ?></span>
+                        <span style="color:var(--text-muted); font-size:12px; display:block; margin-bottom:4px;"><?= e(__a('IP adresi', 'IP address')) ?></span>
                         <span id="modalMsgIp" style="font-family:var(--font-mono); font-size:12px; color:var(--text-sub);"></span>
                     </div>
                 </div>
@@ -415,21 +415,21 @@ require __DIR__ . '/includes/header.php';
 
             <!-- Mesaj Metni -->
             <div>
-                <span style="color:var(--text-muted); font-size:12px; text-transform:uppercase; letter-spacing:0.05em; display:block; margin-bottom:8px; font-weight:600;"><?= e(__a('Mesaj İçeriği:', 'Message Content:')) ?></span>
-                <div id="modalMsgBody" style="background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-left:3px solid #fdd000; border-radius:6px; padding:18px; font-size:14px; line-height:1.65; color:var(--text-main); white-space:pre-wrap; word-break:break-word;"></div>
+                <span style="color:var(--text-muted); font-size:12px; display:block; margin-bottom:8px;"><?= e(__a('Mesaj', 'Message')) ?></span>
+                <div id="modalMsgBody" style="background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-radius:6px; padding:18px; font-size:14px; line-height:1.65; color:var(--text-main); white-space:pre-wrap; word-break:break-word;"></div>
             </div>
         </div>
 
         <!-- Modal Alt Butonlar -->
         <div class="modal-footer" style="display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-top:1px solid var(--border-subtle); background:var(--bg-canvas-subtle);">
             <div>
-                <button type="button" id="modalDeleteBtn" class="btn btn-danger btn-sm"><?= e(__a('Bu Mesajı Sil', 'Delete this Message')) ?></button>
+                <button type="button" id="modalDeleteBtn" class="btn btn-danger btn-sm"><?= e(__a('Bu mesajı sil', 'Delete this message')) ?></button>
             </div>
             <div style="display:flex; gap:10px;">
                 <button type="button" class="btn btn-secondary btn-sm" onclick="closeMsgModal()"><?= e(__a('Kapat', 'Close')) ?></button>
                 <a id="modalReplyBtn" href="#" class="btn btn-primary btn-sm" style="display:inline-flex; align-items:center; gap:6px;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 17 4 12 9 7"/><path d="M20 18v-2a4 4 0 0 0-4-4H4"/></svg>
-                    <span><?= e(__a('E-posta ile Yanıtla', 'Reply via Email')) ?></span>
+                    <span><?= e(__a('E-posta ile yanıtla', 'Reply via email')) ?></span>
                 </a>
             </div>
         </div>
@@ -440,10 +440,10 @@ require __DIR__ . '/includes/header.php';
 var CSRF_TOKEN = <?= json_encode(csrf_token()) ?>;
 var currentOpenMsgId = null;
 var I18N_MSG = {
-    untitled: <?= json_encode(__a('Konu Belirtilmedi', 'Subject Not Specified')) ?>,
+    untitled: <?= json_encode(__a('Konu belirtilmedi', 'Subject not specified')) ?>,
     anonymous: <?= json_encode(__a('İsimsiz', 'Anonymous')) ?>,
     unknown: <?= json_encode(__a('Bilinmiyor', 'Unknown')) ?>,
-    reply_subject: <?= json_encode(__a('İletişim Mesajınız', 'Your Contact Message')) ?>,
+    reply_subject: <?= json_encode(__a('İletişim mesajınız', 'Your contact message')) ?>,
     confirm_del_single: <?= json_encode(__a('Bu mesajı silmek istediğinize emin misiniz?', 'Are you sure you want to delete this message?')) ?>
 };
 

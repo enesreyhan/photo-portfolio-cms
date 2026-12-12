@@ -264,7 +264,7 @@ require __DIR__ . '/includes/image_modal.php';
     background: var(--bg-surface);
     color: var(--text-main);
     cursor: pointer;
-    transition: all 0.15s;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .studio-tools-btn:hover {
@@ -300,8 +300,7 @@ require __DIR__ . '/includes/image_modal.php';
 /* B5: Diptik (Yan Yana İkili Fotoğraf Eşleştirme) Stüdyo Görünümü */
 .story-card.is-diptych-pair {
     grid-column: span 1;
-    border-color: rgba(124, 58, 237, 0.45);
-    background: linear-gradient(180deg, rgba(124, 58, 237, 0.04) 0%, var(--bg-surface) 100%);
+    border-color: var(--text-light);
 }
 @media (max-width: 960px) {
     .story-card.is-diptych-pair {
@@ -309,21 +308,16 @@ require __DIR__ . '/includes/image_modal.php';
     }
 }
 .diptych-badge {
-    background: rgba(124, 58, 237, 0.14);
-    color: var(--violet-text);
-    border: 1px solid rgba(124, 58, 237, 0.32);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 6px;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-}
-[data-theme="dark"] .diptych-badge {
-    background: rgba(167, 139, 250, 0.18);
-    color: #c4b5fd;
-    border-color: rgba(167, 139, 250, 0.35);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+    background: var(--bg-surface-2);
+    color: var(--text-sub);
+    border: 1px solid var(--border-subtle);
 }
 
 /* B3: Akıllı Odak Noktası (Focal Point Picker) İşaretçisi */
@@ -368,9 +362,8 @@ require __DIR__ . '/includes/image_modal.php';
 }
 
 .story-card.is-cover-card {
-    border-color: #2563eb;
-    background: var(--accent-blue-subtle, rgba(37, 99, 235, 0.08));
-    box-shadow: 0 0 0 1px #2563eb, 0 4px 12px rgba(37, 99, 235, 0.08);
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 1px var(--accent-blue);
 }
 
 .story-card:hover {
@@ -399,7 +392,7 @@ require __DIR__ . '/includes/image_modal.php';
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     user-select: none;
 }
 
@@ -430,47 +423,23 @@ require __DIR__ . '/includes/image_modal.php';
 
 .story-badge {
     font-size: 12px;
-    font-weight: 600;
-    padding: 3px 8px;
+    line-height: 16px;
+    font-weight: 500;
+    padding: 2px 8px;
     border-radius: 6px;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    letter-spacing: 0.02em;
-    background: var(--bg-canvas-subtle);
-    color: var(--text-muted);
+    gap: 6px;
+    background: var(--bg-surface-2);
+    color: var(--text-sub);
     border: 1px solid var(--border-subtle);
 }
+.story-badge.is-cover::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--warning); }
 
-.story-badge.badge-photo {
-    background: var(--bg-surface-2);
-    color: var(--text-main);
-    border-color: var(--border-subtle);
-}
 
-.story-badge.badge-chapter {
-    background: var(--primary);
-    color: var(--primary-text);
-    border-color: var(--primary);
-}
 
-.story-badge.badge-text {
-    background: var(--bg-surface-2);
-    color: var(--text-muted);
-    border-color: var(--border-subtle);
-}
 
-.story-badge.badge-quote {
-    background: var(--bg-surface-2);
-    color: var(--text-muted);
-    border-color: var(--border-subtle);
-}
 
-.story-badge.badge-youtube {
-    background: rgba(239, 68, 68, 0.12);
-    color: var(--danger-text);
-    border-color: rgba(239, 68, 68, 0.3);
-}
 
 /* Fotoğraf Önizleme */
 .story-card-thumb {
@@ -531,7 +500,7 @@ require __DIR__ . '/includes/image_modal.php';
     background: transparent;
     color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.12s ease;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
     line-height: 1.3;
 }
 
@@ -575,14 +544,14 @@ require __DIR__ . '/includes/image_modal.php';
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     flex-shrink: 0;
 }
 
 .btn-card-del:hover {
     color: var(--danger-text);
     background: var(--danger-soft);
-    border-color: #fee2e2;
+    border-color: var(--danger-border);
 }
 
 /* ── KAPSAMLI ZENGİN METİN EDİTÖRÜ (CMS RICH TEXT COMPONENT) ── */
@@ -597,8 +566,7 @@ require __DIR__ . '/includes/image_modal.php';
 }
 
 .rich-editor-wrap:focus-within {
-    border-color: #0284c7;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    border-color: var(--accent-blue);
 }
 
 .rich-toolbar {
@@ -626,7 +594,7 @@ require __DIR__ . '/includes/image_modal.php';
     justify-content: center;
     min-width: 26px;
     height: 26px;
-    transition: all 0.12s;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
     font-family: inherit;
     box-sizing: border-box;
 }
@@ -668,11 +636,11 @@ require __DIR__ . '/includes/image_modal.php';
 }
 
 .rt-select:hover {
-    border-color: #94a3b8;
+    border-color: var(--text-light);
 }
 
 .rt-select:focus {
-    border-color: #0284c7;
+    border-color: var(--accent-blue);
 }
 
 .rt-sep {
@@ -730,7 +698,7 @@ require __DIR__ . '/includes/image_modal.php';
 .rich-editable blockquote {
     margin: 10px 0;
     padding: 6px 12px;
-    border-left: 3px solid #2563eb;
+    border-left: 3px solid var(--border-light);
     background: var(--bg-canvas-subtle);
     border-radius: 6px;
     font-style: italic;
@@ -761,7 +729,7 @@ require __DIR__ . '/includes/image_modal.php';
 }
 
 .rich-editable a {
-    color: #0284c7;
+    color: var(--accent-blue);
     text-decoration: underline;
 }
 
@@ -784,7 +752,7 @@ require __DIR__ . '/includes/image_modal.php';
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    transition: all 0.22s ease;
+    transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .item-main-column {
@@ -840,9 +808,9 @@ body.right-panel-collapsed .item-right-column {
     align-items: center;
     gap: 8px;
     padding: 10px 18px;
-    border-radius: 999px;
+    border-radius: 8px;
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 500;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
 }
 
@@ -871,7 +839,7 @@ body.right-panel-collapsed .floating-right-panel-btn {
     border-radius: 6px;
     cursor: pointer;
     line-height: 1.2;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
     display: inline-flex;
     align-items: center;
     gap: 4px;
@@ -884,7 +852,7 @@ body.right-panel-collapsed .floating-right-panel-btn {
 .canvas-lang-pill.active {
     background: var(--bg-surface);
     color: var(--text-main);
-    font-weight: 700;
+    font-weight: 500;
     box-shadow: var(--card-shadow);
 }
 
@@ -908,7 +876,7 @@ body.right-panel-collapsed .floating-right-panel-btn {
     border-radius: 6px;
     cursor: pointer;
     line-height: 1.2;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .lang-pill:hover {
@@ -918,7 +886,7 @@ body.right-panel-collapsed .floating-right-panel-btn {
 .lang-pill.active {
     background: var(--bg-surface);
     color: var(--text-main);
-    font-weight: 700;
+    font-weight: 500;
     box-shadow: var(--card-shadow);
 }
 </style>
@@ -942,7 +910,7 @@ ob_start(); ?>
         </button>
         <button type="button" id="rightPanelToggleBtn" class="btn btn-secondary" onclick="toggleItemRightPanel()" title="<?= e(__a('Sağ paneli gizle / aç (Ctrl+])', 'Hide / show the side panel (Ctrl+])')) ?>">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M15 3v18"/></svg>
-            <span id="rightPanelToggleLabel"><?= __a('Sağ Panel', 'Side Panel') ?></span>
+            <span id="rightPanelToggleLabel"><?= __a('Sağ panel', 'Side panel') ?></span>
         </button>
 <?php
 editor_bar([
@@ -984,7 +952,7 @@ lang_bar([
                 <div style="display:flex; align-items:center; gap:10px;">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--text-sub);"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
                     <div>
-                        <h3 class="card-title" id="canvasStudioTitle" style="margin:0; font-size:16px; font-weight:700;"><?= __a('Editoryal Stüdyo & Fotoğraf Tuvali', 'Editorial Studio & Photo Canvas') ?></h3>
+                        <h3 class="card-title" id="canvasStudioTitle" style="margin:0; font-size:16px; font-weight:600;"><?= __a('Editoryal stüdyo & fotoğraf tuvali', 'Editorial studio & photo canvas') ?></h3>
                         <span id="canvasStudioSub" style="font-size:12px; color:var(--text-muted);"><?= __a('Fotoğraf sırası ve yerleşimleri tüm dillerde tek tuvalde ortaktır', 'Photo sequence and layouts are shared across all languages on a single canvas') ?></span>
                     </div>
                 </div>
@@ -996,16 +964,16 @@ lang_bar([
                             $is_first_tr = ($lc === 'tr');
                         ?>
                         <button type="button" class="canvas-lang-pill <?= $is_first_tr ? 'active' : '' ?>" data-lang="<?= e($lc) ?>" onclick="setGlobalCanvasLang('<?= e($lc) ?>')">
-                            <?= e($sl['flag'] ?? '🌐') ?> <?= e($sl['name_native'] ?: strtoupper($lc)) ?>
+                            <?= e($sl['name_native'] ?: strtoupper($lc)) ?> <span class="lang-tag"><?= e(strtoupper($lc)) ?></span>
                             <?php if (empty($sl['is_active'])): ?><span style="font-size:12px; opacity:0.65;">(<?= __a('Pasif', 'Inactive') ?>)</span><?php endif; ?>
                         </button>
                         <?php endforeach; ?>
                     </div>
                     <button type="button" class="studio-tools-btn" onclick="copyFromSourceLang()" title="<?= __a('Aktif dildeki boş alanları ve fotoğraf alt yazılarını kaynak dilden (TR/EN) kopyala', 'Copy empty fields and photo captions from source language (TR/EN)') ?>" style="font-size:12px; padding:5px 10px; background:var(--bg-surface-2);">
-                        <?= __a('⇄ Diğer Dilden Kopyala', '⇄ Copy from Other Lang') ?>
+                        <?= __a('⇄ Diğer dilden kopyala', '⇄ Copy from other lang') ?>
                     </button>
                     <button type="button" id="btnAutoTranslateCanvas" class="studio-tools-btn" onclick="autoTranslateCurrentLang()" title="<?= __a('Başlık, açıklama, giriş hikayesi, bölüm başlıkları ve tüm fotoğraf alt yazılarını seçili dile otomatik çevir', 'Auto-translate title, description, intro story, chapter titles, and captions to selected language') ?>" style="font-size:12px; padding:5px 11px; background:var(--info-soft); color:var(--accent-blue); border-color:var(--info-border); font-weight:600;">
-                        <?= __a('Bu Dile Otomatik Çevir', 'Auto-Translate to This Lang') ?>
+                        <?= __a('Bu dile otomatik çevir', 'Auto-translate to this language') ?>
                     </button>
                     <button type="button" class="studio-tools-btn" onclick="clearAllFieldsCurrentLang()" title="<?= __a('Seçili dildeki başlık, açıklama ve blokları siler', 'Clears title, description and blocks in the active language') ?>" style="font-size:12px; padding:5px 10px;">
                         <?= __a('Bu dili boşalt', 'Clear this language') ?>
@@ -1028,7 +996,7 @@ lang_bar([
                 <!-- 1. BAŞLIK -->
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
-                        <label class="form-label" id="labelFieldTitle" style="margin:0; font-weight:700;"><?= __a('Başlık', 'Title') ?></label>
+                        <label class="form-label" id="labelFieldTitle" style="margin:0;"><?= __a('Başlık', 'Title') ?></label>
                     </div>
                     <?php foreach ($site_languages as $sl): $lc = $sl['code']; ?>
                     <input type="text" name="title_<?= e($lc) ?>" id="input_title_<?= e($lc) ?>" class="form-control field-title-<?= e($lc) ?>" style="<?= $lc === 'tr' ? '' : 'display:none;' ?>" value="<?= e($item['title_' . $lc] ?? '') ?>" placeholder="<?= $lc === 'en' ? 'Enter title...' : ($lc === 'tr' ? 'Başlık girin...' : e($sl['name_native'] . '...')) ?>" onblur="autoSlug()">
@@ -1038,7 +1006,7 @@ lang_bar([
                 <!-- 2. KISA AÇIKLAMA -->
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
-                        <label class="form-label" id="labelFieldDesc" style="margin:0; font-weight:700;"><?= __a('Kısa Açıklama', 'Short Description') ?></label>
+                        <label class="form-label" id="labelFieldDesc" style="margin:0;"><?= __a('Kısa açıklama', 'Short description') ?></label>
                     </div>
                     <?php foreach ($site_languages as $sl): $lc = $sl['code']; ?>
                     <textarea name="description_<?= e($lc) ?>" id="input_description_<?= e($lc) ?>" class="form-control field-description-<?= e($lc) ?>" style="<?= $lc === 'tr' ? '' : 'display:none;' ?>" rows="2" placeholder="<?= $lc === 'en' ? 'Short description or summary...' : ($lc === 'tr' ? 'Kısa açıklama veya özet girin...' : e($sl['name_native'] . '...')) ?>"><?= e($item['description_' . $lc] ?? '') ?></textarea>
@@ -1049,7 +1017,7 @@ lang_bar([
                 <div style="display:grid; grid-template-columns: 2fr 1fr; gap:16px; margin-bottom:18px;">
                     <div class="form-group" style="margin-bottom:0;">
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:6px;">
-                            <label class="form-label" id="labelFieldLoc" style="margin:0; font-weight:700;"><?= __a('Konum / Coğrafya', 'Location / Geography') ?></label>
+                            <label class="form-label" id="labelFieldLoc" style="margin:0;"><?= __a('Konum / coğrafya', 'Location / geography') ?></label>
                         </div>
                         <?php foreach ($site_languages as $sl):
                             $lc = $sl['code'];
@@ -1060,7 +1028,7 @@ lang_bar([
                     </div>
 
                     <div class="form-group" style="margin-bottom:0;">
-                        <label class="form-label" id="labelFieldYear" style="margin-bottom:6px; font-weight:700;"><?= __a('Yıl / Dönem', 'Year / Period') ?></label>
+                        <label class="form-label" id="labelFieldYear" style="margin-bottom:6px;"><?= __a('Yıl / dönem', 'Year / period') ?></label>
                         <input type="text" name="year" id="input_year" class="form-control" value="<?= e($item['year'] ?? '') ?>" placeholder="<?= e(__a('Örn: 2025 veya 2018–2024', 'e.g. 2025 or 2018–2024')) ?>">
                     </div>
                 </div>
@@ -1068,9 +1036,9 @@ lang_bar([
                 <!-- 3. ÜST EDİTORYAL GİRİŞ HİKAYESİ KARTI (LEAD NARRATIVE) -->
                 <div class="form-group" style="background:var(--bg-surface); border:1px solid var(--border-card); border-radius:10px; padding:16px; margin-bottom:18px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:8px;">
-                        <label class="form-label" style="margin:0; font-weight:700; color:var(--text-primary); display:flex; align-items:center; gap:8px;">
+                        <label class="form-label" style="margin:0; color:var(--text-primary); display:flex; align-items:center; gap:8px;">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10"/><path d="M6 10h10"/></svg>
-                            <span id="labelFieldIntro"><?= __a('Editoryal Giriş Hikayesi', 'Editorial Intro Story') ?></span>
+                            <span id="labelFieldIntro"><?= __a('Editoryal giriş hikayesi', 'Editorial intro story') ?></span>
                         </label>
                     </div>
                     <p id="descFieldIntro" style="font-size:12px; color:var(--text-muted); margin:0 0 10px 0; line-height:1.5;">
@@ -1078,64 +1046,64 @@ lang_bar([
                     </p>
                     <div class="rich-editor-wrap">
                         <div class="rich-toolbar">
-                            <select class="rt-select rt-format-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichBlockFormat(this)" title="<?= __a('Paragraf veya Başlık Formatı', 'Paragraph or Heading Format') ?>">
+                            <select class="rt-select rt-format-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichBlockFormat(this)" title="<?= __a('Paragraf veya başlık formatı', 'Paragraph or heading format') ?>">
                                 <option value="p"><?= __a('Paragraf', 'Paragraph') ?></option>
-                                <option value="h2"><?= __a('Büyük Başlık (H2)', 'Heading 2 (H2)') ?></option>
-                                <option value="h3"><?= __a('Bölüm Başlığı (H3)', 'Chapter Title (H3)') ?></option>
-                                <option value="h4"><?= __a('Alt Başlık (H4)', 'Subheading (H4)') ?></option>
-                                <option value="blockquote"><?= __a('Alıntı Bloğu', 'Quote Block') ?></option>
+                                <option value="h2"><?= __a('Büyük başlık (H2)', 'Heading 2 (H2)') ?></option>
+                                <option value="h3"><?= __a('Bölüm başlığı (H3)', 'Chapter title (H3)') ?></option>
+                                <option value="h4"><?= __a('Alt başlık (H4)', 'Subheading (H4)') ?></option>
+                                <option value="blockquote"><?= __a('Alıntı bloğu', 'Quote block') ?></option>
                             </select>
-                            <select class="rt-select rt-size-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichFontSize(this)" title="<?= __a('Yazı Boyutu', 'Font Size') ?>">
+                            <select class="rt-select rt-size-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichFontSize(this)" title="<?= __a('Yazı boyutu', 'Font size') ?>">
                                 <option value="" disabled selected><?= __a('Boyut', 'Size') ?></option>
-                                <option value="12px"><?= __a('12px - Küçük / Not', '12px - Small / Note') ?></option>
+                                <option value="12px"><?= __a('12px - küçük / not', '12px - small / note') ?></option>
                                 <option value="14px"><?= __a('14px - Standart', '14px - Standard') ?></option>
                                 <option value="16px"><?= __a('16px - Okuma', '16px - Reading') ?></option>
                                 <option value="18px"><?= __a('18px - Vurgulu', '18px - Emphasis') ?></option>
                                 <option value="22px"><?= __a('22px - Başlık', '22px - Subheading') ?></option>
-                                <option value="28px"><?= __a('28px - Manşet', '28px - Main Heading') ?></option>
-                                <option value="inherit"><?= __a('Sıfırla (Varsayılan)', 'Reset (Default)') ?></option>
+                                <option value="28px"><?= __a('28px - Manşet', '28px - main heading') ?></option>
+                                <option value="inherit"><?= __a('Sıfırla (varsayılan)', 'Reset (default)') ?></option>
                             </select>
                             <div class="rt-sep"></div>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'undo')" title="<?= __a('Geri Al (Ctrl+Z)', 'Undo (Ctrl+Z)') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'undo')" title="<?= __a('Geri al (Ctrl+Z)', 'Undo (Ctrl+Z)') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'redo')" title="<?= __a('İleri Al (Ctrl+Y)', 'Redo (Ctrl+Y)') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'redo')" title="<?= __a('İleri al (Ctrl+Y)', 'Redo (Ctrl+Y)') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
                             </button>
                             <div class="rt-sep"></div>
                             <button type="button" class="rt-btn rt-bold" data-cmd="bold" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'bold')" title="<?= __a('Kalın (Ctrl+B)', 'Bold (Ctrl+B)') ?>"><strong>B</strong></button>
                             <button type="button" class="rt-btn rt-italic" data-cmd="italic" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'italic')" title="<?= __a('İtalik (Ctrl+I)', 'Italic (Ctrl+I)') ?>"><em>I</em></button>
-                            <button type="button" class="rt-btn rt-underline" data-cmd="underline" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'underline')" title="<?= __a('Altı Çizili (Ctrl+U)', 'Underline (Ctrl+U)') ?>"><u>U</u></button>
-                            <button type="button" class="rt-btn rt-strike" data-cmd="strikeThrough" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'strikeThrough')" title="<?= __a('Üstü Çizili', 'Strikethrough') ?>"><s>S</s></button>
+                            <button type="button" class="rt-btn rt-underline" data-cmd="underline" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'underline')" title="<?= __a('Altı çizili (Ctrl+U)', 'Underline (Ctrl+U)') ?>"><u>U</u></button>
+                            <button type="button" class="rt-btn rt-strike" data-cmd="strikeThrough" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'strikeThrough')" title="<?= __a('Üstü çizili', 'Strikethrough') ?>"><s>S</s></button>
                             <div class="rt-sep"></div>
-                            <button type="button" class="rt-btn" data-cmd="justifyLeft" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'justifyLeft')" title="<?= __a('Sola Yasla', 'Align Left') ?>">
+                            <button type="button" class="rt-btn" data-cmd="justifyLeft" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'justifyLeft')" title="<?= __a('Sola yasla', 'Align left') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>
                             </button>
                             <button type="button" class="rt-btn" data-cmd="justifyCenter" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'justifyCenter')" title="<?= __a('Ortala', 'Center') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="6" y1="12" x2="18" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" data-cmd="justifyRight" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'justifyRight')" title="<?= __a('Sağa Yasla', 'Align Right') ?>">
+                            <button type="button" class="rt-btn" data-cmd="justifyRight" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'justifyRight')" title="<?= __a('Sağa yasla', 'Align right') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="9" y1="12" x2="21" y2="12"/><line x1="6" y1="18" x2="21" y2="18"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" data-cmd="justifyFull" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'justifyFull')" title="<?= __a('İki Yana Yasla', 'Justify') ?>">
+                            <button type="button" class="rt-btn" data-cmd="justifyFull" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'justifyFull')" title="<?= __a('İki yana yasla', 'Justify') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                             </button>
                             <div class="rt-sep"></div>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'insertUnorderedList')" title="<?= __a('Madde İmleri Listesi', 'Bullet List') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'insertUnorderedList')" title="<?= __a('Madde imleri listesi', 'Bullet list') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5" fill="currentColor"/><circle cx="3.5" cy="12" r="1.5" fill="currentColor"/><circle cx="3.5" cy="18" r="1.5" fill="currentColor"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'insertOrderedList')" title="<?= __a('Numaralı Liste', 'Numbered List') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'insertOrderedList')" title="<?= __a('Numaralı liste', 'Numbered list') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'insertHorizontalRule')" title="<?= __a('Ayırıcı Yatay Çizgi', 'Horizontal Rule') ?>">―</button>
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'insertHorizontalRule')" title="<?= __a('Ayırıcı yatay çizgi', 'Horizontal rule') ?>">―</button>
                             <div class="rt-sep"></div>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichLink(this)" title="<?= __a('Bağlantı / Link Ekle', 'Insert Link') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichLink(this)" title="<?= __a('Bağlantı / link ekle', 'Insert link') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'unlink')" title="<?= __a('Bağlantıyı Kaldır', 'Remove Link') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'unlink')" title="<?= __a('Bağlantıyı kaldır', 'Remove link') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.16 11.75-1.72 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'removeFormat')" title="<?= __a('Biçimlendirmeyi Temizle', 'Clear Formatting') ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, 'removeFormat')" title="<?= __a('Biçimlendirmeyi temizle', 'Clear formatting') ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
                             </button>
                         </div>
@@ -1148,9 +1116,9 @@ lang_bar([
                 <!-- 4. HİKAYE AKIŞI ARAÇ ÇUBUĞU (YENİ BLOK EKLE & DROPZONE) -->
                 <div class="story-toolbar" style="background:var(--bg-surface); border:1px solid var(--border-card); border-radius:10px; padding:14px; margin-bottom:14px; box-shadow:var(--card-shadow);">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:10px;">
-                        <div style="font-weight:700; font-size:13px; display:flex; align-items:center; gap:8px;">
+                        <div style="font-weight:600; font-size:13px; display:flex; align-items:center; gap:8px;">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
-                            <span><?= __a('Editoryal Hikaye & Fotoğraf Akışı', 'Editorial Story & Photo Stream') ?></span>
+                            <span><?= __a('Editoryal hikaye & fotoğraf akışı', 'Editorial story & photo stream') ?></span>
                             <span class="badge" id="blockCountBadge" style="background:var(--bg-canvas-subtle); color:var(--text-muted); font-size:12px; font-weight:600;">0 <?= __a('Blok', 'Blocks') ?></span>
                         </div>
                         <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -1160,11 +1128,11 @@ lang_bar([
                             </button>
                             <button type="button" class="studio-tools-btn" onclick="addTextBlock()">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                                <span><?= __a('+ Ara Metin', '+ Subtext') ?></span>
+                                <span><?= __a('+ Ara metin', '+ Subtext') ?></span>
                             </button>
                             <button type="button" class="studio-tools-btn" onclick="addChapterBlock()">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
-                                <span><?= __a('+ Bölüm Kartı', '+ Chapter') ?></span>
+                                <span><?= __a('+ Bölüm kartı', '+ Chapter') ?></span>
                             </button>
                             <button type="button" class="studio-tools-btn" onclick="addQuoteBlock()">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/><path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z"/></svg>
@@ -1176,11 +1144,11 @@ lang_bar([
                             </button>
                             <button type="button" class="studio-tools-btn" onclick="openMediaModalForProject()">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                                <span><?= __a('Kütüphaneden Seç', 'Select from Library') ?></span>
+                                <span><?= __a('Kütüphaneden seç', 'Select from library') ?></span>
                             </button>
                             <label class="studio-tools-btn" style="cursor:pointer; margin:0; background:var(--primary); color:var(--primary-text); border-color:var(--primary); font-weight:600;">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
-                                <span><?= __a('Projeye Yükle', 'Upload to Project') ?></span>
+                                <span><?= __a('Projeye yükle', 'Upload to project') ?></span>
                                 <input type="file" multiple accept="image/*" style="display:none;" onchange="uploadDirectToProject(this.files)">
                             </label>
                         </div>
@@ -1247,15 +1215,15 @@ lang_bar([
     <div class="item-right-column" id="itemRightPanel">
         <div class="card">
             <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
-                <h3 class="card-title"><?= __a('Yayın & Özellikler', 'Publishing & Properties') ?></h3>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleItemRightPanel()" title="<?= __a('Sağ Paneli Gizle', 'Hide Side Panel') ?>" style="padding:4px 8px; font-size:12px; display:inline-flex; align-items:center; gap:4px;">
+                <h3 class="card-title"><?= __a('Yayın & özellikler', 'Publishing & properties') ?></h3>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleItemRightPanel()" title="<?= __a('Sağ paneli gizle', 'Hide side panel') ?>" style="padding:4px 8px; font-size:12px; display:inline-flex; align-items:center; gap:4px;">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                     <span><?= __a('Gizle', 'Hide') ?></span>
                 </button>
             </div>
             <div class="card-body">
                 <div class="form-group">
-                    <label class="form-label"><?= __a('İçerik Türü', 'Content Type') ?></label>
+                    <label class="form-label"><?= __a('İçerik türü', 'Content type') ?></label>
                     <select name="type" id="select_type" class="form-control" onchange="updateTargetFolderNotice()">
                         <?php 
                         $curr_type = $item['type'] ?? $default_type; 
@@ -1266,7 +1234,7 @@ lang_bar([
                             </option>
                         <?php endforeach; ?>
                         <option value="blog" <?= $curr_type === 'blog' ? 'selected' : '' ?>>
-                            <?= __a('Blog / Yazı', 'Blog / Article') ?>
+                            <?= __a('Blog / yazı', 'Blog / article') ?>
                         </option>
                         <?php // Kategorisi silinmiş çalışma sessizce ilk kategoriye kaymasın: mevcut değeri koru
                         if ($curr_type !== 'blog' && !in_array($curr_type, array_column($all_categories, 'key_slug'), true)): ?>
@@ -1278,14 +1246,14 @@ lang_bar([
                 <!-- Kalıcı Bağlantı (Slug / URL) EN -->
                 <div class="form-group slug-lang-pane slug-lang-en" style="margin-bottom: 14px; display:none;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                        <label class="form-label" style="margin:0; font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px;">
+                        <label class="form-label" style="margin:0; font-size:12px; display:flex; align-items:center; gap:5px;">
                             <span style="background:var(--info-soft); color:var(--accent-blue); padding:1px 5px; border-radius:6px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--info-border);">EN</span>
                             <span><?= __a('Sayfa adresi (EN)', 'Page address (EN)') ?></span>
                         </label>
                     </div>
                     <div style="display:flex; gap:6px;">
                         <input type="text" name="slug_en" id="input_slug_en" class="form-control font-mono" value="<?= e($item['slug_en'] ?? $item['slug'] ?? '') ?>" oninput="onSlugEnChange()" placeholder="<?= e(__a('Örn: through-the-fire', 'e.g. through-the-fire')) ?>" style="font-size:12px;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="generateSlugEn()" title="<?= __a('İngilizce Başlıktan Üret', 'Generate from English Title') ?>" style="white-space:nowrap; padding:4px 8px; font-size:12px;"><?= __a('Üret', 'Generate') ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="generateSlugEn()" title="<?= __a('İngilizce başlıktan üret', 'Generate from English title') ?>" style="white-space:nowrap; padding:4px 8px; font-size:12px;"><?= __a('Üret', 'Generate') ?></button>
                     </div>
                     <div class="form-help" id="slugEnPreview" style="margin-top:4px; color:var(--text-muted); font-family:var(--font-mono); font-size:12px;">
                         URL: /en/<strong><?= e($item['slug_en'] ?? $item['slug'] ?? '...') ?></strong>/
@@ -1295,14 +1263,14 @@ lang_bar([
                 <!-- Kalıcı Bağlantı (Slug / URL) TR -->
                 <div class="form-group slug-lang-pane slug-lang-tr" style="margin-bottom: 14px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                        <label class="form-label" style="margin:0; font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px;">
+                        <label class="form-label" style="margin:0; font-size:12px; display:flex; align-items:center; gap:5px;">
                             <span style="background:var(--success-soft); color:var(--success-text); padding:1px 5px; border-radius:6px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--success-border);">TR</span>
                             <span><?= __a('Sayfa adresi (TR)', 'Page address (TR)') ?></span>
                         </label>
                     </div>
                     <div style="display:flex; gap:6px;">
                         <input type="text" name="slug_tr" id="input_slug_tr" class="form-control font-mono" value="<?= e($item['slug_tr'] ?? '') ?>" oninput="onSlugTrChange()" placeholder="<?= e(__a('Örn: atesin-icinden', 'e.g. atesin-icinden')) ?>" style="font-size:12px;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="generateSlugTr()" title="<?= __a('Türkçe Başlıktan Üret', 'Generate from Turkish Title') ?>" style="white-space:nowrap; padding:4px 8px; font-size:12px;"><?= __a('Üret', 'Generate') ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="generateSlugTr()" title="<?= __a('Türkçe başlıktan üret', 'Generate from Turkish title') ?>" style="white-space:nowrap; padding:4px 8px; font-size:12px;"><?= __a('Üret', 'Generate') ?></button>
                     </div>
                     <div class="form-help" id="slugTrPreview" style="margin-top:4px; color:var(--text-muted); font-family:var(--font-mono); font-size:12px;">
                         URL: /tr/<strong><?= e($item['slug_tr'] ?? '...') ?></strong>/
@@ -1315,30 +1283,29 @@ lang_bar([
                 ?>
                 <div class="form-group slug-lang-pane slug-lang-<?= e($lc) ?>" style="margin-bottom: 14px; display:none;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                        <label class="form-label" style="margin:0; font-size:12px; font-weight:700; display:flex; align-items:center; gap:5px;">
-                            <span style="background:var(--bg-canvas-subtle); color:var(--text-main); padding:1px 5px; border-radius:6px; font-family:var(--font-mono); font-size:12px; border:1px solid var(--border-subtle);"><?= e($sl['flag'] ?? '🌐') ?> <?= e(strtoupper($lc)) ?></span>
-                            <span><?= __a('Sayfa adresi', 'Page address') ?> <?= e(strtoupper($lc)) ?></span>
+                        <label class="form-label" style="margin:0; font-size:12px; display:flex; align-items:center; gap:5px;">
+                            <span><?= __a('Sayfa adresi', 'Page address') ?></span> <span class="lang-tag"><?= e(strtoupper($lc)) ?></span>
                         </label>
                     </div>
                     <div style="display:flex; gap:6px;">
                         <input type="text" name="slug_<?= e($lc) ?>" id="input_slug_<?= e($lc) ?>" class="form-control font-mono" value="<?= e($item['slug_' . $lc] ?? '') ?>" placeholder="<?= __a('Boş bırakılırsa EN/TR kullanılır', 'Falls back to EN/TR if blank') ?>" style="font-size:12px;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="generateSlugForLang('<?= e($lc) ?>')" title="<?= __a('Başlıktan Üret', 'Generate from Title') ?>" style="white-space:nowrap; padding:4px 8px; font-size:12px;"><?= __a('Üret', 'Generate') ?></button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="generateSlugForLang('<?= e($lc) ?>')" title="<?= __a('Başlıktan üret', 'Generate from title') ?>" style="white-space:nowrap; padding:4px 8px; font-size:12px;"><?= __a('Üret', 'Generate') ?></button>
                     </div>
                 </div>
                 <?php endforeach; ?>
 
                 <!-- Medya ve Dosya Sistemi Klasör Referansı (Arka Plan) -->
                 <input type="hidden" name="slug" id="input_slug" value="<?= e($item['slug'] ?? '') ?>">
-                <div class="form-help" id="targetFolderNotice" style="margin-top:-6px; margin-bottom:14px; color:var(--warning-text); font-family:var(--font-mono); font-size:12px; background:var(--warning-soft); padding:4px 8px; border-radius:6px; border:1px solid var(--warning-border);">
+                <div class="form-help" id="targetFolderNotice" style="margin-top:-4px; margin-bottom:16px; color:var(--text-muted); font-family:var(--font-mono); font-size:12px;">
                     <?= __a('Klasör:', 'Folder:') ?> <?= e($project_folder ?: __a('Otomatik belirlenecek', 'Determined automatically')) ?>
                 </div>
 
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <label class="form-label" style="margin:0;"><?= __a('Kapak Görseli', 'Cover Image') ?></label>
+                        <label class="form-label" style="margin:0;"><?= __a('Kapak görseli', 'Cover image') ?></label>
                         <button type="button" class="btn btn-sm" id="btn_remove_cover" onclick="removeCoverImage()" style="background:var(--danger-soft); color:var(--danger-text); border:1px solid var(--danger-border); font-size:12px; padding:2px 8px; border-radius:6px; <?= !empty($item['cover_image']) ? 'display:inline-flex;' : 'display:none;' ?> align-items:center; gap:4px; cursor:pointer;" title="<?= __a('Kapak görselini kaldır', 'Remove cover image') ?>">
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                            <span><?= __a('Kapağı Kaldır', 'Remove Cover') ?></span>
+                            <span><?= __a('Kapağı kaldır', 'Remove cover') ?></span>
                         </button>
                     </div>
                     <div style="display:flex; gap:8px; margin-bottom:8px;">
@@ -1362,10 +1329,10 @@ lang_bar([
                         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px; font-size:12px; color:var(--text-muted);">
                             <span><?= __a('Odak noktası (resme tıklayın):', 'Focal point (click the image):') ?> <strong id="cover_focal_label" style="color:var(--text-main); font-family:var(--font-mono);"><?= e($focal_val) ?></strong></span>
                             <button type="button" class="btn btn-sm" onclick="resetCoverFocal()" style="font-size:12px; padding:1px 6px; background:transparent; border:1px solid var(--border-color); border-radius:6px; cursor:pointer; color:var(--text-muted);">
-                                <?= __a('Merkeze Sıfırla', 'Reset to Center') ?>
+                                <?= __a('Merkeze sıfırla', 'Reset to center') ?>
                             </button>
                         </div>
-                        <button type="button" onclick="removeCoverImage()" style="position:absolute; top:8px; right:8px; background:rgba(15,23,42,0.8); color:#ffffff; border:none; border-radius:6px; padding:4px 8px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; backdrop-filter:blur(4px); box-shadow:0 2px 4px rgba(0,0,0,0.25); z-index:5;" title="<?= __a('Kapağı Kaldır', 'Remove Cover') ?>">
+                        <button type="button" onclick="removeCoverImage()" style="position:absolute; top:8px; right:8px; background:rgba(15,23,42,0.8); color:#ffffff; border:none; border-radius:6px; padding:4px 8px; font-size:12px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:4px; backdrop-filter:blur(4px); box-shadow:0 2px 4px rgba(0,0,0,0.25); z-index:5;" title="<?= __a('Kapağı kaldır', 'Remove cover') ?>">
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                             <span><?= __a('Kaldır', 'Remove') ?></span>
                         </button>
@@ -1373,7 +1340,7 @@ lang_bar([
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label"><?= __a('Yayın Tarihi', 'Publish Date') ?></label>
+                    <label class="form-label"><?= __a('Yayın tarihi', 'Publish date') ?></label>
                     <input type="date" name="date" class="form-control" value="<?= e($item['date'] ?? date('Y-m-d')) ?>">
                 </div>
 
@@ -1384,11 +1351,11 @@ lang_bar([
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label"><?= __a('Yayın Durumu', 'Publish Status') ?></label>
+                    <label class="form-label"><?= __a('Yayın durumu', 'Publish status') ?></label>
                     <select name="status" id="input_item_status" class="form-control" onchange="toggleItemStatusHelp()">
-                        <option value="published" <?= ($item['status'] ?? 'published') === 'published' ? 'selected' : '' ?>><?= __a('Yayında (Herkese Açık)', 'Published (Public)') ?></option>
-                        <option value="unlisted" <?= ($item['status'] ?? '') === 'unlisted' ? 'selected' : '' ?>><?= __a('Gizli Bağlantı (Listelenmez / Yalnızca Linkle)', 'Unlisted (Hidden / Direct Link Only)') ?></option>
-                        <option value="draft" <?= ($item['status'] ?? '') === 'draft' ? 'selected' : '' ?>><?= __a('Taslak (Yalnızca Yönetici)', 'Draft (Admin Only)') ?></option>
+                        <option value="published" <?= ($item['status'] ?? 'published') === 'published' ? 'selected' : '' ?>><?= __a('Yayında (herkese açık)', 'Published (public)') ?></option>
+                        <option value="unlisted" <?= ($item['status'] ?? '') === 'unlisted' ? 'selected' : '' ?>><?= __a('Gizli bağlantı (listelenmez / yalnızca linkle)', 'Unlisted (hidden / direct link only)') ?></option>
+                        <option value="draft" <?= ($item['status'] ?? '') === 'draft' ? 'selected' : '' ?>><?= __a('Taslak (yalnızca yönetici)', 'Draft (admin only)') ?></option>
                     </select>
                     <div class="form-help" id="unlisted_status_notice" style="<?= ($item['status'] ?? '') === 'unlisted' ? 'display:block;' : 'display:none;' ?> color:var(--warning-text); font-size:12px; margin-top:5px; background:rgba(217,119,6,0.08); padding:6px 8px; border-radius:6px; border:1px solid rgba(217,119,6,0.2);">
                         <?= __a('Bu çalışma ana sayfada, sitemap’te ve önceki/sonraki projelerde listelenmez. Sadece doğrudan bağlantıya sahip kişiler erişebilir.', 'This work will not appear in the homepage, sitemap, or next/prev navigation. Only people with the direct URL can view it.') ?>
@@ -1397,9 +1364,9 @@ lang_bar([
 
                 <div class="form-group">
                     <label class="form-label" style="display:flex; justify-content:space-between; align-items:center;">
-                        <span><?= __a('Erişim Parolası (Opsiyonel)', 'Access Password (Optional)') ?></span>
+                        <span><?= __a('Erişim parolası (opsiyonel)', 'Access password (optional)') ?></span>
                         <?php if (!empty($item['access_password'])): ?>
-                            <span style="font-size:12px; background:rgba(16,185,129,0.12); color:var(--success-text); padding:1px 6px; border-radius:6px; font-weight:700;"><?= __a('Aktif', 'Active') ?></span>
+                            <span class="status-pill is-on"><?= __a('Aktif', 'Active') ?></span>
                         <?php endif; ?>
                     </label>
                     <?php $has_pw = !empty($item['access_password']); ?>
@@ -1423,9 +1390,9 @@ lang_bar([
 </form>
 
 <!-- Sağ Panel Gizliyken Hızlı Açma Butonu -->
-<button type="button" class="floating-right-panel-btn btn btn-primary" onclick="toggleItemRightPanel()" title="<?= __a('Yayın & Özellikler Ayarlarını Aç', 'Open Publishing & Properties Settings') ?>">
+<button type="button" class="floating-right-panel-btn btn btn-primary" onclick="toggleItemRightPanel()" title="<?= __a('Yayın & özellikler ayarlarını aç', 'Open publishing & properties settings') ?>">
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    <span><?= __a('Ayarlar Panelini Aç', 'Open Settings Panel') ?></span>
+    <span><?= __a('Ayarlar panelini aç', 'Open settings panel') ?></span>
 </button>
 
 <script>
@@ -1450,7 +1417,6 @@ function updateTargetFolderNotice() {
 // ── Veritabanından Gelen İçeriklerin ve Dillerin Yüklenmesi ──
 var SITE_LANGUAGES = <?= json_encode(array_map(fn($l) => [
     'code' => $l['code'],
-    'flag' => $l['flag'] ?: '🌐',
     'name_native' => $l['name_native'],
     'name_tr' => $l['name_tr'],
     'fallback_lang' => $l['fallback_lang'] ?: 'en',
@@ -1883,61 +1849,61 @@ function renderRichToolbarHtml() {
         '<select class="rt-select rt-format-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichBlockFormat(this)" title="' + (<?= json_encode(__a('Format', 'Format'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<option value="p">' + (<?= json_encode(__a('Paragraf', 'Paragraph'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
             '<option value="h2">' + (<?= json_encode(__a('Başlık 2 (H2)', 'Heading 2 (H2)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="h3">' + (<?= json_encode(__a('Bölüm Başlığı (H3)', 'Chapter Title (H3)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="h4">' + (<?= json_encode(__a('Alt Başlık (H4)', 'Subheading (H4)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="blockquote">' + (<?= json_encode(__a('Alıntı Bloğu', 'Quote Block'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="h3">' + (<?= json_encode(__a('Bölüm başlığı (H3)', 'Chapter title (H3)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="h4">' + (<?= json_encode(__a('Alt başlık (H4)', 'Subheading (H4)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="blockquote">' + (<?= json_encode(__a('Alıntı bloğu', 'Quote block'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
         '</select>' +
-        '<select class="rt-select rt-size-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichFontSize(this)" title="' + (<?= json_encode(__a('Yazı Boyutu', 'Font Size'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<select class="rt-select rt-size-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichFontSize(this)" title="' + (<?= json_encode(__a('Yazı boyutu', 'Font size'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<option value="" disabled selected>' + (<?= json_encode(__a('Boyut', 'Size'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="12px">' + (<?= json_encode(__a('12px (Küçük Not)', '12px (Small Note)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="12px">' + (<?= json_encode(__a('12px (küçük not)', '12px (small note)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
             '<option value="14px">' + (<?= json_encode(__a('14px (Standart)', '14px (Standard)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="16px">' + (<?= json_encode(__a('16px (Okuma Metni)', '16px (Reading Text)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="18px">' + (<?= json_encode(__a('18px (Vurgulu Lead)', '18px (Lead Emphasis)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="22px">' + (<?= json_encode(__a('22px (Alt Başlık)', '22px (Subheading)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="28px">' + (<?= json_encode(__a('28px (Büyük Başlık)', '28px (Main Heading)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
-            '<option value="inherit">' + (<?= json_encode(__a('Sıfırla (Varsayılan)', 'Reset (Default)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="16px">' + (<?= json_encode(__a('16px (okuma metni)', '16px (reading text)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="18px">' + (<?= json_encode(__a('18px (vurgulu lead)', '18px (lead emphasis)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="22px">' + (<?= json_encode(__a('22px (Alt başlık)', '22px (Subheading)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="28px">' + (<?= json_encode(__a('28px (büyük başlık)', '28px (main heading)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
+            '<option value="inherit">' + (<?= json_encode(__a('Sıfırla (varsayılan)', 'Reset (default)'), JSON_UNESCAPED_UNICODE) ?>) + '</option>' +
         '</select>' +
         '<div class="rt-sep"></div>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'undo\')" title="' + (<?= json_encode(__a('Geri Al (Ctrl+Z)', 'Undo (Ctrl+Z)'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'undo\')" title="' + (<?= json_encode(__a('Geri al (Ctrl+Z)', 'Undo (Ctrl+Z)'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>' +
         '</button>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'redo\')" title="' + (<?= json_encode(__a('İleri Al (Ctrl+Y)', 'Redo (Ctrl+Y)'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'redo\')" title="' + (<?= json_encode(__a('İleri al (Ctrl+Y)', 'Redo (Ctrl+Y)'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>' +
         '</button>' +
         '<div class="rt-sep"></div>' +
         '<button type="button" class="rt-btn rt-bold" data-cmd="bold" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'bold\')" title="' + (<?= json_encode(__a('Kalın (Ctrl+B)', 'Bold (Ctrl+B)'), JSON_UNESCAPED_UNICODE) ?>) + '"><strong>B</strong></button>' +
         '<button type="button" class="rt-btn rt-italic" data-cmd="italic" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'italic\')" title="' + (<?= json_encode(__a('İtalik (Ctrl+I)', 'Italic (Ctrl+I)'), JSON_UNESCAPED_UNICODE) ?>) + '"><em>I</em></button>' +
-        '<button type="button" class="rt-btn rt-underline" data-cmd="underline" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'underline\')" title="' + (<?= json_encode(__a('Altı Çizili (Ctrl+U)', 'Underline (Ctrl+U)'), JSON_UNESCAPED_UNICODE) ?>) + '"><u>U</u></button>' +
-        '<button type="button" class="rt-btn rt-strike" data-cmd="strikeThrough" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'strikeThrough\')" title="' + (<?= json_encode(__a('Üstü Çizili', 'Strikethrough'), JSON_UNESCAPED_UNICODE) ?>) + '"><s>S</s></button>' +
+        '<button type="button" class="rt-btn rt-underline" data-cmd="underline" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'underline\')" title="' + (<?= json_encode(__a('Altı çizili (Ctrl+U)', 'Underline (Ctrl+U)'), JSON_UNESCAPED_UNICODE) ?>) + '"><u>U</u></button>' +
+        '<button type="button" class="rt-btn rt-strike" data-cmd="strikeThrough" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'strikeThrough\')" title="' + (<?= json_encode(__a('Üstü çizili', 'Strikethrough'), JSON_UNESCAPED_UNICODE) ?>) + '"><s>S</s></button>' +
         '<div class="rt-sep"></div>' +
-        '<button type="button" class="rt-btn" data-cmd="justifyLeft" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'justifyLeft\')" title="' + (<?= json_encode(__a('Sola Yasla', 'Align Left'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" data-cmd="justifyLeft" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'justifyLeft\')" title="' + (<?= json_encode(__a('Sola yasla', 'Align left'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="15" y1="12" x2="3" y2="12"/><line x1="17" y1="18" x2="3" y2="18"/></svg>' +
         '</button>' +
         '<button type="button" class="rt-btn" data-cmd="justifyCenter" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'justifyCenter\')" title="' + (<?= json_encode(__a('Ortala', 'Center'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="17" y1="12" x2="7" y2="12"/><line x1="19" y1="18" x2="5" y2="18"/></svg>' +
         '</button>' +
-        '<button type="button" class="rt-btn" data-cmd="justifyRight" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'justifyRight\')" title="' + (<?= json_encode(__a('Sağa Yasla', 'Align Right'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" data-cmd="justifyRight" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'justifyRight\')" title="' + (<?= json_encode(__a('Sağa yasla', 'Align right'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="9" y2="12"/><line x1="21" y1="18" x2="7" y2="18"/></svg>' +
         '</button>' +
-        '<button type="button" class="rt-btn" data-cmd="justifyFull" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'justifyFull\')" title="' + (<?= json_encode(__a('İki Yana Yasla', 'Justify'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" data-cmd="justifyFull" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'justifyFull\')" title="' + (<?= json_encode(__a('İki yana yasla', 'Justify'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="12" x2="3" y2="12"/><line x1="21" y1="18" x2="3" y2="18"/></svg>' +
         '</button>' +
         '<div class="rt-sep"></div>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'insertUnorderedList\')" title="' + (<?= json_encode(__a('Madde İmleri Listesi', 'Bullet List'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'insertUnorderedList\')" title="' + (<?= json_encode(__a('Madde imleri listesi', 'Bullet list'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5" fill="currentColor"/><circle cx="3.5" cy="12" r="1.5" fill="currentColor"/><circle cx="3.5" cy="18" r="1.5" fill="currentColor"/></svg>' +
         '</button>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'insertOrderedList\')" title="' + (<?= json_encode(__a('Numaralı Liste', 'Numbered List'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'insertOrderedList\')" title="' + (<?= json_encode(__a('Numaralı liste', 'Numbered list'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/></svg>' +
         '</button>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'insertHorizontalRule\')" title="' + (<?= json_encode(__a('Ayırıcı Yatay Çizgi', 'Horizontal Rule'), JSON_UNESCAPED_UNICODE) ?>) + '">―</button>' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'insertHorizontalRule\')" title="' + (<?= json_encode(__a('Ayırıcı yatay çizgi', 'Horizontal rule'), JSON_UNESCAPED_UNICODE) ?>) + '">―</button>' +
         '<div class="rt-sep"></div>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichLink(this)" title="' + (<?= json_encode(__a('Bağlantı / Link Ekle', 'Add Link'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichLink(this)" title="' + (<?= json_encode(__a('Bağlantı / link ekle', 'Add link'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>' +
         '</button>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'unlink\')" title="' + (<?= json_encode(__a('Bağlantıyı Kaldır', 'Remove Link'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'unlink\')" title="' + (<?= json_encode(__a('Bağlantıyı kaldır', 'Remove link'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.16 11.75-1.72 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>' +
         '</button>' +
-        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'removeFormat\')" title="' + (<?= json_encode(__a('Biçimlendirmeyi Temizle', 'Clear Formatting'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
+        '<button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd(this, \'removeFormat\')" title="' + (<?= json_encode(__a('Biçimlendirmeyi temizle', 'Clear formatting'), JSON_UNESCAPED_UNICODE) ?>) + '">' +
             '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>' +
         '</button>' +
     '</div>';
@@ -2447,14 +2413,14 @@ function renderStoryCanvas() {
             var chapterPanes = SITE_LANGUAGES.map(function(l) {
                 var lc = l.code;
                 var isL_en = (lc === 'en');
-                var lblTitle = isL_en ? 'Chapter Title' : <?= json_encode(__a('Bölüm Başlığı', 'Section Title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+                var lblTitle = isL_en ? 'Chapter Title' : <?= json_encode(__a('Bölüm başlığı', 'Section title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
                 var phTitle = isL_en ? 'Chapter title...' : <?= json_encode(__a('Bölüm başlığı...', 'Section title...'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
-                var lblIntro = isL_en ? 'Chapter Intro / Lead Paragraph' : <?= json_encode(__a('Bölüm Giriş / Lead Paragrafı', 'Section Intro / Lead Paragraph'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+                var lblIntro = isL_en ? 'Chapter Intro / Lead Paragraph' : <?= json_encode(__a('Bölüm giriş / lead paragrafı', 'Section intro / lead paragraph'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
                 var phIntro = isL_en ? 'Introductory narrative setting the chapter mood...' : <?= json_encode(__a('Bölümün atmosferini anlatan giriş metni...', 'Intro text describing the section\'s atmosphere...'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
                 return '<div class="block-lang-pane block-lang-' + lc + '" style="' + (lc !== activeLang ? 'display:none;' : '') + '">' +
                     '<div style="margin-bottom:8px;">' +
                         '<label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:3px;">' + lblTitle + '</label>' +
-                        '<input type="text" class="form-control field-chapter-title-' + lc + '" style="font-weight:700; font-size:13px;" value="' + escapeHtml(b['title_' + lc] || '') + '" placeholder="' + phTitle + '" oninput="updateChapterField(' + idx + ', \'title_' + lc + '\', this.value)">' +
+                        '<input type="text" class="form-control field-chapter-title-' + lc + '" style="font-weight:600; font-size:13px;" value="' + escapeHtml(b['title_' + lc] || '') + '" placeholder="' + phTitle + '" oninput="updateChapterField(' + idx + ', \'title_' + lc + '\', this.value)">' +
                     '</div>' +
                     '<div>' +
                         '<label style="font-size:12px; font-weight:600; color:var(--text-muted); display:block; margin-bottom:3px;">' + lblIntro + '</label>' +
@@ -2476,11 +2442,11 @@ function renderStoryCanvas() {
                         '</div>' +
                         '<div style="display:flex; align-items:center; gap:6px;">' +
                             '<div class="story-card-layout-pills card-tool">' +
-                                '<button type="button" class="layout-pill ' + (chLayout === 'single' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'single\')" title="' + (<?= json_encode(__a('Tam Genişlik', 'Full Width'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Tam Boy', 'Full'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
+                                '<button type="button" class="layout-pill ' + (chLayout === 'single' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'single\')" title="' + (<?= json_encode(__a('Tam genişlik', 'Full width'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Tam boy', 'Full'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
                                 '<button type="button" class="layout-pill ' + (chLayout === 'left' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'left\')" title="' + (<?= json_encode(__a('Sola Yasla (yanındaki Sağ blokla eşleşir)', 'Align Left (pairs with adjacent Right block)'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sola', 'Left'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
                                 '<button type="button" class="layout-pill ' + (chLayout === 'right' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'right\')" title="' + (<?= json_encode(__a('Sağa Yasla (yanındaki Sol blokla eşleşir)', 'Align Right (pairs with adjacent Left block)'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sağa', 'Right'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
                             '</div>' +
-                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Bölümü Kaldır', 'Remove Chapter'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
+                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Bölümü kaldır', 'Remove chapter'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
                         '</div>' +
                     '</div>' +
                     chapterPanes +
@@ -2503,14 +2469,14 @@ function renderStoryCanvas() {
                 '<div class="drag-handle" title="' + (<?= json_encode(__a('Sırasını değiştirmek için sürükleyin', 'Drag to reorder'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.drag + '</div>' +
                 '<div class="story-card-body">' +
                     '<div class="story-card-top">' +
-                        '<span class="story-badge badge-text">' + MIN_ICONS.text + ' ' + (<?= json_encode(__a('Ara Metin', 'Subtext'), JSON_UNESCAPED_UNICODE) ?>) + '</span>' +
+                        '<span class="story-badge badge-text">' + MIN_ICONS.text + ' ' + (<?= json_encode(__a('Ara metin', 'Subtext'), JSON_UNESCAPED_UNICODE) ?>) + '</span>' +
                         '<div style="display:flex; align-items:center; gap:6px;">' +
                             '<div class="story-card-layout-pills card-tool">' +
-                                '<button type="button" class="layout-pill ' + (txtLayout === 'single' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'single\')" title="' + (<?= json_encode(__a('Tam Genişlik', 'Full Width'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Tam Boy', 'Full'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
+                                '<button type="button" class="layout-pill ' + (txtLayout === 'single' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'single\')" title="' + (<?= json_encode(__a('Tam genişlik', 'Full width'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Tam boy', 'Full'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
                                 '<button type="button" class="layout-pill ' + (txtLayout === 'left' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'left\')" title="' + (<?= json_encode(__a('Sola Yasla (yanındaki Sağ blokla eşleşir)', 'Align Left (pairs with adjacent Right block)'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sola', 'Left'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
                                 '<button type="button" class="layout-pill ' + (txtLayout === 'right' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'right\')" title="' + (<?= json_encode(__a('Sağa Yasla (yanındaki Sol blokla eşleşir)', 'Align Right (pairs with adjacent Left block)'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sağa', 'Right'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
                             '</div>' +
-                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Metni Kaldır', 'Remove Text'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
+                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Metni kaldır', 'Remove text'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
                         '</div>' +
                     '</div>' +
                     textPanes +
@@ -2534,7 +2500,7 @@ function renderStoryCanvas() {
                     '<div class="story-card-top">' +
                         '<span class="story-badge badge-quote">' + MIN_ICONS.quote + ' ' + (<?= json_encode(__a('Alıntı', 'Quote'), JSON_UNESCAPED_UNICODE) ?>) + '</span>' +
                         '<div style="display:flex; align-items:center; gap:6px;">' +
-                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Alıntıyı Kaldır', 'Remove Quote'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
+                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Alıntıyı kaldır', 'Remove quote'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
                         '</div>' +
                     '</div>' +
                     quotePanes +
@@ -2543,7 +2509,7 @@ function renderStoryCanvas() {
                     '<div class="story-card-top">' +
                         '<span class="story-badge badge-quote">' + MIN_ICONS.quote + ' ' + (<?= json_encode(__a('Alıntı', 'Quote'), JSON_UNESCAPED_UNICODE) ?>) + '</span>' +
                         '<div style="display:flex; align-items:center; gap:6px;">' +
-                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Alıntıyı Kaldır', 'Remove Quote'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
+                            '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Alıntıyı kaldır', 'Remove quote'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
                         '</div>' +
                     '</div>' +
                     quotePanes +
@@ -2555,12 +2521,12 @@ function renderStoryCanvas() {
             cardHtml = '<div class="story-card type-youtube" data-idx="' + idx + '">' +
                 '<div class="drag-handle" title="' + (<?= json_encode(__a('Sırasını değiştirmek için sürükleyin', 'Drag to reorder'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.drag + '</div>' +
                 '<div class="story-card-thumb" style="background:#0f172a;">' +
-                    (ytThumb ? '<img src="' + ytThumb + '" alt="YouTube" />' : '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-sub);font-size:12px;">' + (<?= json_encode(__a('Video Yok', 'No Video'), JSON_UNESCAPED_UNICODE) ?>) + '</div>') +
+                    (ytThumb ? '<img src="' + ytThumb + '" alt="YouTube" />' : '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-sub);font-size:12px;">' + (<?= json_encode(__a('Video yok', 'No video'), JSON_UNESCAPED_UNICODE) ?>) + '</div>') +
                 '</div>' +
                 '<div class="story-card-body">' +
                     '<div class="story-card-top">' +
                         '<span class="story-badge badge-youtube">' + MIN_ICONS.youtube + ' YouTube Video</span>' +
-                        '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Videoyu Kaldır', 'Remove Video'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
+                        '<button type="button" class="btn-card-del" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Videoyu kaldır', 'Remove video'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
                     '</div>' +
                     '<div style="display:flex; gap:8px; align-items:center;">' +
                         '<label style="font-size:12px; font-weight:600; color:var(--text-muted); margin:0; white-space:nowrap;">Video ID / Link:</label>' +
@@ -2606,26 +2572,26 @@ function renderStoryCanvas() {
                         '<div style="display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:wrap;">' +
                             '<span class="story-badge badge-photo">' + MIN_ICONS.photo + ' #' + currPhotoIdx + '</span>' +
                             (isDiptych ? '<span class="diptych-badge">' + (<?= json_encode(__a('Diptik', 'Diptych'), JSON_UNESCAPED_UNICODE) ?>) + '</span>' : '') +
-                            (isCover ? '<span class="story-badge" style="background:var(--warning-soft); color:var(--warning-text); border:1px solid var(--warning-border); font-weight:700;">★ ' + (<?= json_encode(__a('Kapak', 'Cover'), JSON_UNESCAPED_UNICODE) ?>) + '</span>' : '') +
-                            (isCustomFocal ? '<span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); cursor:pointer; background:rgba(0,0,0,0.06); padding:1px 5px; border-radius:6px;" onclick="resetStoryBlockFocal(event, ' + idx + ')" title="' + (<?= json_encode(__a('Odak noktasını sıfırla', 'Reset focal point'), JSON_UNESCAPED_UNICODE) ?>) + '">' + focalPoint + ' ✕</span>' : '') +
+                            (isCover ? '<span class="story-badge is-cover">' + (<?= json_encode(__a('Kapak', 'Cover'), JSON_UNESCAPED_UNICODE) ?>) + '</span>' : '') +
+                            (isCustomFocal ? '<span style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); cursor:pointer;" onclick="resetStoryBlockFocal(event, ' + idx + ')" title="' + (<?= json_encode(__a('Odak noktasını sıfırla', 'Reset focal point'), JSON_UNESCAPED_UNICODE) ?>) + '">' + focalPoint + ' ✕</span>' : '') +
                             '<span class="story-card-path" title="' + b.path + '">' + filename + '</span>' +
                         '</div>' +
                         '<div style="display:flex; align-items:center; gap:6px;">' +
                             '<div class="story-card-layout-pills card-tool">' +
-                                '<button type="button" class="layout-pill ' + (b.layout === 'single' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'single\')" title="' + (<?= json_encode(__a('Tam Genişlik', 'Full Width'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Tam Boy', 'Full'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
-                                '<button type="button" class="layout-pill ' + (b.layout === 'row' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'row\')" title="' + (<?= json_encode(__a('Diptik / Yan Yana İkili', 'Diptych / Side-by-side Pair'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Diptik', 'Diptych'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
-                                '<button type="button" class="layout-pill ' + (b.layout === 'left' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'left\')" title="' + (<?= json_encode(__a('Sola Yasla', 'Align Left'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sola', 'Left'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
-                                '<button type="button" class="layout-pill ' + (b.layout === 'right' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'right\')" title="' + (<?= json_encode(__a('Sağa Yasla', 'Align Right'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sağa', 'Right'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
+                                '<button type="button" class="layout-pill ' + (b.layout === 'single' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'single\')" title="' + (<?= json_encode(__a('Tam genişlik', 'Full width'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Tam boy', 'Full'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
+                                '<button type="button" class="layout-pill ' + (b.layout === 'row' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'row\')" title="' + (<?= json_encode(__a('Diptik / yan yana ikili', 'Diptych / side-by-side pair'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Diptik', 'Diptych'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
+                                '<button type="button" class="layout-pill ' + (b.layout === 'left' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'left\')" title="' + (<?= json_encode(__a('Sola yasla', 'Align left'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sola', 'Left'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
+                                '<button type="button" class="layout-pill ' + (b.layout === 'right' ? 'active' : '') + '" onclick="changeCardLayout(' + idx + ', \'right\')" title="' + (<?= json_encode(__a('Sağa yasla', 'Align right'), JSON_UNESCAPED_UNICODE) ?>) + '">' + (<?= json_encode(__a('Sağa', 'Right'), JSON_UNESCAPED_UNICODE) ?>) + '</button>' +
                             '</div>' +
                         '</div>' +
                     '</div>' +
                     '<div style="display:flex; gap:8px; align-items:center;">' +
                         '<div style="flex:1;">' + photoAltInputs + '</div>' +
                         (isCover
-                            ? '<button type="button" class="btn btn-primary btn-sm" style="font-size:12px; padding:5px 9px; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; border-radius:6px; background:#1e293b; color:#ffffff; border-color:#0f172a; font-weight:700;" onclick="toggleCoverFromStory(\'' + escapeHtml(b.path) + '\')" title="' + (<?= json_encode(__a('Kapağı Kaldır', 'Remove Cover'), JSON_UNESCAPED_UNICODE) ?>) + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="#60a5fa" stroke="#60a5fa" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>' + (<?= json_encode(__a('Kapak (Kaldır)', 'Cover (Remove)'), JSON_UNESCAPED_UNICODE) ?>) + '</span></button>'
-                            : '<button type="button" class="btn btn-secondary btn-sm card-tool" style="font-size:12px; padding:5px 9px; white-space:nowrap; display:inline-flex; align-items:center; gap:4px; border-radius:6px;" onclick="toggleCoverFromStory(\'' + escapeHtml(b.path) + '\')" title="' + (<?= json_encode(__a('Kapak Görseli Yap', 'Set as Cover Photo'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.star + ' <span>' + (<?= json_encode(__a('Kapak Yap', 'Make Cover'), JSON_UNESCAPED_UNICODE) ?>) + '</span></button>'
+                            ? '<button type="button" class="btn btn-primary btn-sm" style="white-space:nowrap;" onclick="toggleCoverFromStory(\'' + escapeHtml(b.path) + '\')" title="' + (<?= json_encode(__a('Kapağı kaldır', 'Remove cover'), JSON_UNESCAPED_UNICODE) ?>) + '"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg> <span>' + (<?= json_encode(__a('Kapak (kaldır)', 'Cover (remove)'), JSON_UNESCAPED_UNICODE) ?>) + '</span></button>'
+                            : '<button type="button" class="btn btn-secondary btn-sm card-tool" style="white-space:nowrap;" onclick="toggleCoverFromStory(\'' + escapeHtml(b.path) + '\')" title="' + (<?= json_encode(__a('Kapak görseli yap', 'Set as cover photo'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.star + ' <span>' + (<?= json_encode(__a('Kapak yap', 'Make cover'), JSON_UNESCAPED_UNICODE) ?>) + '</span></button>'
                         ) +
-                        '<button type="button" class="btn-card-del card-tool" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Akıştan Kaldır', 'Remove from Stream'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
+                        '<button type="button" class="btn-card-del card-tool" onclick="removeBlockFromStory(' + idx + ')" title="' + (<?= json_encode(__a('Akıştan kaldır', 'Remove from stream'), JSON_UNESCAPED_UNICODE) ?>) + '">' + MIN_ICONS.close + '</button>' +
                     '</div>' +
                 '</div>' +
             '</div>';
@@ -2662,13 +2628,13 @@ function setCardLang(btn, lang) {
 
 var CANVAS_I18N = {
     tr: {
-        studioTitle: <?= json_encode(__a('Editoryal Stüdyo & Fotoğraf Tuvali', 'Editorial Studio & Photo Canvas'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+        studioTitle: <?= json_encode(__a('Editoryal stüdyo & fotoğraf tuvali', 'Editorial studio & photo canvas'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
         studioSub: <?= json_encode(__a('Fotoğraf sırası ve yerleşimleri tüm dillerde tek tuvalde ortaktır', 'Photo sequence and layouts are shared across all languages on a single canvas'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
         title: <?= json_encode(__a('Başlık', 'Title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
-        desc: <?= json_encode(__a('Kısa Açıklama', 'Short Description'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
-        loc: <?= json_encode(__a('Konum / Coğrafya', 'Location / Geography'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
-        year: <?= json_encode(__a('Yıl / Dönem', 'Year / Period'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
-        intro: <?= json_encode(__a('Editoryal Giriş Hikayesi', 'Editorial Intro Story'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+        desc: <?= json_encode(__a('Kısa açıklama', 'Short description'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+        loc: <?= json_encode(__a('Konum / coğrafya', 'Location / geography'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+        year: <?= json_encode(__a('Yıl / dönem', 'Year / period'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
+        intro: <?= json_encode(__a('Editoryal giriş hikayesi', 'Editorial intro story'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
         introDesc: <?= json_encode(__a('Fotoğraflar ve bölümler başlamadan önce, sayfa başlığının hemen altında yer alan ana hikaye ve editoryal giriş metni.', 'Main story and editorial intro text shown directly under the page title, before photos and sections.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>
     },
     en: {
@@ -3162,7 +3128,7 @@ function autoTranslateCurrentLang() {
     }
     var dstDesc = document.getElementById('input_description_' + targetLang);
     if (srcDesc && dstDesc && srcDesc.value.trim() !== '') {
-        queueTask((<?= json_encode(__a('Kısa Açıklama', 'Short Description'), JSON_UNESCAPED_UNICODE) ?>), srcDesc.value, function(res) { dstDesc.value = res; }, 'desc');
+        queueTask((<?= json_encode(__a('Kısa açıklama', 'Short description'), JSON_UNESCAPED_UNICODE) ?>), srcDesc.value, function(res) { dstDesc.value = res; }, 'desc');
     }
 
     var srcLoc = document.getElementById('input_location_' + srcLang);
@@ -3171,7 +3137,7 @@ function autoTranslateCurrentLang() {
     }
     var dstLoc = document.getElementById('input_location_' + targetLang);
     if (srcLoc && dstLoc && srcLoc.value.trim() !== '') {
-        queueTask((<?= json_encode(__a('Konum / Coğrafya', 'Location / Geography'), JSON_UNESCAPED_UNICODE) ?>), srcLoc.value, function(res) { dstLoc.value = res; }, 'loc');
+        queueTask((<?= json_encode(__a('Konum / coğrafya', 'Location / geography'), JSON_UNESCAPED_UNICODE) ?>), srcLoc.value, function(res) { dstLoc.value = res; }, 'loc');
     }
 
     var srcIntroEl = document.getElementById('introEditable_' + srcLang);
@@ -3200,8 +3166,8 @@ function autoTranslateCurrentLang() {
         } else if (b.type === 'chapter') {
             var sTitle = b['title_' + srcLang] || (srcLang !== 'tr' ? (b['title_tr'] || '') : '');
             var sLead = b['lead_' + srcLang] || (srcLang !== 'tr' ? (b['lead_tr'] || '') : '');
-            if (sTitle) queueTask(<?= json_encode(__a('Bölüm Başlığı', 'Section Title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, sTitle, function(res) { b['title_' + targetLang] = res; }, 'ch_title_' + bIdx);
-            if (sLead) queueTask(<?= json_encode(__a('Bölüm Özeti', 'Section Summary'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, sLead, function(res) { b['lead_' + targetLang] = res; }, 'ch_lead_' + bIdx);
+            if (sTitle) queueTask(<?= json_encode(__a('Bölüm başlığı', 'Section title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, sTitle, function(res) { b['title_' + targetLang] = res; }, 'ch_title_' + bIdx);
+            if (sLead) queueTask(<?= json_encode(__a('Bölüm özeti', 'Section summary'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, sLead, function(res) { b['lead_' + targetLang] = res; }, 'ch_lead_' + bIdx);
         } else if (b.type === 'text' || b.type === 'quote') {
             var sTxt = b['text_' + srcLang] || (srcLang !== 'tr' ? (b['text_tr'] || '') : '');
             var typeName = b.type === 'quote' ? <?= json_encode(__a('Alıntı', 'Quote'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> : <?= json_encode(__a('Metin', 'Text'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
@@ -3648,20 +3614,20 @@ function setupProjectDropZone() {
 
     dz.addEventListener('dragover', function(e) {
         e.preventDefault();
-        dz.style.borderColor = '#d97706';
-        dz.style.backgroundColor = '#fffbeb';
+        dz.style.borderColor = 'var(--warning)';
+        dz.style.backgroundColor = 'var(--warning-soft)';
     });
 
     dz.addEventListener('dragleave', function(e) {
         e.preventDefault();
-        dz.style.borderColor = '#cbd5e1';
-        dz.style.backgroundColor = '#f8fafc';
+        dz.style.borderColor = '';
+        dz.style.backgroundColor = '';
     });
 
     dz.addEventListener('drop', function(e) {
         e.preventDefault();
-        dz.style.borderColor = '#cbd5e1';
-        dz.style.backgroundColor = '#f8fafc';
+        dz.style.borderColor = '';
+        dz.style.backgroundColor = '';
         uploadDirectToProject(e.dataTransfer.files);
     });
 
@@ -3772,10 +3738,10 @@ function updateRightPanelUI() {
         if (btn) {
             btn.classList.add('btn-primary');
             btn.classList.remove('btn-secondary');
-            if (label) label.textContent = <?= json_encode(__a('Ayarları Aç', 'Open Settings'), JSON_UNESCAPED_UNICODE) ?>;
-            btn.title = <?= json_encode(__a('Sağ Ayarlar Panelini Aç (Ctrl+])', 'Open Side Settings Panel (Ctrl+])'), JSON_UNESCAPED_UNICODE) ?>;
+            if (label) label.textContent = <?= json_encode(__a('Ayarları aç', 'Open settings'), JSON_UNESCAPED_UNICODE) ?>;
+            btn.title = <?= json_encode(__a('Sağ ayarlar panelini aç (Ctrl+])', 'Open side settings panel (Ctrl+])'), JSON_UNESCAPED_UNICODE) ?>;
         }
-        if (tabLabel) tabLabel.textContent = <?= json_encode(__a('Ayarları Aç', 'Open Settings'), JSON_UNESCAPED_UNICODE) ?>;
+        if (tabLabel) tabLabel.textContent = <?= json_encode(__a('Ayarları aç', 'Open settings'), JSON_UNESCAPED_UNICODE) ?>;
         if (tabBtn) {
             tabBtn.classList.add('btn-primary');
             tabBtn.classList.remove('btn-secondary');
@@ -3784,10 +3750,10 @@ function updateRightPanelUI() {
         if (btn) {
             btn.classList.remove('btn-primary');
             btn.classList.add('btn-secondary');
-            if (label) label.textContent = <?= json_encode(__a('Sağ Panel', 'Side Panel'), JSON_UNESCAPED_UNICODE) ?>;
-            btn.title = <?= json_encode(__a('Sağ Ayarlar Panelini Gizle (Ctrl+])', 'Hide Side Settings Panel (Ctrl+])'), JSON_UNESCAPED_UNICODE) ?>;
+            if (label) label.textContent = <?= json_encode(__a('Sağ panel', 'Side panel'), JSON_UNESCAPED_UNICODE) ?>;
+            btn.title = <?= json_encode(__a('Sağ ayarlar panelini gizle (Ctrl+])', 'Hide side settings panel (Ctrl+])'), JSON_UNESCAPED_UNICODE) ?>;
         }
-        if (tabLabel) tabLabel.textContent = <?= json_encode(__a('Ayarları Gizle', 'Hide Settings'), JSON_UNESCAPED_UNICODE) ?>;
+        if (tabLabel) tabLabel.textContent = <?= json_encode(__a('Ayarları gizle', 'Hide settings'), JSON_UNESCAPED_UNICODE) ?>;
         if (tabBtn) {
             tabBtn.classList.remove('btn-primary');
             tabBtn.classList.add('btn-secondary');
@@ -3827,13 +3793,13 @@ function updateFocusModeBtn() {
     if (isFocused) {
         btn.classList.add('btn-primary');
         btn.classList.remove('btn-secondary');
-        if (label) label.textContent = <?= json_encode(__a('Normal Mod', 'Normal Mode'), JSON_UNESCAPED_UNICODE) ?>;
-        btn.title = <?= json_encode(__a('Normal Görünüme Dön (Panelleri Göster)', 'Return to Normal View (Show Panels)'), JSON_UNESCAPED_UNICODE) ?>;
+        if (label) label.textContent = <?= json_encode(__a('Normal mod', 'Normal mode'), JSON_UNESCAPED_UNICODE) ?>;
+        btn.title = <?= json_encode(__a('Normal görünüme dön (panelleri göster)', 'Return to normal view (show panels)'), JSON_UNESCAPED_UNICODE) ?>;
     } else {
         btn.classList.remove('btn-primary');
         btn.classList.add('btn-secondary');
         if (label) label.textContent = <?= json_encode(__a('Odaklan', 'Focus'), JSON_UNESCAPED_UNICODE) ?>;
-        btn.title = <?= json_encode(__a('Tam Ekran Odaklanma Modu (Sol ve Sağ Panelleri Gizler)', 'Fullscreen Focus Mode (Hides Left and Right Panels)'), JSON_UNESCAPED_UNICODE) ?>;
+        btn.title = <?= json_encode(__a('Tam ekran odaklanma modu (sol ve sağ panelleri gizler)', 'Fullscreen focus mode (hides left and right panels)'), JSON_UNESCAPED_UNICODE) ?>;
     }
 }
 
