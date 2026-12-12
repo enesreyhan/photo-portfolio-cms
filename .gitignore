@@ -31,3 +31,7 @@ scratch/
 .claude/
 .DS_Store
 *.log
+
+# Local agent instructions (not published)
+AGENTS.md
+CLAUDE.md
