@@ -3413,4 +3413,5 @@ return [
     'Privacy & KVKK settings' => 'Ρυθμίσεις απορρήτου & KVKK',
     'Frosted glass in the open menu' => 'Θαμπό γυαλί στο ανοιχτό μενού',
     'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'Το μενού γίνεται ημιδιαφανές και η σελίδα πίσω του θολώνει. Η απόχρωση προέρχεται από Χρώματα › Φόντο ανοιχτού μενού.',
+    'Frosted counter and pause button' => 'Θαμπό γυαλί στον μετρητή και στο κουμπί παύσης',
 ];

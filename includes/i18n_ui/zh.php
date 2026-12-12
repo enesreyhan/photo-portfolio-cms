@@ -3413,4 +3413,5 @@ return [
     'Privacy & KVKK settings' => '隐私与 KVKK 设置',
     'Frosted glass in the open menu' => '展开菜单使用磨砂玻璃',
     'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => '菜单变为半透明，背后的页面呈模糊效果。色调取自 颜色 › 展开菜单背景。',
+    'Frosted counter and pause button' => '计数器和暂停按钮使用磨砂玻璃',
 ];

@@ -3411,4 +3411,5 @@ return [
     'Privacy & KVKK settings' => 'Paramètres de confidentialité & KVKK',
     'Frosted glass in the open menu' => 'Verre dépoli dans le menu ouvert',
     'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'Le menu devient translucide et la page derrière lui apparaît floue. Sa teinte vient de Couleurs › Fond du menu ouvert.',
+    'Frosted counter and pause button' => 'Verre dépoli sur le compteur et le bouton pause',
 ];

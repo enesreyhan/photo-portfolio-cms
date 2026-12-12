@@ -11096,6 +11096,19 @@ html.hp-page.hp-surface-paper .hp-frame-counter {
 .hp-mono-container.hp-tpl-filmstrip_stage .hp-frame-counter {
     display: none !important;
 }
+/* Buzlu cam (Özelleştir › Slayt): fotoğrafın üstünde menü kutusundaki koyu cam, düz zeminde açık cam */
+html.hp-page .hp-mono-container.hp-counter-glass .hp-frame-counter {
+    background: rgba(14, 16, 22, 0.42) !important;
+    color: #ffffff !important;
+    border-color: rgba(255, 255, 255, 0.18) !important;
+    backdrop-filter: blur(14px) saturate(1.4) !important;
+    -webkit-backdrop-filter: blur(14px) saturate(1.4) !important;
+}
+html.hp-page:is(.light, .hp-surface-white, [data-surface-theme="white"], .hp-surface-paper) .hp-mono-container.hp-counter-glass:not(.hp-fit-cover) .hp-frame-counter {
+    background: rgba(255, 255, 255, 0.45) !important;
+    color: #222222 !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+}
 
 /* ── Gezinme Okları (Önceki / Sonraki) ── */
 .hp-nav-arrows {

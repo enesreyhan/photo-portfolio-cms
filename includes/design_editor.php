@@ -717,6 +717,9 @@ function design_listing_fields(string $p, string $section): array {
         'choices' => design_choices(['bottom_right' => ['Sağ alt', 'Bottom right'], 'bottom_left' => ['Sol alt', 'Bottom left'], 'top_right' => ['Sağ üst', 'Top right']]),
         'show_if' => $if($slides, [$p . '_show_counter' => ['1']]),
     ];
+    if ($p === 'hp') {
+        $f['hp_counter_glass'] = ['section' => $section, 'sub' => 'slides', 'type' => 'toggle', 'default' => '0', 'tr' => 'Sayaç ve duraklat düğmesinde buzlu cam', 'en' => 'Frosted counter and pause button', 'show_if' => $if($slides)];
+    }
     $f[$p . '_show_progress_bar'] = ['section' => $section, 'sub' => 'slides', 'type' => 'toggle', 'default' => '0', 'tr' => 'İlerleme çizgisi', 'en' => 'Progress bar', 'show_if' => $if($slides)];
     $f[$p . '_show_filmstrip'] = ['section' => $section, 'sub' => 'slides', 'type' => 'toggle', 'default' => '0', 'tr' => 'Altta küçük resim şeridi', 'en' => 'Thumbnail strip below', 'show_if' => $if($slides)];
     $f[$p . '_click_to_advance'] = ['section' => $section, 'sub' => 'slides', 'type' => 'toggle', 'default' => $p === 'hp' ? '1' : '0', 'tr' => 'Fotoğrafa tıklayınca ilerlesin', 'en' => 'Click photo to advance', 'show_if' => $if($slides)];

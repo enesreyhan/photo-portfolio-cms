@@ -3412,4 +3412,5 @@ return [
     'Privacy & KVKK settings' => 'Datenschutz- & KVKK-Einstellungen',
     'Frosted glass in the open menu' => 'Milchglas im geöffneten Menü',
     'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'Das Menü wird durchscheinend, die Seite dahinter erscheint unscharf. Die Tönung kommt aus Farben › Hintergrund des geöffneten Menüs.',
+    'Frosted counter and pause button' => 'Milchglas für Zähler und Pause-Taste',
 ];

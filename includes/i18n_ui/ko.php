@@ -3413,4 +3413,5 @@ return [
     'Privacy & KVKK settings' => '개인정보 및 KVKK 설정',
     'Frosted glass in the open menu' => '열린 메뉴에 반투명 유리',
     'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => '메뉴가 반투명해지고 뒤의 페이지가 흐리게 보입니다. 색조는 색상 › 열린 메뉴 배경에서 정해집니다.',
+    'Frosted counter and pause button' => '카운터와 일시정지 버튼에 반투명 유리',
 ];

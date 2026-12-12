@@ -3413,4 +3413,5 @@ return [
     'Privacy & KVKK settings' => 'رازداری اور KVKK کی ترتیبات',
     'Frosted glass in the open menu' => 'کھلے مینو میں دھندلا شیشہ',
     'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'مینو نیم شفاف ہو جاتا ہے اور اس کے پیچھے کا صفحہ دھندلا دکھائی دیتا ہے۔ اس کا رنگ رنگ › کھلے مینو کا پس منظر سے آتا ہے۔',
+    'Frosted counter and pause button' => 'کاؤنٹر اور توقف کے بٹن پر دھندلا شیشہ',
 ];
