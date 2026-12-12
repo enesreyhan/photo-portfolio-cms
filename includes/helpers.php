@@ -1032,6 +1032,43 @@ function site_t(string $tr, string $en, ?string $lang = null): string {
 }
 
 /**
+ * Kendi rakamlarıyla yazılan diller (0–9 sırasıyla). Listede olmayan diller Latin rakamı kullanır.
+ */
+function native_digits(string $lang): ?string {
+    return ['ar' => '٠١٢٣٤٥٦٧٨٩'][strtolower(trim($lang))] ?? null;
+}
+
+/**
+ * Düz metindeki rakam dizilerini verilen rakamlara çevirir. HTML varlıkları (&#039;) ve
+ * Latin harfe bitişik rakamlar (121clicks, A4) olduğu gibi kalır.
+ */
+function localize_digits_text(string $text, string $digits): string {
+    $map = [];
+    foreach (mb_str_split($digits) as $i => $d) $map[(string)$i] = $d;
+    return preg_replace_callback(
+        '/&#?[a-z0-9]+;|(?<![A-Za-z0-9])[0-9]+(?![A-Za-z0-9])/i',
+        fn($m) => $m[0][0] === '&' ? $m[0] : strtr($m[0], $map),
+        $text
+    ) ?? $text;
+}
+
+/**
+ * Bir HTML sayfasında yalnız görünen metindeki rakamları çevirir: etiketler ve öznitelikler
+ * (adres, dosya adı, stil), yorumlar ve script/style/textarea/pre/code içi dokunulmaz.
+ */
+function localize_digits_html(string $html, string $digits): string {
+    $parts = preg_split(
+        '/(<!--.*?-->|<script\b.*?<\/script\s*>|<style\b.*?<\/style\s*>|<textarea\b.*?<\/textarea\s*>|<pre\b.*?<\/pre\s*>|<code\b.*?<\/code\s*>|<[^>]*>)/is',
+        $html, -1, PREG_SPLIT_DELIM_CAPTURE
+    );
+    if ($parts === false) return $html; // regex sınırı aşılırsa sayfa bozulmasın, rakamlar Latin kalsın
+    foreach ($parts as $i => $part) {
+        if ($i % 2 === 0 && $part !== '') $parts[$i] = localize_digits_text($part, $digits);
+    }
+    return implode('', $parts);
+}
+
+/**
  * Bir dil için bakılacak diller sırası: kendisi → yedek dili → İngilizce → Türkçe.
  */
 function lang_chain(string $lang): array {

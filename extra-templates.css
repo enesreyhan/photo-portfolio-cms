@@ -219,6 +219,12 @@ html.xt-intro-open, html.xt-intro-open body { overflow: hidden; }
     display: block; width: 100%; max-width: 720px; margin-top: 14px;
     font: 700 12px/1 var(--font-mono, monospace); color: #d9a441; letter-spacing: 0.06em;
 }
+/* Arapça: sıra numaraları Arap rakamıyla, başta sıfırla (٠١, ٠٢ …); bkz. localize_digits_html */
+@counter-style ar-leading-zero { system: extends arabic-indic; pad: 2 "٠"; }
+:lang(ar) .mono-inner-wrapper.inner-stream-captioned_sequence:not(.is-contact-sheet) .project-gallery-content figcaption.photo-caption::before,
+:lang(ar) .mono-inner-wrapper.inner-stream-captioned_sequence:not(.is-contact-sheet) .project-gallery-content figure.photo-figure:not(:has(figcaption))::after {
+    content: counter(xtseq, ar-leading-zero);
+}
 @media (max-width: 900px) {
     .mono-inner-wrapper.inner-stream-captioned_sequence:not(.is-contact-sheet) .project-gallery-content figure.photo-figure { min-height: 0; margin-bottom: 48px !important; }
     .mono-inner-wrapper.inner-stream-captioned_sequence:not(.is-contact-sheet) .project-gallery-content figcaption.photo-caption { font-size: 15px !important; }
@@ -325,6 +331,9 @@ a.xt-col-item:hover .xt-col-img { transform: scale(1.015); }
     .mono-inner-wrapper.inner-stream-photobook_spread:not(.is-contact-sheet) .project-gallery-content figure.photo-figure::after {
         content: counter(xtpage); position: absolute; bottom: 14px; left: 0; right: 0; text-align: center;
         font: 500 11px/1 var(--font-mono, monospace); color: var(--text-1, #999);
+    }
+    :lang(ar) .mono-inner-wrapper.inner-stream-photobook_spread:not(.is-contact-sheet) .project-gallery-content figure.photo-figure::after {
+        content: counter(xtpage, arabic-indic);
     }
     .mono-inner-wrapper.inner-stream-photobook_spread:not(.is-contact-sheet) .project-gallery-content figcaption.photo-caption {
         margin-top: 14px !important; max-width: 420px; text-align: center !important; font-size: 13px !important; line-height: 1.5 !important; position: static !important;

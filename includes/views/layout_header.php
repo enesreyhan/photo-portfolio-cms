@@ -46,6 +46,12 @@ $active_site_langs = get_active_languages();
 $curr_lang_info = get_language_info($lang);
 $lang_dir = $curr_lang_info['direction'] ?? 'ltr';
 
+// Kendi rakamı olan dillerde (Arapça) görünen sayılar o rakamlarla yazılır; betiğin sonradan yazdıkları <head>'deki gözlemciyle
+$native_digits = native_digits($lang);
+if ($native_digits !== null) {
+    ob_start(fn($html) => localize_digits_html($html, $native_digits));
+}
+
 if (!empty($alternate_en_url)) {
     $en_path = $alternate_en_url;
 } else {
@@ -309,7 +315,46 @@ foreach ($active_site_langs as $asl) {
             direction: rtl;
             text-align: right;
         }
+        /* Üst menü RTL'de aynalanmaz: logo solda, araçlar sağda kalır (diğer dillerle aynı düzen) */
+        html[dir="rtl"] #om-site-header {
+            direction: ltr;
+        }
     </style>
+    <?php endif; ?>
+    <?php if ($native_digits !== null): ?>
+    <script>
+    /* Betiğin sonradan yazdığı sayılar (slayt sayacı vb.) için localize_digits_text() ile aynı kural */
+    (function () {
+        var D = <?= json_encode($native_digits, JSON_UNESCAPED_UNICODE) ?>;
+        var RE = /(^|[^A-Za-z0-9])([0-9]+)(?![A-Za-z0-9])/g;
+        var SKIP = /^(SCRIPT|STYLE|TEXTAREA|PRE|CODE)$/;
+        function conv(s) {
+            return s.replace(RE, function (m, p, n) {
+                return p + n.replace(/[0-9]/g, function (c) { return D.charAt(+c); });
+            });
+        }
+        function walk(node) {
+            if (node.nodeType === 3) {
+                var p = node.parentNode;
+                if (p && SKIP.test(p.nodeName)) return;
+                var v = node.nodeValue, c = conv(v);
+                if (c !== v) node.nodeValue = c;
+                return;
+            }
+            if (node.nodeType !== 1 || SKIP.test(node.nodeName) || node.isContentEditable) return;
+            for (var ch = node.firstChild; ch; ch = ch.nextSibling) walk(ch);
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+            walk(document.body);
+            new MutationObserver(function (list) {
+                list.forEach(function (m) {
+                    if (m.type === 'characterData') walk(m.target);
+                    else m.addedNodes.forEach(walk);
+                });
+            }).observe(document.body, { childList: true, characterData: true, subtree: true });
+        });
+    })();
+    </script>
     <?php endif; ?>
 
     <!-- Google & Schema.org JSON-LD (E11) -->

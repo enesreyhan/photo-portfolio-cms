@@ -7391,6 +7391,11 @@ html.dark .legal-body {
     line-height: 1.65;
 }
 
+/* Arapça: numaralı listeler de Arap rakamıyla (bkz. localize_digits_html). :where, sınıflı list-style kurallarını ezmesin diye */
+:where(:lang(ar)) ol {
+    list-style-type: arabic-indic;
+}
+
 .legal-body hr {
     margin: 2rem 0;
     border: 0;
