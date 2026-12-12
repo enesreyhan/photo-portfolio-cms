@@ -289,7 +289,7 @@ foreach ($counts_query as $cq) {
     $item_counts[$cq['type']] = (int)$cq['cnt'];
 }
 
-$admin_title = __a('Portfolyo Kategorileri', 'Portfolio Categories');
+$admin_title = __a('Portfolyo kategorileri', 'Portfolio categories');
 $breadcrumb_root = __a('bc_system');
 $breadcrumb_page = __a('menu_categories');
 
@@ -298,7 +298,7 @@ require __DIR__ . '/includes/header.php';
 
 <div class="page-header-wrap">
     <div>
-        <h1 class="page-header-title"><?= e(__a('Portfolyo Kategorileri', 'Portfolio Categories')) ?></h1>
+        <h1 class="page-header-title"><?= e(__a('Portfolyo kategorileri', 'Portfolio categories')) ?></h1>
         <p class="page-header-sub"><?= e(__a('categories_page_sub')) ?></p>
     </div>
     <div class="page-header-actions">
@@ -311,11 +311,8 @@ require __DIR__ . '/includes/header.php';
 
 <div class="card">
     <div class="card-header" style="padding:16px 20px;">
-        <h3 class="card-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
-            <span><?= e(__a('cat_registered')) ?> (<?= count($categories) ?>)</span>
-        </h3>
-        <span class="badge badge-neutral" style="font-weight: 500;"><?= e(__a('cat_drag_hint')) ?></span>
+        <h3 class="card-title"><?= e(__a('cat_registered')) ?> <span class="kpi-sub"><?= count($categories) ?></span></h3>
+        <span style="font-size:12px; color:var(--text-muted);"><?= e(__a('cat_drag_hint')) ?></span>
     </div>
 
     <div class="table-responsive">
@@ -349,7 +346,7 @@ require __DIR__ . '/includes/header.php';
                     <td class="drag-handle-cell drag-handle" title="<?= e(__a('reorder_drag')) ?>">
                         <div style="display:inline-flex; align-items:center; gap:5px;">
                             <svg class="drag-grip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
-                            <span class="weight-label" style="font-family:var(--font-mono); font-size:12px; color:var(--text-sub); font-weight:700;"><?= $idx + 1 ?></span>
+                            <span class="weight-label" style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); font-variant-numeric:tabular-nums;"><?= $idx + 1 ?></span>
                         </div>
                     </td>
                     <td>
@@ -359,7 +356,7 @@ require __DIR__ . '/includes/header.php';
                         <span style="font-size: 13px; color: var(--text-muted);"><?= e($cat['name_en'] ?: $cat['name_tr']) ?></span>
                     </td>
                     <td>
-                        <code style="font-size: 12px; background: var(--bg-canvas-subtle); color: var(--accent-blue); padding: 3px 6px; border-radius: 6px; border: 1px solid var(--border-subtle); font-family:var(--font-mono);"><?= e($cat['key_slug']) ?></code>
+                        <code style="font-size:12px; color:var(--text-sub); font-family:var(--font-mono);"><?= e($cat['key_slug']) ?></code>
                     </td>
                     <td>
                         <div style="font-size: 12px; font-family:var(--font-mono); color:var(--text-muted);">
@@ -368,7 +365,7 @@ require __DIR__ . '/includes/header.php';
                         </div>
                     </td>
                     <td style="text-align: center;">
-                        <a href="portfolio.php?cat=<?= urlencode($cat['key_slug']) ?>" style="font-family:var(--font-mono); font-size:12px; font-weight:600; text-decoration:none; color:var(--success-text); background:rgba(5,150,105,0.1); padding:3px 8px; border-radius:10px;">
+                        <a href="portfolio.php?cat=<?= urlencode($cat['key_slug']) ?>" style="font-family:var(--font-mono); font-size:12px; text-decoration:none; color:var(--text-main); font-variant-numeric:tabular-nums;">
                             <?= $count ?> <?= e(__a('cat_items_unit')) ?>
                         </a>
                     </td>
@@ -377,7 +374,7 @@ require __DIR__ . '/includes/header.php';
                             <input type="hidden" name="csrf_token" value="<?= csrf_token() ?>">
                             <input type="hidden" name="action" value="toggle_menu">
                             <input type="hidden" name="id" value="<?= $cat['id'] ?>">
-                            <button type="submit" class="badge <?= $cat['show_in_menu'] ? 'badge-success' : 'badge-neutral' ?>" style="cursor: pointer; border: 1px solid transparent;">
+                            <button type="submit" class="status-pill<?= $cat['show_in_menu'] ? ' is-on' : '' ?>">
                                 <?= $cat['show_in_menu'] ? e(__a('cat_menu_active')) : e(__a('cat_menu_inactive')) ?>
                             </button>
                         </form>
@@ -419,13 +416,13 @@ require __DIR__ . '/includes/header.php';
 
             <div class="modal-body" style="padding: 20px;">
                 <div class="form-group" style="margin-bottom: 14px;">
-                    <label class="form-label" style="font-weight: 600;"><?= e(__a('cat_modal_name_tr')) ?></label>
+                    <label class="form-label"><?= e(__a('cat_modal_name_tr')) ?></label>
                     <input type="text" name="name_tr" id="cat_name_tr" class="form-control" required placeholder="<?= e(__a('Örn: Kitaplar', 'e.g. Kitaplar')) ?>" oninput="autoFillSlugs(this.value)">
                 </div>
 
                 <div class="form-group" style="margin-bottom: 14px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
-                        <label class="form-label" style="font-weight: 600; margin:0;"><?= e(__a('cat_modal_name_en')) ?></label>
+                        <label class="form-label" style="margin:0;"><?= e(__a('cat_modal_name_en')) ?></label>
                         <button type="button" class="btn btn-secondary btn-sm" onclick="autoTranslateCategoryModal()" style="font-size:12px; padding:3px 8px;"><?= e(__a('cat_modal_auto_translate')) ?></button>
                     </div>
                     <input type="text" name="name_en" id="cat_name_en" class="form-control" placeholder="<?= e(__a('Örn: Books', 'e.g. Books')) ?>" oninput="autoFillEnSlugs(this.value)">
@@ -437,24 +434,24 @@ require __DIR__ . '/includes/header.php';
                 ?>
                 <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
                     <div class="form-group" style="margin:0;">
-                        <label class="form-label" style="font-weight:600; font-size:12px;"><?= e($sl['flag'] ?? '🌐') ?> <?= e(get_localized_language_name($sl['code'], $admin_lang)) ?></label>
+                        <label class="form-label" for="cat_name_<?= e($lc) ?>"><?= e(get_localized_language_name($sl['code'], $admin_lang)) ?> <span class="lang-tag"><?= e(strtoupper($lc)) ?></span></label>
                         <input type="text" name="name_<?= e($lc) ?>" id="cat_name_<?= e($lc) ?>" class="form-control" placeholder="<?= e($sl['name_native']) ?>">
                     </div>
                     <div class="form-group" style="margin:0;">
-                        <label class="form-label" style="font-weight:600; font-size:12px;">URL (<?= e(strtoupper($lc)) ?>)</label>
+                        <label class="form-label">URL <span class="lang-tag"><?= e(strtoupper($lc)) ?></span></label>
                         <input type="text" name="slug_<?= e($lc) ?>" id="cat_slug_<?= e($lc) ?>" class="form-control font-mono" style="font-size:12px;" placeholder="slug">
                     </div>
                 </div>
                 <?php endforeach; ?>
 
                 <div class="form-group" id="group_key_slug" style="margin-bottom: 14px;">
-                    <label class="form-label" style="font-weight: 600;"><?= e(__a('cat_modal_key_slug')) ?> *</label>
+                    <label class="form-label"><?= e(__a('cat_modal_key_slug')) ?> *</label>
                     <input type="text" name="key_slug" id="cat_key_slug" class="form-control" placeholder="books">
                 </div>
 
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;">
                     <div class="form-group">
-                        <label class="form-label" style="font-weight: 600;"><?= __a('Kalıcı URL (TR)', 'Permanent URL (TR)') ?></label>
+                        <label class="form-label"><?= __a('Kalıcı URL (TR)', 'Permanent URL (TR)') ?></label>
                         <div style="display:flex; align-items:center; background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-radius:6px; padding:0 8px;">
                             <span style="font-size:12px; color:var(--text-sub); font-family:var(--font-mono);">/tr/</span>
                             <input type="text" name="slug_tr" id="cat_slug_tr" class="form-control" style="border:none; background:transparent; padding:7px 4px; font-size:12px; font-family:var(--font-mono);" placeholder="kitaplar">
@@ -462,7 +459,7 @@ require __DIR__ . '/includes/header.php';
                         </div>
                     </div>
                     <div class="form-group">
-                        <label class="form-label" style="font-weight: 600;"><?= __a('Kalıcı URL (EN)', 'Permanent URL (EN)') ?></label>
+                        <label class="form-label"><?= __a('Kalıcı URL (EN)', 'Permanent URL (EN)') ?></label>
                         <div style="display:flex; align-items:center; background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); border-radius:6px; padding:0 8px;">
                             <span style="font-size:12px; color:var(--text-sub); font-family:var(--font-mono);">/en/</span>
                             <input type="text" name="slug_en" id="cat_slug_en" class="form-control" style="border:none; background:transparent; padding:7px 4px; font-size:12px; font-family:var(--font-mono);" placeholder="books">

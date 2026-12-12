@@ -42,9 +42,9 @@ $active_title  = $custom_blog_title ?: __a('menu_blog', 'Blog');
 $stmt_posts = $pdo->query("SELECT * FROM `items` WHERE `type` = 'blog' ORDER BY `weight` ASC, `date` DESC, `id` DESC");
 $blog_posts = $stmt_posts->fetchAll(PDO::FETCH_ASSOC);
 
-$admin_title     = $active_title ?: __a('Blog / Yazılar', 'Blog / Articles');
+$admin_title     = $active_title ?: __a('Blog / yazılar', 'Blog / articles');
 $breadcrumb_root = __a('Sayfalar', 'Pages');
-$breadcrumb_page = $active_title ?: __a('Blog / Yazılar', 'Blog / Articles');
+$breadcrumb_page = $active_title ?: __a('Blog / yazılar', 'Blog / articles');
 
 require __DIR__ . '/includes/header.php';
 ?>
@@ -61,12 +61,12 @@ require __DIR__ . '/includes/header.php';
         <?php if ($blog_enabled === '1'): ?>
             <a href="<?= url($admin_lang . '/' . trim($slug_active, '/') . '/') ?>" target="_blank" class="btn btn-secondary">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                <span><?= __a('Canlı Sayfayı Gör', 'View Live Page') ?></span>
+                <span><?= __a('Canlı sayfayı gör', 'View live page') ?></span>
             </a>
         <?php endif; ?>
         <a href="<?= url('admin/blog-edit.php') ?>" class="btn btn-primary">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span><?= __a('Yeni Yazı Ekle', 'Add New Article') ?></span>
+            <span><?= __a('Yeni yazı ekle', 'Add new article') ?></span>
         </a>
     </div>
 </div>
@@ -74,10 +74,10 @@ require __DIR__ . '/includes/header.php';
 <!-- ── BLOG YAZILARI LİSTESİ ── -->
 <div class="card">
     <div class="card-header" style="display:flex; justify-content:space-between; align-items:center;">
-        <h3 class="card-title"><?= __a('Yazılar & Makaleler', 'Articles & Posts') ?> (<?= count($blog_posts) ?>)</h3>
+        <h3 class="card-title"><?= __a('Yazılar & makaleler', 'Articles & posts') ?> (<?= count($blog_posts) ?>)</h3>
         <a href="<?= url('admin/blog-edit.php') ?>" class="btn btn-primary btn-sm">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span><?= __a('Yeni Yazı Ekle', 'Add New Article') ?></span>
+            <span><?= __a('Yeni yazı ekle', 'Add new article') ?></span>
         </a>
     </div>
 
@@ -86,13 +86,13 @@ require __DIR__ . '/includes/header.php';
             <div style="width:48px; height:48px; border-radius:10px; background:var(--bg-body); border:1px solid var(--border-color); display:inline-flex; align-items:center; justify-content:center; margin-bottom:12px; color:var(--text-muted);">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
             </div>
-            <h4 style="margin:0 0 6px; font-size:16px; font-weight:700;"><?= __a('Henüz yazı eklenmemiş', 'No articles added yet') ?></h4>
+            <h4 style="margin:0 0 6px; font-size:16px; font-weight:600;"><?= __a('Henüz yazı eklenmemiş', 'No articles added yet') ?></h4>
             <p style="margin:0 0 18px; font-size:13px; color:var(--text-muted); max-width:440px; margin-left:auto; margin-right:auto;">
                 <?= __a('İlk blog yazınızı, haberinizi veya saha günlüğünüzü görsel hikaye editörüyle hemen oluşturabilirsiniz.', 'Create your first blog post, news item, or field journal entry using the visual story editor.') ?>
             </p>
             <a href="<?= url('admin/blog-edit.php') ?>" class="btn btn-primary">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                <span><?= __a('İlk Yazıyı Oluştur', 'Create First Article') ?></span>
+                <span><?= __a('İlk yazıyı oluştur', 'Create first article') ?></span>
             </a>
         </div>
     <?php else: ?>
@@ -123,8 +123,8 @@ require __DIR__ . '/includes/header.php';
                             <?php endif; ?>
                         </td>
                         <td>
-                            <a href="<?= url('admin/blog-edit.php?id=' . (int)$post['id']) ?>" style="font-weight:700; color:var(--text-main); text-decoration:none; font-size:14px;">
-                                <?= e($p_title ?: __a('(Başlıksız Yazı)', '(Untitled Post)')) ?>
+                            <a href="<?= url('admin/blog-edit.php?id=' . (int)$post['id']) ?>" style="font-weight:500; color:var(--text-main); text-decoration:none; font-size:14px;">
+                                <?= e($p_title ?: __a('(Başlıksız yazı)', '(Untitled post)')) ?>
                             </a>
                             <?= lang_status_chips($post, ['title', 'description', 'content']) ?>
                             <?php if ($p_desc !== ''): ?>
@@ -139,6 +139,8 @@ require __DIR__ . '/includes/header.php';
                         <td>
                             <?php if (($post['status'] ?? 'draft') === 'published'): ?>
                                 <span class="badge badge-published"><?= __a('Yayında', 'Published') ?></span>
+                            <?php elseif (($post['status'] ?? '') === 'unlisted'): ?>
+                                <span class="badge badge-info"><?= __a('Gizli link', 'Unlisted') ?></span>
                             <?php else: ?>
                                 <span class="badge badge-draft"><?= __a('Taslak', 'Draft') ?></span>
                             <?php endif; ?>

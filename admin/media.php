@@ -143,7 +143,7 @@ require __DIR__ . '/includes/header.php';
     cursor: pointer;
     margin-left: 8px;
     flex-shrink: 0;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .search-clear-btn:hover {
     background: var(--bg-hover);
@@ -200,7 +200,7 @@ require __DIR__ . '/includes/header.php';
     background: var(--bg-surface);
     color: var(--text-muted);
     cursor: pointer;
-    transition: all 0.15s;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .exif-toggle-btn:hover {
     background: var(--bg-hover);
@@ -243,7 +243,6 @@ require __DIR__ . '/includes/header.php';
 }
 .filter-chip-remove {
     cursor: pointer;
-    font-weight: 700;
     opacity: 0.7;
 }
 .filter-chip-remove:hover {
@@ -284,7 +283,7 @@ require __DIR__ . '/includes/header.php';
 }
 .folder-tree-header h3 {
     font-size: 13px;
-    font-weight: 700;
+    font-weight: 600;
     display: flex;
     align-items: center;
     gap: 7px;
@@ -298,11 +297,9 @@ require __DIR__ . '/includes/header.php';
 }
 .folder-section-title {
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    font-weight: 500;
     color: var(--text-muted);
-    padding: 9px 12px;
+    padding: 8px 12px;
     margin: 2px 6px;
     border-radius: 6px;
     display: flex;
@@ -350,11 +347,8 @@ require __DIR__ . '/includes/header.php';
 }
 .folder-cat-badge {
     font-size: 12px;
-    font-weight: 600;
-    background: var(--bg-canvas-subtle);
+    font-family: var(--font-mono);
     color: var(--text-muted);
-    padding: 1px 6px;
-    border-radius: 999px;
     font-variant-numeric: tabular-nums;
 }
 .folder-list {
@@ -436,13 +430,11 @@ require __DIR__ . '/includes/header.php';
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    transition: border-color 0.15s ease;
     position: relative;
 }
 .media-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
-    border-color: #94a3b8;
+    border-color: var(--text-light);
 }
 .media-thumb-wrap {
     width: 100%;
@@ -456,10 +448,10 @@ require __DIR__ . '/includes/header.php';
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.25s ease;
+    transition: opacity 0.15s ease;
 }
 .media-card:hover .media-thumb-img {
-    transform: scale(1.04);
+    opacity: .9;
 }
 .media-badges {
     position: absolute;
@@ -471,26 +463,11 @@ require __DIR__ . '/includes/header.php';
 }
 .media-badge-pill {
     font-size: 12px;
-    font-weight: 700;
+    line-height: 16px;
+    font-weight: 500;
     padding: 2px 6px;
-    border-radius: 6px;
-    letter-spacing: 0.04em;
-    backdrop-filter: blur(6px);
-}
-.badge-loc {
-    background: rgba(0, 0, 0, 0.75);
-    color: #ffffff;
-}
-.badge-cat-p {
-    background: rgba(37, 99, 235, 0.9);
-    color: #ffffff;
-}
-.badge-cat-s {
-    background: rgba(59, 130, 246, 0.9);
-    color: #fff;
-}
-.badge-cat-single {
-    background: rgba(16, 185, 129, 0.9);
+    border-radius: 4px;
+    background: rgba(10, 10, 12, 0.72);
     color: #fff;
 }
 .media-info {
@@ -580,8 +557,10 @@ require __DIR__ . '/includes/header.php';
 }
 .map-stat-num h4 {
     font-size: 20px;
-    font-weight: 700;
-    color: var(--primary);
+    font-weight: 500;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-main);
     margin: 0;
 }
 .map-stat-num p {
@@ -598,13 +577,12 @@ require __DIR__ . '/includes/header.php';
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
-    transition: all 0.15s;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     font-size: 12px;
 }
 .map-loc-item:hover {
-    border-color: #2563eb;
-    background: var(--info-soft);
-    transform: translateX(2px);
+    border-color: var(--text-light);
+    background: var(--bg-hover);
 }
 
 /* Harita Markerları */
@@ -615,7 +593,7 @@ require __DIR__ . '/includes/header.php';
     background: #0f172a;
     color: #ffffff;
     font-size: 12px;
-    font-weight: 800;
+    font-weight: 600;
     border-radius: 50%;
     border: 2px solid #ffffff;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -663,9 +641,7 @@ require __DIR__ . '/includes/header.php';
 }
 .drawer-section-title {
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    font-weight: 500;
     color: var(--text-sub);
     margin-bottom: 8px;
     display: flex;
@@ -689,14 +665,13 @@ require __DIR__ . '/includes/header.php';
 .exif-metric-card .label {
     font-size: 12px;
     color: var(--text-sub);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
 }
 .exif-metric-card .val {
     font-size: 12px;
     font-weight: 600;
     color: var(--text-main);
-    font-family: 'JetBrains Mono', monospace;
+    font-family: var(--font-mono);
+    font-weight: 400;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -713,14 +688,13 @@ require __DIR__ . '/includes/header.php';
     font-size: 12px;
 }
 .variant-badge {
-    font-size: 12px;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 6px;
+    font: 400 11px/16px var(--font-mono);
+    padding: 1px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-surface-2);
+    color: var(--text-sub);
 }
-.badge-orig { background: #3b82f6; color: #fff; }
-.badge-avif { background: #10b981; color: #fff; }
-.badge-webp { background: #2563eb; color: #fff; }
 </style>
 
 <!-- ── Sayfa Başlık Bandı ── -->
@@ -741,12 +715,12 @@ require __DIR__ . '/includes/header.php';
 <div class="media-top-tabs"<?= field_map_enabled() ? '' : ' style="display:none"' ?>><?php // Harita sekmesi siteye özel dosya adı kuralına dayanır ?>
     <button type="button" class="media-tab-btn active" id="btnTabGrid" onclick="switchView('grid')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
-        <span><?= __a('Fotoğraf Izgarası', 'Photo Grid') ?></span>
+        <span><?= __a('Fotoğraf ızgarası', 'Photo grid') ?></span>
         <span class="media-tab-badge" id="tabBadgePhotos">0</span>
     </button>
     <button type="button" class="media-tab-btn" id="btnTabMap" onclick="switchView('map')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-        <span><?= __a('Dünya Haritası', 'World Map') ?></span>
+        <span><?= __a('Dünya haritası', 'World map') ?></span>
         <span class="media-tab-badge" id="tabBadgeCities"><?= __a('0 Şehir', '0 Cities') ?></span>
     </button>
 </div>
@@ -767,17 +741,17 @@ require __DIR__ . '/includes/header.php';
     <div class="filter-row" id="mediaFilterRow">
         <!-- Ülke Seçici -->
         <select id="filterCountry" class="filter-select" onchange="handleFilterChange('country')">
-            <option value="all"><?= __a('Tüm Ülkeler', 'All Countries') ?></option>
+            <option value="all"><?= __a('Tüm ülkeler', 'All countries') ?></option>
         </select>
 
         <!-- Şehir Seçici -->
         <select id="filterCity" class="filter-select" onchange="handleFilterChange('city')">
-            <option value="all"><?= __a('Tüm Şehirler', 'All Cities') ?></option>
+            <option value="all"><?= __a('Tüm şehirler', 'All cities') ?></option>
         </select>
 
         <!-- Tür / Kategori -->
         <select id="filterType" class="filter-select" onchange="handleFilterChange('type')">
-            <option value="all"><?= __a('Tüm Kategoriler', 'All Categories') ?></option>
+            <option value="all"><?= __a('Tüm kategoriler', 'All categories') ?></option>
             <?php
             $all_cats_stmt = $pdo->query("SELECT * FROM `categories` ORDER BY `weight` ASC, `id` ASC");
             if ($all_cats_stmt) {
@@ -791,29 +765,29 @@ require __DIR__ . '/includes/header.php';
 
         <!-- Proje / Seri Adı -->
         <select id="filterProject" class="filter-select" onchange="handleFilterChange('project')">
-            <option value="all"><?= __a('Tüm Projeler & Seriler', 'All Projects & Series') ?></option>
+            <option value="all"><?= __a('Tüm projeler & seriler', 'All projects & series') ?></option>
         </select>
 
         <!-- Yıl -->
         <select id="filterYear" class="filter-select" style="max-width:110px;" onchange="handleFilterChange('year')">
-            <option value="all"><?= __a('Tüm Yıllar', 'All Years') ?></option>
+            <option value="all"><?= __a('Tüm yıllar', 'All years') ?></option>
         </select>
 
         <!-- Sıralama -->
         <select id="sortSelect" class="filter-select" style="max-width:140px;" onchange="handleFilterChange('sort')">
-            <option value="newest"><?= __a('En Yeni Yüklenen', 'Newest Uploads') ?></option>
-            <option value="oldest"><?= __a('En Eski Yüklenen', 'Oldest Uploads') ?></option>
-            <option value="shot_date_desc"><?= __a('Çekim Tarihi (Yeni → Eski)', 'Shot Date (Newest First)') ?></option>
-            <option value="shot_date_asc"><?= __a('Çekim Tarihi (Eski → Yeni)', 'Shot Date (Oldest First)') ?></option>
-            <option value="name"><?= __a('İsme Göre (A-Z)', 'By Name (A-Z)') ?></option>
-            <option value="size"><?= __a('Boyuta Göre', 'By Size') ?></option>
+            <option value="newest"><?= __a('En yeni yüklenen', 'Newest uploads') ?></option>
+            <option value="oldest"><?= __a('En eski yüklenen', 'Oldest uploads') ?></option>
+            <option value="shot_date_desc"><?= __a('Çekim tarihi (yeni → eski)', 'Shot date (newest first)') ?></option>
+            <option value="shot_date_asc"><?= __a('Çekim tarihi (eski → yeni)', 'Shot date (oldest first)') ?></option>
+            <option value="name"><?= __a('İsme göre (A-Z)', 'By name (A-Z)') ?></option>
+            <option value="size"><?= __a('Boyuta göre', 'By size') ?></option>
         </select>
 
         <!-- EXIF Filtre Butonu -->
         <button type="button" class="exif-toggle-btn" id="btnExifToggle" onclick="toggleExifDrawer()">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-            <span><?= __a('EXIF Filtreleri', 'EXIF Filters') ?></span>
-            <span id="exifFilterCount" style="display:none; background:var(--primary); color:#fff; border-radius:10px; padding:1px 6px; font-size:12px; font-weight:700;">0</span>
+            <span><?= __a('EXIF filtreleri', 'EXIF filters') ?></span>
+            <span id="exifFilterCount" style="display:none; font-family:var(--font-mono); font-size:12px; color:var(--text-muted);">0</span>
         </button>
 
         <!-- Filtreleri Temizle -->
@@ -826,13 +800,13 @@ require __DIR__ . '/includes/header.php';
     <div class="exif-filters-drawer" id="exifDrawer">
         <!-- Kamera -->
         <select id="filterCamera" class="filter-select" onchange="handleFilterChange('camera')">
-            <option value="all"><?= __a('Tüm Kameralar', 'All Cameras') ?></option>
+            <option value="all"><?= __a('Tüm kameralar', 'All cameras') ?></option>
         </select>
 
         <!-- Diyafram -->
         <select id="filterAperture" class="filter-select" onchange="handleFilterChange('aperture')">
-            <option value="all"><?= __a('Tüm Diyaframlar', 'All Apertures') ?></option>
-            <option value="f1.4-f2.0"><?= __a('ƒ/1.4 - ƒ/2.0 (Açık)', 'ƒ/1.4 - ƒ/2.0 (Wide Open)') ?></option>
+            <option value="all"><?= __a('Tüm diyaframlar', 'All apertures') ?></option>
+            <option value="f1.4-f2.0"><?= __a('ƒ/1.4 - ƒ/2.0 (açık)', 'ƒ/1.4 - ƒ/2.0 (wide open)') ?></option>
             <option value="f2.8">ƒ/2.8</option>
             <option value="f4.0">ƒ/4.0</option>
             <option value="f5.6">ƒ/5.6</option>
@@ -842,16 +816,16 @@ require __DIR__ . '/includes/header.php';
 
         <!-- Enstantane -->
         <select id="filterShutter" class="filter-select" onchange="handleFilterChange('shutter')">
-            <option value="all"><?= __a('Tüm Enstantaneler', 'All Shutter Speeds') ?></option>
-            <option value="fast"><?= __a('1/1000s ve Hızlı', '1/1000s and Faster') ?></option>
+            <option value="all"><?= __a('Tüm enstantaneler', 'All shutter speeds') ?></option>
+            <option value="fast"><?= __a('1/1000s ve hızlı', '1/1000s and faster') ?></option>
             <option value="mid-fast">1/250s - 1/800s</option>
             <option value="mid">1/60s - 1/200s</option>
-            <option value="slow"><?= __a('1/50s ve Yavaş', '1/50s and Slower') ?></option>
+            <option value="slow"><?= __a('1/50s ve yavaş', '1/50s and slower') ?></option>
         </select>
 
         <!-- ISO -->
         <select id="filterIso" class="filter-select" onchange="handleFilterChange('iso')">
-            <option value="all"><?= __a('Tüm ISO Değerleri', 'All ISO Values') ?></option>
+            <option value="all"><?= __a('Tüm ISO değerleri', 'All ISO values') ?></option>
             <option value="100"><?= __a('ISO 100 ve altı', 'ISO 100 and below') ?></option>
             <option value="200">ISO 200</option>
             <option value="400">ISO 400</option>
@@ -879,10 +853,10 @@ require __DIR__ . '/includes/header.php';
                 <span><?= __a('Klasörler', 'Folders') ?></span>
             </h3>
             <div style="display:flex; align-items:center; gap:4px;">
-                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllFolderGroups()" title="<?= __a('Tüm Ana Dizinleri Aç / Kapat', 'Expand / Collapse All Folders') ?>" style="padding:3px 7px; font-size:12px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="toggleAllFolderGroups()" title="<?= __a('Tüm ana dizinleri aç / kapat', 'Expand / collapse all folders') ?>" style="padding:3px 7px; font-size:12px;">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg>
                 </button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="promptNewFolder()" title="<?= __a('Yeni Klasör Oluştur', 'Create New Folder') ?>" style="padding:3px 8px; font-size:12px;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="promptNewFolder()" title="<?= __a('Yeni klasör oluştur', 'Create new folder') ?>" style="padding:3px 8px; font-size:12px;">
                     <?= __a('+ Yeni', '+ New') ?>
                 </button>
             </div>
@@ -892,7 +866,7 @@ require __DIR__ . '/includes/header.php';
             <div class="folder-item active" id="folder_all" onclick="selectFolder('all')">
                 <span class="folder-item-name">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
-                    <span><?= __a('Tüm Görseller', 'All Images') ?></span>
+                    <span><?= __a('Tüm görseller', 'All images') ?></span>
                 </span>
                 <span class="folder-badge" id="badge_total">...</span>
             </div>
@@ -907,7 +881,7 @@ require __DIR__ . '/includes/header.php';
                 <span class="folder-section-left">
                     <svg class="folder-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                    <span><?= __a('Diğer Klasörler', 'Other Folders') ?></span>
+                    <span><?= __a('Diğer klasörler', 'Other folders') ?></span>
                 </span>
                 <span class="folder-section-right">
                     <span class="folder-cat-badge" id="badge_cat_other">0</span>
@@ -922,10 +896,10 @@ require __DIR__ . '/includes/header.php';
     <!-- Sağ Galeri & Yükleme -->
     <div>
         <!-- Sürükle-Bırak Yükleme Alanı -->
-        <div id="dropZone" style="border:2px dashed var(--border-light); border-radius:10px; padding:20px; text-align:center; background:rgba(255,255,255,0.01); cursor:pointer; margin-bottom:20px; transition:all 0.15s;">
+        <div id="dropZone" style="border:2px dashed var(--border-light); border-radius:10px; padding:20px; text-align:center; cursor:pointer; margin-bottom:20px; transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;">
             <div style="font-size:13px; font-weight:600; color:var(--text-main); display:flex; align-items:center; justify-content:center; gap:6px;">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                <span id="dropZoneTitle"><?= __a('Seçili Klasöre Fotoğraf Yükleyin (Sürükle & Bırak)', 'Upload Photos to Selected Folder (Drag & Drop)') ?></span>
+                <span id="dropZoneTitle"><?= __a('Seçili klasöre fotoğraf yükleyin (sürükle & bırak)', 'Upload photos to selected folder (drag & drop)') ?></span>
             </div>
             <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">
                 <?= __a('Yüklenen fotoğraflar otomatik olarak çözümlenir, EXIF bilgileri kaydedilir ve', 'Uploaded photos are automatically analyzed, EXIF data saved, and converted to') ?> <strong>AVIF & WebP</strong> <?= __a('formatlarına dönüştürülür.', 'formats.') ?>
@@ -969,7 +943,7 @@ require __DIR__ . '/includes/header.php';
 
     <div class="map-sidebar-card">
         <div>
-            <h3 style="font-size:16px; font-weight:700; margin:0 0 4px 0;"><?= __a('Coğrafi Çekim Haritası', 'Geographic Photo Map') ?></h3>
+            <h3 style="font-size:16px; font-weight:600; margin:0 0 4px 0;"><?= __a('Coğrafi çekim haritası', 'Geographic photo map') ?></h3>
             <p style="font-size:12px; color:var(--text-sub); margin:0;"><?= __a('Dünya genelinde belgelenen lokasyonlar ve fotoğraf sayıları.', 'Documented locations worldwide and photo counts.') ?></p>
         </div>
 
@@ -980,13 +954,13 @@ require __DIR__ . '/includes/header.php';
             </div>
             <div class="map-stat-num">
                 <h4 id="mapStatCities">0</h4>
-                <p><?= __a('Şehir / Konum', 'City / Location') ?></p>
+                <p><?= __a('Şehir / konum', 'City / location') ?></p>
             </div>
         </div>
 
         <div>
-            <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-sub); margin-bottom:8px;">
-                <?= __a('Lokasyon Listesi', 'Location List') ?>
+            <div style="font-size:12px; font-weight:500; color:var(--text-sub); margin-bottom:8px;">
+                <?= __a('Lokasyon listesi', 'Location list') ?>
             </div>
             <div id="mapCitiesList" style="display:flex; flex-direction:column; gap:6px; max-height:420px; overflow-y:auto;">
                 <!-- Dinamik lokasyonlar -->
@@ -999,7 +973,7 @@ require __DIR__ . '/includes/header.php';
 <div id="imageDrawer">
     <div class="drawer-header">
         <div>
-            <h4 style="font-size:13px; font-weight:600; margin:0;" id="drawerTitle"><?= __a('Fotoğraf Detayları', 'Photo Details') ?></h4>
+            <h4 style="font-size:13px; font-weight:600; margin:0;" id="drawerTitle"><?= __a('Fotoğraf detayları', 'Photo details') ?></h4>
             <span style="font-size:12px; color:var(--text-sub);" id="drawerDate"></span>
         </div>
         <button type="button" onclick="closeDrawer()" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:22px; line-height:1;">&times;</button>
@@ -1016,11 +990,11 @@ require __DIR__ . '/includes/header.php';
         <div>
             <div class="drawer-section-title">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                <span><?= __a('Fotoğraf Künyesi & İsimlendirme', 'Photo Colophon & Naming') ?></span>
+                <span><?= __a('Fotoğraf künyesi & isimlendirme', 'Photo colophon & naming') ?></span>
             </div>
             <div style="background:var(--bg-card); border:1px solid var(--border-color); border-radius:6px; padding:12px; display:flex; flex-direction:column; gap:8px;">
                 <div style="display:flex; justify-content:space-between; font-size:12px;">
-                    <span style="color:var(--text-sub);"><?= __a('Eser Sahibi:', 'Author:') ?></span>
+                    <span style="color:var(--text-sub);"><?= __a('Eser sahibi:', 'Author:') ?></span>
                     <strong id="drawerAuthor"><?= e(site_owner_name()) ?></strong>
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:12px;">
@@ -1028,15 +1002,15 @@ require __DIR__ . '/includes/header.php';
                     <strong id="drawerLocation">-</strong>
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:12px;">
-                    <span style="color:var(--text-sub);"><?= __a('Proje / Seri:', 'Project / Series:') ?></span>
+                    <span style="color:var(--text-sub);"><?= __a('Proje / seri:', 'Project / series:') ?></span>
                     <strong id="drawerProject" style="color:var(--primary);">-</strong>
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:12px;">
-                    <span style="color:var(--text-sub);"><?= __a('Dosya Adı:', 'Filename:') ?></span>
+                    <span style="color:var(--text-sub);"><?= __a('Dosya adı:', 'Filename:') ?></span>
                     <span id="drawerFilename" style="font-family:'JetBrains Mono', monospace; font-size:12px;">-</span>
                 </div>
                 <div style="display:flex; justify-content:space-between; font-size:12px;">
-                    <span style="color:var(--text-sub);"><?= __a('Klasör Yolu:', 'Folder Path:') ?></span>
+                    <span style="color:var(--text-sub);"><?= __a('Klasör yolu:', 'Folder path:') ?></span>
                     <span id="drawerPath" style="font-family:'JetBrains Mono', monospace; font-size:12px; max-width:240px; overflow:hidden; text-overflow:ellipsis;">-</span>
                 </div>
             </div>
@@ -1046,7 +1020,7 @@ require __DIR__ . '/includes/header.php';
         <div>
             <div class="drawer-section-title">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                <span><?= __a('EXIF Çekim Verileri', 'EXIF Shot Data') ?></span>
+                <span><?= __a('EXIF çekim verileri', 'EXIF shot data') ?></span>
             </div>
             <div class="exif-metrics-grid">
                 <div class="exif-metric-card">
@@ -1062,15 +1036,15 @@ require __DIR__ . '/includes/header.php';
                     <span class="val" id="drawerAperture" style="color:var(--primary);">-</span>
                 </div>
                 <div class="exif-metric-card">
-                    <span class="label"><?= __a('Enstantane', 'Shutter Speed') ?></span>
+                    <span class="label"><?= __a('Enstantane', 'Shutter speed') ?></span>
                     <span class="val" id="drawerShutter">-</span>
                 </div>
                 <div class="exif-metric-card">
-                    <span class="label"><?= __a('ISO Hassasiyeti', 'ISO Sensitivity') ?></span>
+                    <span class="label"><?= __a('ISO hassasiyeti', 'ISO sensitivity') ?></span>
                     <span class="val" id="drawerIso">-</span>
                 </div>
                 <div class="exif-metric-card">
-                    <span class="label"><?= __a('Odak Uzaklığı', 'Focal Length') ?></span>
+                    <span class="label"><?= __a('Odak uzaklığı', 'Focal length') ?></span>
                     <span class="val" id="drawerFocal">-</span>
                 </div>
                 <div class="exif-metric-card">
@@ -1078,7 +1052,7 @@ require __DIR__ . '/includes/header.php';
                     <span class="val" id="drawerDims">-</span>
                 </div>
                 <div class="exif-metric-card">
-                    <span class="label"><?= __a('Orijinal Boyut', 'Original Size') ?></span>
+                    <span class="label"><?= __a('Orijinal boyut', 'Original size') ?></span>
                     <span class="val" id="drawerSize">-</span>
                 </div>
             </div>
@@ -1088,7 +1062,7 @@ require __DIR__ . '/includes/header.php';
         <div>
             <div class="drawer-section-title">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
-                <span><?= __a('Optimize Edilmiş Formatlar & Web Bağlantıları', 'Optimized Formats & Web Links') ?></span>
+                <span><?= __a('Optimize edilmiş formatlar & web bağlantıları', 'Optimized formats & web links') ?></span>
             </div>
             <div id="drawerVariantsList" style="display:flex; flex-direction:column; gap:8px;">
                 <div style="font-size:12px; color:var(--text-sub);"><?= __a('Yükleniyor...', 'Loading...') ?></div>
@@ -1098,7 +1072,7 @@ require __DIR__ . '/includes/header.php';
         <!-- Alt Silme & Kapatma Butonları -->
         <div style="margin-top:auto; padding-top:16px; border-top:1px solid var(--border-color); display:flex; gap:10px;">
             <a id="drawerDeleteLink" href="#" data-post data-confirm="<?= e(__a('Bu görsel kalıcı olarak silinecek. Kullanıldığı sayfalarda görünmez olur ve bu işlem geri alınamaz.', 'This image will be deleted permanently. It disappears from any page that uses it, and this cannot be undone.')) ?>" class="btn btn-danger btn-sm" style="flex:1; justify-content:center;">
-                <?= __a('Görseli Sil', 'Delete Image') ?>
+                <?= __a('Görseli sil', 'Delete image') ?>
             </a>
             <button type="button" class="btn btn-secondary btn-sm" onclick="closeDrawer()" style="flex:1; justify-content:center;"><?= __a('Kapat', 'Close') ?></button>
         </div>
@@ -1113,8 +1087,8 @@ window.MEDIA_I18N = {
     scanning_variants: <?= json_encode(__a('Varyantlar taranıyor...', 'Scanning variants...')) ?>,
     shot_prefix: <?= json_encode(__a('Çekim: ', 'Shot: ')) ?>,
     unknown: <?= json_encode(__a('Bilinmiyor', 'Unknown')) ?>,
-    single_photo: <?= json_encode(__a('Tekil Fotoğraf', 'Single Photo')) ?>,
-    fixed_lens: <?= json_encode(__a('Sabit Lens', 'Fixed Lens')) ?>,
+    single_photo: <?= json_encode(__a('Tekil fotoğraf', 'Single photo')) ?>,
+    fixed_lens: <?= json_encode(__a('Sabit lens', 'Fixed lens')) ?>,
     no_variants: <?= json_encode(__a('Optimize varyant bulunamadı.', 'No optimized variants found.')) ?>,
     open_btn: <?= json_encode(__a('Aç ↗', 'Open ↗')) ?>,
     no_folders_yet: <?= json_encode(__a('Henüz klasör yok', 'No folders yet')) ?>
@@ -1225,29 +1199,19 @@ function updateStatsBadges(total, filtered, cityCount) {
     }
 }
 
-function countryCodeToFlag(code) {
-    if (!code || typeof code !== 'string') return '';
-    var c = code.trim().toUpperCase();
-    if (c.length !== 2 || !/^[A-Z]{2}$/.test(c)) return '';
-    var first = 0x1F1E6 + (c.charCodeAt(0) - 65);
-    var second = 0x1F1E6 + (c.charCodeAt(1) - 65);
-    return String.fromCodePoint(first, second);
-}
-
 // ── Filtre Dropdown Seçeneklerini Doldurma ──
 var dropdownsPopulated = false;
 function populateFilterDropdowns(opts) {
     if (dropdownsPopulated) return; // Sadece ilk yüklemede doldur, seçimler sıfırlanmasın
     dropdownsPopulated = true;
 
-    // Ülkeler (Sadece Ülke Bayrak Emojisi)
+    // Ülkeler
     var selC = document.getElementById('filterCountry');
     if (opts.countries) {
         opts.countries.forEach(function(c) {
             var opt = document.createElement('option');
             opt.value = c.code;
-            var flag = c.flag || countryCodeToFlag(c.code);
-            opt.innerText = (flag ? flag + ' ' : '') + c.name + ' (' + c.count + ')';
+            opt.innerText = c.name + ' (' + c.count + ')';
             selC.appendChild(opt);
         });
     }
@@ -1258,8 +1222,7 @@ function populateFilterDropdowns(opts) {
         opts.cities.forEach(function(ct) {
             var opt = document.createElement('option');
             opt.value = ct.code;
-            var flag = ct.country_flag || countryCodeToFlag(ct.country_code);
-            opt.innerText = (flag ? flag + ' ' : '') + ct.name + ' (' + ct.count + ')';
+            opt.innerText = ct.name + ' (' + ct.count + ')';
             selCity.appendChild(opt);
         });
     }
@@ -1551,9 +1514,9 @@ function selectFolder(folder) {
     activeFolder = folder;
     var dropTitle = document.getElementById('dropZoneTitle');
     if (folder === 'all') {
-        dropTitle.innerText = <?= json_encode(__a('Genel Klasöre Fotoğraf Yükleyin (Sürükle & Bırak)', 'Upload Photos to the General Folder (Drag & Drop)'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        dropTitle.innerText = <?= json_encode(__a('Genel klasöre fotoğraf yükleyin (sürükle & bırak)', 'Upload photos to the general folder (drag & drop)'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
     } else {
-        dropTitle.innerText = '"' + folder + '" ' + <?= json_encode(__a('Klasörüne Yükleyin', 'Upload to Folder'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '';
+        dropTitle.innerText = '"' + folder + '" ' + <?= json_encode(__a('Klasörüne yükleyin', 'Upload to folder'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '';
     }
     loadMedia();
 }
@@ -1573,7 +1536,6 @@ function renderMediaGrid(images) {
     }
 
     grid.innerHTML = images.map(function(img) {
-        var catClass = (img.item_type === 'project') ? 'badge-cat-p' : ((img.item_type === 'series') ? 'badge-cat-s' : 'badge-cat-single');
         var exifSnippet = [];
         if (img.aperture) exifSnippet.push(img.aperture);
         if (img.shutter) exifSnippet.push(img.shutter);
@@ -1583,8 +1545,8 @@ function renderMediaGrid(images) {
             '<div class="media-thumb-wrap" onclick="openDrawer(' + img.id + ')">' +
                 '<img class="media-thumb-img" src="' + img.thumb_url + '" alt="' + img.original_name + '" loading="lazy" />' +
                 '<div class="media-badges">' +
-                    (img.country_flag ? '<span class="media-badge-pill badge-loc">' + img.country_flag + ' ' + (img.city_name || img.country_name) + '</span>' : '') +
-                    '<span class="media-badge-pill ' + catClass + '">' + img.type_label + '</span>' +
+                    ((img.city_name || img.country_name) ? '<span class="media-badge-pill">' + (img.city_name || img.country_name) + '</span>' : '') +
+                    '<span class="media-badge-pill">' + img.type_label + '</span>' +
                 '</div>' +
             '</div>' +
             '<div class="media-info">' +
@@ -1601,7 +1563,7 @@ function renderMediaGrid(images) {
                     '<button type="button" class="btn btn-secondary btn-sm" style="flex:1; justify-content:center;" onclick="openDrawer(' + img.id + ')">' +
                         (<?= json_encode(__a('Detaylar & EXIF', 'Details & EXIF'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) +
                     '</button>' +
-                    '<a href="' + img.url + '" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="' + escapeHtml(<?= json_encode(__a('Görseli Yeni Sekmede Aç', 'Open image in new tab'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">' +
+                    '<a href="' + img.url + '" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" title="' + escapeHtml(<?= json_encode(__a('Görseli yeni sekmede aç', 'Open image in new tab'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">' +
                         <?= json_encode(__a('Aç ↗', 'Open ↗'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> +
                     '</a>' +
                 '</div>' +
@@ -1682,15 +1644,15 @@ function initOrUpdateMap() {
         var marker = L.marker([loc.lat, loc.lng], { icon: customIcon }).addTo(leafletMap);
 
         // Popup İçeriği
-        var projectsList = loc.projects.length ? loc.projects.join(', ') : <?= json_encode(__a('Belgesel Fotoğraflar', 'Documentary Photographs'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        var projectsList = loc.projects.length ? loc.projects.join(', ') : <?= json_encode(__a('Belgesel fotoğraflar', 'Documentary photographs'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         var popupContent = 
-            '<div style="font-family:\'Space Grotesk\', sans-serif; min-width:210px; max-width:260px;">' +
+            '<div style="min-width:210px; max-width:260px;">' +
                 (loc.sample_thumb ? '<div style="width:100%; height:110px; border-radius:6px; overflow:hidden; margin-bottom:8px; background:#000;"><img src="' + loc.sample_thumb + '" style="width:100%; height:100%; object-fit:cover;" /></div>' : '') +
-                '<h4 style="margin:0 0 4px 0; font-size:14px; font-weight:700;">' + (loc.country_flag ? loc.country_flag + ' ' : '') + loc.city_name + ', ' + loc.country_name + '</h4>' +
-                '<div style="font-size:12px; color:var(--accent-blue); font-weight:700; margin-bottom:6px;">' + loc.count + ' ' + <?= json_encode(__a('Fotoğraf', 'Photos'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</div>' +
-                '<div style="font-size:12px; color:var(--text-muted); line-height:1.4; margin-bottom:10px;"><strong>Projeler:</strong> ' + projectsList + '</div>' +
+                '<h4 style="margin:0 0 4px 0; font-size:14px; font-weight:600;">' + loc.city_name + ', ' + loc.country_name + '</h4>' +
+                '<div style="font-size:12px; font-family:var(--font-mono); color:var(--text-muted); margin-bottom:8px;">' + loc.count + ' ' + <?= json_encode(__a('Fotoğraf', 'Photos'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</div>' +
+                '<div style="font-size:12px; color:var(--text-muted); line-height:1.4; margin-bottom:10px;"><strong>' + <?= json_encode(__a('Projeler', 'Projects'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ':</strong> ' + projectsList + '</div>' +
                 '<button type="button" class="btn btn-primary btn-sm" style="width:100%; justify-content:center;" onclick="filterByMapCity(\'' + loc.city_code + '\')">' +
-                    <?= json_encode(__a('Bu Konumdaki Fotoğrafları Gör →', 'See Photos from This Location →'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> +
+                    <?= json_encode(__a('Bu konumdaki fotoğraflar', 'Photos from this location'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> +
                 '</button>' +
             '</div>';
 
@@ -1703,7 +1665,7 @@ function initOrUpdateMap() {
         item.className = 'map-loc-item';
         item.innerHTML = 
             '<div>' +
-                '<strong>' + (loc.country_flag ? loc.country_flag + ' ' : '') + loc.city_name + '</strong>' +
+                '<strong>' + loc.city_name + '</strong>' +
                 '<div style="font-size:12px; color:var(--text-sub);">' + loc.country_name + '</div>' +
             '</div>' +
             '<span class="folder-badge">' + loc.count + '</span>';
@@ -1753,14 +1715,14 @@ function openDrawer(imgId) {
 
                 // Rozetler
                 var badgesHtml = '';
-                if (parsed.country_flag) badgesHtml += '<span class="media-badge-pill badge-loc">' + parsed.country_flag + ' ' + (parsed.city_name || parsed.country_name) + '</span>';
-                if (parsed.badge) badgesHtml += '<span class="media-badge-pill badge-cat-p">' + parsed.badge + '</span>';
+                if (parsed.city_name || parsed.country_name) badgesHtml += '<span class="media-badge-pill">' + (parsed.city_name || parsed.country_name) + '</span>';
+                if (parsed.badge) badgesHtml += '<span class="media-badge-pill">' + parsed.badge + '</span>';
                 document.getElementById('drawerBadgeOverlay').innerHTML = badgesHtml;
 
                 // Künye
                 document.getElementById('drawerAuthor').innerText = parsed.author_name || <?= json_encode(site_owner_name(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE) ?>;
-                document.getElementById('drawerLocation').innerText = (parsed.country_flag ? parsed.country_flag + ' ' : '') + (parsed.city_name ? parsed.city_name + ', ' : '') + (parsed.country_name || (window.MEDIA_I18N.unknown || 'Bilinmiyor'));
-                document.getElementById('drawerProject').innerText = parsed.project_title || parsed.type_label || (window.MEDIA_I18N.single_photo || <?= json_encode(__a('Tekil Fotoğraf', 'Single Photo'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+                document.getElementById('drawerLocation').innerText = (parsed.city_name ? parsed.city_name + ', ' : '') + (parsed.country_name || (window.MEDIA_I18N.unknown || 'Bilinmiyor'));
+                document.getElementById('drawerProject').innerText = parsed.project_title || parsed.type_label || (window.MEDIA_I18N.single_photo || <?= json_encode(__a('Tekil fotoğraf', 'Single photo'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
                 document.getElementById('drawerFilename').innerText = img.filename;
                 document.getElementById('drawerPath').innerText = img.file_path;
 
@@ -1851,18 +1813,18 @@ function setupDropZone() {
     var dz = document.getElementById('dropZone');
     dz.addEventListener('dragover', function(e) {
         e.preventDefault();
-        dz.style.borderColor = '#2563eb';
-        dz.style.background = 'rgba(37, 99, 235, 0.05)';
+        dz.style.borderColor = 'var(--accent-blue)';
+        dz.style.background = 'var(--bg-surface-2)';
     });
     dz.addEventListener('dragleave', function(e) {
         e.preventDefault();
         dz.style.borderColor = 'var(--border-light)';
-        dz.style.background = 'rgba(255,255,255,0.01)';
+        dz.style.background = '';
     });
     dz.addEventListener('drop', function(e) {
         e.preventDefault();
         dz.style.borderColor = 'var(--border-light)';
-        dz.style.background = 'rgba(255,255,255,0.01)';
+        dz.style.background = '';
         uploadFiles(e.dataTransfer.files);
     });
     dz.addEventListener('click', function() {

@@ -100,10 +100,7 @@ require __DIR__ . '/includes/header.php';
 
 <div class="card">
     <div class="card-header">
-        <h2 class="card-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M7 3v18"/><path d="M3 7.5h4"/><path d="M3 12h18"/><path d="M3 16.5h4"/><path d="M17 3v18"/><path d="M17 7.5h4"/><path d="M17 16.5h4"/></svg>
-            <span><?= e(__a('registered_works', 'Kayıtlı Çalışmalar')) ?> (<?= count($items) ?>)</span>
-        </h2>
+        <h2 class="card-title"><?= e(__a('registered_works', 'Kayıtlı çalışmalar')) ?> <span class="kpi-sub"><?= count($items) ?></span></h2>
         <div style="display:flex; align-items:center; gap:8px;">
             <div class="sidebar-search" style="padding:5px 10px; width:220px;">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -142,26 +139,22 @@ require __DIR__ . '/includes/header.php';
                     $edit_url = 'item-edit.php?id=' . $it['id'];
                     $t = $it['type'];
                     $cat_info = $cat_meta[$t] ?? ['key_slug' => $t, 'name_tr' => ucfirst($t), 'name_en' => ucfirst($t)];
-                    $badge_class = 'badge-neutral';
-                    if ($t === 'project') $badge_class = 'badge-info';
-                    elseif ($t === 'series') $badge_class = 'badge-violet';
-                    elseif ($t === 'single') $badge_class = 'badge-success';
                     $cat_title = get_category_localized_name($cat_info, $admin_lang);
                 ?>
                 <tr data-id="<?= $it['id'] ?>" data-missing="<?= e(implode(' ', lang_missing($it, ['title', 'description', 'location', 'content']))) ?>">
                     <td class="drag-handle-cell drag-handle" title="<?= e(__a('reorder_drag')) ?>">
                         <div style="display:inline-flex; align-items:center; gap:5px;">
                             <svg class="drag-grip-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="12" r="1"/><circle cx="9" cy="5" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="19" r="1"/></svg>
-                            <span class="weight-label" style="font-family:var(--font-mono); font-weight:700; color:var(--text-muted); font-size:12px;"><?= $idx + 1 ?></span>
+                            <span class="weight-label" style="font-family:var(--font-mono); color:var(--text-muted); font-size:12px; font-variant-numeric:tabular-nums;"><?= $idx + 1 ?></span>
                         </div>
                     </td>
                     <td style="width:68px;">
-                        <a href="<?= e($edit_url) ?>" style="display:block; width:56px; height:38px; border-radius:6px; overflow:hidden; background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); flex-shrink:0;">
+                        <a href="<?= e($edit_url) ?>" style="display:block; width:56px; height:38px; overflow:hidden; background:var(--bg-canvas-subtle); border:1px solid var(--border-subtle); flex-shrink:0;">
                             <img src="<?= e($thumb_src) ?>" width="56" height="38" loading="lazy" decoding="async" alt="" style="width:56px !important; height:38px !important; max-width:56px !important; max-height:38px !important; object-fit:cover; display:block;" />
                         </a>
                     </td>
                     <td>
-                        <a href="<?= e($edit_url) ?>" style="color:var(--text-main); font-weight:600; text-decoration:none; display:block; font-size:14px;">
+                        <a href="<?= e($edit_url) ?>" style="color:var(--text-main); font-weight:500; text-decoration:none; display:block; font-size:14px;">
                             <?= e(item_field($it, 'title', $admin_lang) ?: ($admin_lang === 'tr' ? ($it['title_tr'] ?: $it['title_en']) : ($it['title_en'] ?: $it['title_tr']))) ?>
                         </a>
                         <div style="font-size:12px; color:var(--text-sub); margin-top:2px; font-family:var(--font-mono);">
@@ -170,13 +163,13 @@ require __DIR__ . '/includes/header.php';
                         <?= lang_status_chips($it, ['title', 'description', 'location', 'content']) ?>
                     </td>
                     <td>
-                        <span class="badge <?= $badge_class ?>">
+                        <span class="badge badge-neutral">
                             <?= e($cat_title) ?>
                         </span>
                     </td>
                     <td style="font-family:var(--font-mono); font-size:12px;"><?= $it['photo_count'] ?></td>
                     <td>
-                        <span class="badge <?= $it['status'] === 'published' ? 'badge-success' : 'badge-neutral' ?>">
+                        <span class="badge <?= $it['status'] === 'published' ? 'badge-success' : 'badge-warning' ?>">
                             <?= $it['status'] === 'published' ? e(__a('status_published')) : e(__a('status_draft')) ?>
                         </span>
                     </td>

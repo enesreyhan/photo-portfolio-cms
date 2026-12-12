@@ -394,7 +394,7 @@ require __DIR__ . '/includes/image_modal.php';
 .about-section-card h4 {
     margin: 0 0 14px 0;
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-main);
     display: flex;
     align-items: center;
@@ -409,11 +409,10 @@ require __DIR__ . '/includes/image_modal.php';
     border-radius: 10px;
     background: var(--bg-surface);
     overflow: hidden;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .rich-editor-wrap:focus-within {
-    border-color: #0284c7;
-    box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    border-color: var(--accent-blue);
 }
 .rich-toolbar {
     background: var(--bg-canvas-subtle);
@@ -439,7 +438,7 @@ require __DIR__ . '/includes/image_modal.php';
     justify-content: center;
     min-width: 28px;
     height: 28px;
-    transition: all 0.12s;
+    transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
     font-family: inherit;
 }
 .rt-btn:hover {
@@ -463,7 +462,7 @@ require __DIR__ . '/includes/image_modal.php';
     height: 28px;
 }
 .rt-select:hover {
-    border-color: #94a3b8;
+    border-color: var(--text-light);
 }
 .rt-sep {
     width: 1px;
@@ -515,7 +514,7 @@ require __DIR__ . '/includes/image_modal.php';
 .rich-editable blockquote {
     margin: 14px 0;
     padding: 8px 14px;
-    border-left: 3px solid var(--primary, #0284c7);
+    border-left: 3px solid var(--border-light);
     background: var(--bg-canvas-subtle);
     color: var(--text-sub);
     font-style: italic;
@@ -576,10 +575,8 @@ require __DIR__ . '/includes/image_modal.php';
 .chrono-table th {
     background: var(--bg-surface-2);
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     padding: 8px 12px;
     border-bottom: 1px solid var(--border-subtle);
 }
@@ -603,23 +600,19 @@ require __DIR__ . '/includes/image_modal.php';
     box-sizing: border-box;
 }
 .chrono-input:focus {
-    border-color: #0284c7;
-    outline: none;
+    border-color: var(--accent-blue);
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 0;
 }
 .badge-pill-select {
     padding: 5px 8px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 400;
     border-radius: 6px;
     border: 1px solid var(--border-subtle);
     background: var(--bg-surface);
     color: var(--text-main);
     cursor: pointer;
-}
-[data-theme="dark"] #btnAutoTranslateAbout {
-    background: rgba(37, 99, 235, 0.18) !important;
-    color: #93c5fd !important;
-    border-color: rgba(37, 99, 235, 0.35) !important;
 }
 [data-theme="dark"] .rt-html-btn {
     background: var(--bg-surface-2) !important;
@@ -672,16 +665,16 @@ require __DIR__ . '/includes/image_modal.php';
                     if (in_array($lc, ['tr', 'en'], true)) continue;
                 ?>
                 <button type="button" class="tab-btn <?= $active_tab === ('tab-' . $lc) ? 'active' : '' ?>" data-tab="tab-<?= e($lc) ?>">
-                    <?= e($sl['flag'] ?? '🌐') ?> <?= e($sl['name_native'] ?: strtoupper($lc)) ?>
+                    <?= e($sl['name_native'] ?: strtoupper($lc)) ?> <span class="lang-tag"><?= e(strtoupper($lc)) ?></span>
                 </button>
                 <?php endforeach; ?>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                <button type="button" id="btnAutoTranslateAbout" class="btn btn-secondary btn-sm" onclick="autoTranslateAboutActiveTab()" style="background:var(--info-soft); color:var(--accent-blue); border-color:var(--info-border); font-weight:600;">
-                    <?= __a('Aktif Sekmeyi Otomatik Çevir', 'Auto-Translate Active Tab') ?>
+                <button type="button" id="btnAutoTranslateAbout" class="btn btn-secondary btn-sm" onclick="autoTranslateAboutActiveTab()">
+                    <?= __a('Aktif sekmeyi otomatik çevir', 'Auto-translate active tab') ?>
                 </button>
-                <a href="<?= url('tr/hakkimda/') ?>" target="_blank" class="btn btn-secondary btn-sm about-legacy-preview">🇹🇷 <?= __a('Türkçe Sayfayı Gör', 'View Turkish Page') ?></a>
-                <a href="<?= url('en/about/') ?>" target="_blank" class="btn btn-secondary btn-sm about-legacy-preview">🇬🇧 <?= __a('İngilizce Sayfayı Gör', 'View English Page') ?></a>
+                <a href="<?= url('tr/hakkimda/') ?>" target="_blank" class="btn btn-secondary btn-sm about-legacy-preview">🇹🇷 <?= __a('Türkçe sayfayı gör', 'View Turkish page') ?></a>
+                <a href="<?= url('en/about/') ?>" target="_blank" class="btn btn-secondary btn-sm about-legacy-preview">🇬🇧 <?= __a('İngilizce sayfayı gör', 'View English page') ?></a>
             </div>
         </div>
 
@@ -706,15 +699,15 @@ require __DIR__ . '/includes/image_modal.php';
                 
                 <!-- 1. Sayfa Başlığı -->
                 <div class="form-group" style="margin-bottom:20px;">
-                    <label class="form-label" style="font-weight:700;"><?= e(__a('Sayfa Ana Başlığı', 'Page Title')) ?></label>
-                    <input type="text" name="title_<?= e($lc) ?>" class="form-control" value="<?= e($item['title_' . $lc] ?? $def['title']) ?>" placeholder="<?= e(__a('Örn: Hakkımda', 'e.g. About Me')) ?>">
+                    <label class="form-label"><?= e(__a('Sayfa ana başlığı', 'Page title')) ?></label>
+                    <input type="text" name="title_<?= e($lc) ?>" class="form-control" value="<?= e($item['title_' . $lc] ?? $def['title']) ?>" placeholder="<?= e(__a('Örn: Hakkımda', 'e.g. About me')) ?>">
                 </div>
 
                 <!-- 2. Biyografi ve Anlatı (Zengin Görsel Editör) -->
                 <div class="about-section-card">
                     <h4 style="display:flex; align-items:center; gap:8px;">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-                        <span><?= __a('Biyografi ve Editoryal Anlatı Metni', 'Biography & Narrative Text') ?></span>
+                        <span><?= __a('Biyografi ve editoryal anlatı metni', 'Biography & narrative text') ?></span>
                         <span style="font-size:12px; font-weight:normal; color:var(--text-muted); margin-left:auto;">
                             <?= __a('HTML kodları yerine doğrudan biçimlendirilmiş metin olarak düzenleyin.', 'Edit directly as formatted rich text without seeing raw HTML tags.') ?>
                         </span>
@@ -723,33 +716,33 @@ require __DIR__ . '/includes/image_modal.php';
                     <div class="rich-editor-wrap">
                         <div class="rich-toolbar">
                             <!-- Paragraf / Başlık Formatı -->
-                            <select class="rt-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichBlockFormat(this, '<?= e($lc) ?>')" title="<?= e(__a('Paragraf veya Başlık Formatı', 'Paragraph or Heading Format')) ?>">
-                                <option value="p"><?= e(__a('Normal Paragraf', 'Normal Paragraph')) ?></option>
-                                <option value="h2"><?= e(__a('Büyük Başlık (H2)', 'Large Heading (H2)')) ?></option>
-                                <option value="h3"><?= e(__a('Bölüm Başlığı (H3)', 'Section Heading (H3)')) ?></option>
-                                <option value="h4"><?= e(__a('Alt Başlık (H4)', 'Subheading (H4)')) ?></option>
-                                <option value="blockquote"><?= e(__a('Alıntı Bloğu (Quote)', 'Quote Block')) ?></option>
+                            <select class="rt-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichBlockFormat(this, '<?= e($lc) ?>')" title="<?= e(__a('Paragraf veya başlık formatı', 'Paragraph or heading format')) ?>">
+                                <option value="p"><?= e(__a('Normal paragraf', 'Normal paragraph')) ?></option>
+                                <option value="h2"><?= e(__a('Büyük başlık (H2)', 'Large heading (H2)')) ?></option>
+                                <option value="h3"><?= e(__a('Bölüm başlığı (H3)', 'Section heading (H3)')) ?></option>
+                                <option value="h4"><?= e(__a('Alt başlık (H4)', 'Subheading (H4)')) ?></option>
+                                <option value="blockquote"><?= e(__a('Alıntı bloğu (quote)', 'Quote block')) ?></option>
                             </select>
 
                             <!-- Yazı Boyutu Seçici -->
-                            <select class="rt-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichFontSize(this, '<?= e($lc) ?>')" title="<?= e(__a('Yazı Boyutu (Font Size)', 'Font Size')) ?>">
+                            <select class="rt-select" onfocus="saveCurrentSelection()" onmousedown="saveCurrentSelection()" onchange="execRichFontSize(this, '<?= e($lc) ?>')" title="<?= e(__a('Yazı boyutu (font size)', 'Font size')) ?>">
                                 <option value="" disabled selected><?= e(__a('Boyut', 'Size')) ?></option>
-                                <option value="12px"><?= e(__a('12px - Küçük / Not', '12px - Small / Note')) ?></option>
+                                <option value="12px"><?= e(__a('12px - küçük / not', '12px - small / note')) ?></option>
                                 <option value="14px"><?= e(__a('14px - Standart', '14px - Regular')) ?></option>
                                 <option value="16px"><?= e(__a('16px - Okuma', '16px - Reading')) ?></option>
                                 <option value="18px"><?= e(__a('18px - Vurgulu', '18px - Emphasis')) ?></option>
                                 <option value="22px"><?= e(__a('22px - Başlık', '22px - Heading')) ?></option>
                                 <option value="28px"><?= e(__a('28px - Manşet', '28px - Headline')) ?></option>
-                                <option value="inherit"><?= e(__a('Sıfırla (Varsayılan)', 'Reset (Default)')) ?></option>
+                                <option value="inherit"><?= e(__a('Sıfırla (varsayılan)', 'Reset (default)')) ?></option>
                             </select>
 
                             <div class="rt-sep"></div>
 
                             <!-- Geri / İleri Al -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'undo')" title="<?= e(__a('Geri Al (Ctrl+Z)', 'Undo (Ctrl+Z)')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'undo')" title="<?= e(__a('Geri al (Ctrl+Z)', 'Undo (Ctrl+Z)')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'redo')" title="<?= e(__a('İleri Al (Ctrl+Y)', 'Redo (Ctrl+Y)')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'redo')" title="<?= e(__a('İleri al (Ctrl+Y)', 'Redo (Ctrl+Y)')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 0 1 9-9 9 9 0 0 1 6 2.3l3 2.7"/></svg>
                             </button>
 
@@ -758,65 +751,65 @@ require __DIR__ . '/includes/image_modal.php';
                             <!-- Kalın / İtalik / Altı Çizili / Üstü Çizili -->
                             <button type="button" class="rt-btn rt-bold" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'bold')" title="<?= e(__a('Kalın (Ctrl+B)', 'Bold (Ctrl+B)')) ?>"><strong>B</strong></button>
                             <button type="button" class="rt-btn rt-italic" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'italic')" title="<?= e(__a('İtalik (Ctrl+I)', 'Italic (Ctrl+I)')) ?>"><em>I</em></button>
-                            <button type="button" class="rt-btn rt-underline" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'underline')" title="<?= e(__a('Altı Çizili (Ctrl+U)', 'Underline (Ctrl+U)')) ?>"><u>U</u></button>
-                            <button type="button" class="rt-btn rt-strike" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'strikeThrough')" title="<?= e(__a('Üstü Çizili (Strikethrough)', 'Strikethrough')) ?>"><s>S</s></button>
+                            <button type="button" class="rt-btn rt-underline" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'underline')" title="<?= e(__a('Altı çizili (Ctrl+U)', 'Underline (Ctrl+U)')) ?>"><u>U</u></button>
+                            <button type="button" class="rt-btn rt-strike" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'strikeThrough')" title="<?= e(__a('Üstü çizili (strikethrough)', 'Strikethrough')) ?>"><s>S</s></button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Hizalama: Sol, Orta, Sağ, İki Yana -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyLeft')" title="<?= e(__a('Sola Yasla', 'Align Left')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyLeft')" title="<?= e(__a('Sola yasla', 'Align left')) ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyCenter')" title="<?= e(__a('Ortala', 'Align Center')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyCenter')" title="<?= e(__a('Ortala', 'Align center')) ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="6" y1="12" x2="18" y2="12"></line><line x1="4" y1="18" x2="20" y2="18"></line></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyRight')" title="<?= e(__a('Sağa Yasla', 'Align Right')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyRight')" title="<?= e(__a('Sağa yasla', 'Align right')) ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="9" y1="12" x2="21" y2="12"></line><line x1="6" y1="18" x2="21" y2="18"></line></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyFull')" title="<?= e(__a('İki Yana Yasla', 'Justify')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'justifyFull')" title="<?= e(__a('İki yana yasla', 'Justify')) ?>">
                                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
                             </button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Listeler & Çizgi -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'insertUnorderedList')" title="<?= e(__a('Madde İmleri Listesi', 'Bullet List')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'insertUnorderedList')" title="<?= e(__a('Madde imleri listesi', 'Bullet list')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="3.5" cy="6" r="1.5" fill="currentColor"/><circle cx="3.5" cy="12" r="1.5" fill="currentColor"/><circle cx="3.5" cy="18" r="1.5" fill="currentColor"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'insertOrderedList')" title="<?= e(__a('Numaralı Liste', 'Numbered List')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'insertOrderedList')" title="<?= e(__a('Numaralı liste', 'Numbered list')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="10" y1="6" x2="21" y2="6"/><line x1="10" y1="12" x2="21" y2="12"/><line x1="10" y1="18" x2="21" y2="18"/><path d="M4 6h1v4"/><path d="M4 10h2"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'insertHorizontalRule')" title="<?= e(__a('Ayırıcı Yatay Çizgi', 'Horizontal Divider')) ?>">―</button>
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'insertHorizontalRule')" title="<?= e(__a('Ayırıcı yatay çizgi', 'Horizontal divider')) ?>">―</button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Bağlantı / Link -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichLink('<?= e($lc) ?>')" title="<?= e(__a('Bağlantı / Link Ekle', 'Add Link')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichLink('<?= e($lc) ?>')" title="<?= e(__a('Bağlantı / link ekle', 'Add link')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                             </button>
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'unlink')" title="<?= e(__a('Bağlantıyı Kaldır', 'Remove Link')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'unlink')" title="<?= e(__a('Bağlantıyı kaldır', 'Remove link')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m18.84 12.25 1.72-1.71a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="m5.16 11.75-1.72 1.71a5 5 0 0 0 7.07 7.07l1.71-1.71"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
                             </button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Görsel Ekle -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertImageToNarrative('<?= e($lc) ?>')" title="<?= e(__a('Medya Kütüphanesinden Görsel Ekle', 'Insert Image from Media Library')) ?>" style="display:inline-flex; align-items:center; gap:5px; color:#0284c7; font-weight:600;">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="insertImageToNarrative('<?= e($lc) ?>')" title="<?= e(__a('Medya kütüphanesinden görsel ekle', 'Insert image from media library')) ?>" style="display:inline-flex; align-items:center; gap:4px;">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                                <span><?= e(__a('Görsel Ekle', 'Add Image')) ?></span>
+                                <span><?= e(__a('Görsel ekle', 'Add image')) ?></span>
                             </button>
 
                             <div class="rt-sep"></div>
 
                             <!-- Biçimlendirmeyi Temizle -->
-                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'removeFormat')" title="<?= e(__a('Biçimlendirmeyi Temizle', 'Clear Formatting')) ?>">
+                            <button type="button" class="rt-btn" onmousedown="event.preventDefault();" onclick="execRichCmd('<?= e($lc) ?>', 'removeFormat')" title="<?= e(__a('Biçimlendirmeyi temizle', 'Clear formatting')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
                             </button>
 
                             <!-- Kaynak Kod Modu Geçişi -->
-                            <button type="button" class="rt-btn rt-html-btn" onclick="toggleHtmlMode('<?= e($lc) ?>')" style="margin-left:auto; font-size:12px; display:inline-flex; align-items:center; gap:5px;" title="<?= e(__a('HTML Kaynak Kodu ile Zengin Editör Arasında Geçiş Yap', 'Switch Between HTML Source and Rich Editor')) ?>">
+                            <button type="button" class="rt-btn rt-html-btn" onclick="toggleHtmlMode('<?= e($lc) ?>')" style="margin-left:auto; font-size:12px; display:inline-flex; align-items:center; gap:5px;" title="<?= e(__a('HTML kaynak kodu ile zengin editör arasında geçiş yap', 'Switch between HTML source and rich editor')) ?>">
                                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-                                <span id="toggleText_<?= e($lc) ?>"><?= e(__a('Kaynak Kodu', 'Source Code')) ?></span>
+                                <span id="toggleText_<?= e($lc) ?>"><?= e(__a('Kaynak kodu', 'Source code')) ?></span>
                             </button>
                         </div>
 
@@ -832,7 +825,7 @@ require __DIR__ . '/includes/image_modal.php';
                 <div class="about-section-card">
                     <h4 style="display:flex; align-items:center; gap:8px;">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        <span><?= e(__a('Portre Fotoğrafı ve Künye Bilgileri', 'Portrait Photo and Credits')) ?></span>
+                        <span><?= e(__a('Portre fotoğrafı ve künye bilgileri', 'Portrait photo and credits')) ?></span>
                     </h4>
                     <div class="portrait-editor-box">
                         <div>
@@ -843,19 +836,19 @@ require __DIR__ . '/includes/image_modal.php';
                             <div style="margin-top:8px;">
                                 <button type="button" class="btn btn-secondary btn-sm" style="width:130px; font-size:12px; padding:6px 4px; display:inline-flex; align-items:center; justify-content:center; gap:5px;" onclick="choosePortraitImage('<?= e($lc) ?>')">
                                     <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                                    <span><?= e(__a('Fotoğraf Seç', 'Select Photo')) ?></span>
+                                    <span><?= e(__a('Fotoğraf seç', 'Select photo')) ?></span>
                                 </button>
                             </div>
                         </div>
 
                         <div style="flex:1;">
                             <div class="form-group" style="margin-bottom:12px;">
-                                <label class="form-label"><?= e(__a('İsim & Soyisim', 'Full Name')) ?></label>
+                                <label class="form-label"><?= e(__a('İsim & soyisim', 'Full name')) ?></label>
                                 <input type="text" name="portrait_name_<?= e($lc) ?>" class="form-control" value="<?= e($d['portrait']['name'] ?? site_owner_name()) ?>" placeholder="<?= e(__a('Örn: Ayşe Yılmaz', 'e.g. Ayşe Yılmaz')) ?>">
                             </div>
                             <div class="form-group" style="margin:0;">
-                                <label class="form-label"><?= e(__a('Ünvan ve Rol (Künye Açıklaması)', 'Title and Role (Credit Description)')) ?></label>
-                                <input type="text" name="portrait_role_<?= e($lc) ?>" class="form-control" value="<?= e($d['portrait']['role'] ?? '') ?>" placeholder="<?= e(__a('Örn: Belgesel Fotoğrafçı • İstanbul', 'e.g. Belgesel Fotoğrafçı • İstanbul')) ?>">
+                                <label class="form-label"><?= e(__a('Ünvan ve rol (künye açıklaması)', 'Title and role (credit description)')) ?></label>
+                                <input type="text" name="portrait_role_<?= e($lc) ?>" class="form-control" value="<?= e($d['portrait']['role'] ?? '') ?>" placeholder="<?= e(__a('Örn: Belgesel fotoğrafçı • İstanbul', 'e.g. Belgesel fotoğrafçı • İstanbul')) ?>">
                             </div>
                         </div>
                     </div>
@@ -865,31 +858,31 @@ require __DIR__ . '/includes/image_modal.php';
                 <div class="about-section-card">
                     <h4 style="display:flex; align-items:center; gap:8px;">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-                        <span><?= e(__a('Saha Görevleri & İletişim Kutusu', 'Field Assignments & Contact Box')) ?></span>
+                        <span><?= e(__a('Saha görevleri & iletişim kutusu', 'Field assignments & contact box')) ?></span>
                     </h4>
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:12px;">
                         <div class="form-group" style="margin:0;">
-                            <label class="form-label"><?= e(__a('Üst Etiket (Kicker)', 'Kicker')) ?></label>
+                            <label class="form-label"><?= e(__a('Üst etiket (kicker)', 'Kicker')) ?></label>
                             <input type="text" name="contact_kicker_<?= e($lc) ?>" class="form-control" value="<?= e($d['contact']['kicker'] ?? $def['kicker']) ?>">
                         </div>
                         <div class="form-group" style="margin:0;">
-                            <label class="form-label"><?= e(__a('Kutu Başlığı', 'Box Title')) ?></label>
+                            <label class="form-label"><?= e(__a('Kutu başlığı', 'Box title')) ?></label>
                             <input type="text" name="contact_title_<?= e($lc) ?>" class="form-control" value="<?= e($d['contact']['title'] ?? $def['ctitle']) ?>">
                         </div>
                     </div>
 
                     <div class="form-group" style="margin-bottom:12px;">
-                        <label class="form-label"><?= e(__a('Açıklama Metni', 'Description Text')) ?></label>
+                        <label class="form-label"><?= e(__a('Açıklama metni', 'Description text')) ?></label>
                         <textarea name="contact_desc_<?= e($lc) ?>" class="form-control" rows="2"><?= e($d['contact']['desc'] ?? $def['desc']) ?></textarea>
                     </div>
 
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
                         <div class="form-group" style="margin:0;">
-                            <label class="form-label"><?= e(__a('E-Posta Adresi', 'Email Address')) ?></label>
-                            <input type="email" name="contact_email_<?= e($lc) ?>" class="form-control" readonly value="<?= e(get_setting('contact_email')) ?>"><small class="form-hint"><a href="settings.php#genel"><?= e(__a('Site Ayarları › Genel', 'Site Settings › General')) ?></a><?= e(__a('’den değiştirilir', ' to change')) ?></small>">
+                            <label class="form-label"><?= e(__a('E-posta adresi', 'Email address')) ?></label>
+                            <input type="email" name="contact_email_<?= e($lc) ?>" class="form-control" readonly value="<?= e(get_setting('contact_email')) ?>"><small class="form-hint"><a href="settings.php#genel"><?= e(__a('Site ayarları › Genel', 'Site settings › General')) ?></a><?= e(__a('’den değiştirilir', ' to change')) ?></small>">
                         </div>
                         <div class="form-group" style="margin:0;">
-                            <label class="form-label"><?= e(__a('Konum / Şehir', 'Location / City')) ?></label>
+                            <label class="form-label"><?= e(__a('Konum / şehir', 'Location / city')) ?></label>
                             <input type="text" name="contact_loc_<?= e($lc) ?>" class="form-control" value="<?= e($d['contact']['loc'] ?? '') ?>">
                         </div>
                     </div>
@@ -897,23 +890,23 @@ require __DIR__ . '/includes/image_modal.php';
 
                 <!-- 5. Küratoryal Kronoloji (Sergiler, Yayınlar, Medya) -->
                 <div class="about-section-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #f1f5f9; padding-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid var(--border-subtle); padding-bottom:12px;">
                         <h4 style="margin:0; border:none; padding:0; display:flex; align-items:center; gap:8px;">
                             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
-                            <span><?= e(__a('Sergiler, Yayınlar ve Medya Kronolojisi', 'Exhibitions, Publications and Media Chronology')) ?></span>
+                            <span><?= e(__a('Sergiler, yayınlar ve medya kronolojisi', 'Exhibitions, publications and media chronology')) ?></span>
                         </h4>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="addChronoRow('<?= e($lc) ?>')" style="border-color:#0284c7; color:#0284c7; font-weight:600;">
-                            <span>+ <?= e(__a('Yeni Madde Ekle', 'Add New Entry')) ?></span>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="addChronoRow('<?= e($lc) ?>')">
+                            <span>+ <?= e(__a('Yeni madde ekle', 'Add new entry')) ?></span>
                         </button>
                     </div>
 
                     <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;">
                         <div class="form-group" style="margin:0;">
-                            <label class="form-label"><?= e(__a('Bölüm Başlığı', 'Section Title')) ?></label>
+                            <label class="form-label"><?= e(__a('Bölüm başlığı', 'Section title')) ?></label>
                             <input type="text" name="chrono_title_<?= e($lc) ?>" class="form-control" value="<?= e($d['chronology']['title'] ?? $def['chtitle']) ?>">
                         </div>
                         <div class="form-group" style="margin:0;">
-                            <label class="form-label"><?= e(__a('Alt Başlık', 'Subheading')) ?></label>
+                            <label class="form-label"><?= e(__a('Alt başlık', 'Subheading')) ?></label>
                             <input type="text" name="chrono_sub_<?= e($lc) ?>" class="form-control" value="<?= e($d['chronology']['sub'] ?? $def['chsub']) ?>">
                         </div>
                     </div>
@@ -967,7 +960,7 @@ var badgeCategories = [
     { value: 'badge-exhibition', label_tr: 'Sergi', label_en: 'Exhibition' },
     { value: 'badge-magazine',   label_tr: 'Dergi', label_en: 'Magazine' },
     { value: 'badge-book',       label_tr: 'Kitap', label_en: 'Book' },
-    { value: 'badge-media',      label_tr: <?= json_encode(__a('Yayın & Basın', 'Publication & Press'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, label_en: 'Press' },
+    { value: 'badge-media',      label_tr: <?= json_encode(__a('Yayın & basın', 'Publication & press'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, label_en: 'Press' },
     { value: 'badge-tv',         label_tr: 'TV', label_en: 'TV' },
     { value: 'badge-award',      label_tr: <?= json_encode(__a('Ödül', 'Award'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>, label_en: 'Award' }
 ];
@@ -1146,7 +1139,7 @@ function toggleHtmlMode(lang) {
         textarea.value = editable.innerHTML.trim();
         editable.style.display = 'none';
         textarea.style.display = 'block';
-        btnText.textContent = <?= json_encode(__a('Görsel Editör', 'Visual Editor'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+        btnText.textContent = <?= json_encode(__a('Görsel editör', 'Visual editor'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         htmlMode[lang] = true;
     } else {
         // HTML Modundan Zengin Moda dönüş
@@ -1192,12 +1185,12 @@ function renderChronoTable(lang) {
 
         tr.innerHTML = 
             '<td style="text-align:center; white-space:nowrap;">' +
-                '<button type="button" class="rt-btn" onclick="moveChronoRow(\'' + lang + '\', ' + idx + ', -1)" ' + (idx === 0 ? 'disabled style="opacity:0.3;cursor:default;"' : '') + ' title="' + escapeHtml(<?= json_encode(__a('Yukarı Taşı', 'Move Up'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">▲</button>' +
-                '<button type="button" class="rt-btn" onclick="moveChronoRow(\'' + lang + '\', ' + idx + ', 1)" ' + (idx === items.length - 1 ? 'disabled style="opacity:0.3;cursor:default;"' : '') + ' title="' + escapeHtml(<?= json_encode(__a('Aşağı Taşı', 'Move Down'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">▼</button>' +
+                '<button type="button" class="rt-btn" onclick="moveChronoRow(\'' + lang + '\', ' + idx + ', -1)" ' + (idx === 0 ? 'disabled style="opacity:0.3;cursor:default;"' : '') + ' title="' + escapeHtml(<?= json_encode(__a('Yukarı taşı', 'Move up'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">▲</button>' +
+                '<button type="button" class="rt-btn" onclick="moveChronoRow(\'' + lang + '\', ' + idx + ', 1)" ' + (idx === items.length - 1 ? 'disabled style="opacity:0.3;cursor:default;"' : '') + ' title="' + escapeHtml(<?= json_encode(__a('Aşağı taşı', 'Move down'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '">▼</button>' +
             '</td>' +
             '<td><input type="text" class="chrono-input" value="' + escapeHtml(item.year || '') + '" oninput="updateChronoItem(\'' + lang + '\', ' + idx + ', \'year\', this.value)" placeholder="' + escapeHtml(<?= json_encode(__a('Örn: 2024', 'e.g. 2024'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '"></td>' +
             '<td><select class="chrono-input badge-pill-select" onchange="updateChronoBadge(\'' + lang + '\', ' + idx + ', this)">' + optHtml + '</select></td>' +
-            '<td><input type="text" class="chrono-input" value="' + escapeHtml(item.title || '') + '" oninput="updateChronoItem(\'' + lang + '\', ' + idx + ', \'title\', this.value)" placeholder="' + escapeHtml(<?= json_encode(__a('Etkinlik / Eser Adı', 'Event / Work Title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '"></td>' +
+            '<td><input type="text" class="chrono-input" value="' + escapeHtml(item.title || '') + '" oninput="updateChronoItem(\'' + lang + '\', ' + idx + ', \'title\', this.value)" placeholder="' + escapeHtml(<?= json_encode(__a('Etkinlik / eser adı', 'Event / work title'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>) + '"></td>' +
             '<td><input type="text" class="chrono-input" value="' + escapeHtml(item.url || '') + '" oninput="updateChronoItem(\'' + lang + '\', ' + idx + ', \'url\', this.value)" placeholder="https:// (Opsiyonel)"></td>' +
             '<td><input type="text" class="chrono-input" value="' + escapeHtml(item.venue || '') + '" oninput="updateChronoItem(\'' + lang + '\', ' + idx + ', \'venue\', this.value)" placeholder="Mekan / Detay"></td>' +
             '<td style="text-align:center;">' +
@@ -1343,8 +1336,7 @@ function autoTranslateAboutActiveTab() {
                 }
             });
             if (skipped > 0) {
-                alert('✓ ' + applied + ' ' + <?= json_encode(__a('alan başarıyla çevrildi.
-⚠️', 'fields translated successfully.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ' ' + skipped + ' ' + <?= json_encode(__a('alan kota/hata uyarısı nedeniyle atlandı ve orijinal hali korundu.', 'fields were skipped because of a quota/error warning and kept in their original form.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '');
+                alert(applied + ' ' + <?= json_encode(__a('alan başarıyla çevrildi.', 'fields translated successfully.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ' ' + skipped + ' ' + <?= json_encode(__a('alan kota/hata uyarısı nedeniyle atlandı ve orijinal hali korundu.', 'fields were skipped because of a quota/error warning and kept in their original form.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '');
             }
         } else {
             alert('' + <?= json_encode(__a('Çeviri sırasında bir hata oluştu:', 'An error occurred during translation:'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ' ' + ((data && data.error) || 'Bilinmeyen hata'));

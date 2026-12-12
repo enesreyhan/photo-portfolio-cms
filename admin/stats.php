@@ -145,12 +145,12 @@ require __DIR__ . '/includes/header.php';
 }
 .stats-page-title {
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-main);
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
     line-height: 1.25;
 }
 .stats-page-title svg {
@@ -193,7 +193,7 @@ require __DIR__ . '/includes/header.php';
     color: var(--text-muted);
     text-decoration: none;
     border-radius: 6px;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 .stats-date-pill:hover {
     color: var(--text-main);
@@ -218,34 +218,10 @@ require __DIR__ . '/includes/header.php';
     gap: 12px;
     flex-wrap: wrap;
 }
-.stats-status-banner.is-live {
-    border-color: rgba(16, 185, 129, 0.3);
-    background: rgba(16, 185, 129, 0.05);
-}
 .stats-status-banner.is-demo {
-    border-color: rgba(245, 158, 11, 0.3);
-    background: rgba(245, 158, 11, 0.05);
+    border-color: var(--warning-border);
+    background: var(--warning-soft);
 }
-.status-pill-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 8px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-}
-.status-pill-badge.live {
-    background: rgba(16, 185, 129, 0.2);
-    color: var(--success-text);
-}
-.status-pill-badge.demo {
-    background: rgba(245, 158, 11, 0.2);
-    color: var(--warning-text);
-}
-
 /* 4'lü KPI Kart Grid'i */
 .stats-container .kpi-grid {
     display: grid;
@@ -265,11 +241,6 @@ require __DIR__ . '/includes/header.php';
     gap: 0 !important;
     position: relative;
     overflow: hidden;
-    transition: transform 0.15s ease, border-color 0.15s ease;
-}
-.stats-container .kpi-card:hover {
-    border-color: #94a3b8;
-    transform: translateY(-2px);
 }
 .kpi-card-header {
     display: flex;
@@ -281,35 +252,17 @@ require __DIR__ . '/includes/header.php';
 }
 .kpi-card-title {
     font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    font-weight: 500;
     color: var(--text-sub);
-    line-height: 1.35;
-}
-.kpi-card-icon {
-    width: 36px;
-    height: 36px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--accent-blue-subtle);
-    color: var(--accent-blue);
-    flex-shrink: 0;
-}
-.kpi-card-icon svg {
-    width: 18px;
-    height: 18px;
-    display: block;
-    flex-shrink: 0;
+    line-height: 16px;
 }
 .kpi-card-val {
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: -0.03em;
+    font-size: 28px;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     color: var(--text-main);
-    line-height: 1.1;
+    line-height: 36px;
     margin-bottom: 8px;
 }
 .kpi-card-footer {
@@ -325,7 +278,7 @@ require __DIR__ . '/includes/header.php';
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    font-weight: 700;
+    font-weight: 500;
     color: var(--success-text);
 }
 
@@ -360,11 +313,10 @@ require __DIR__ . '/includes/header.php';
     align-items: center;
     justify-content: space-between;
     gap: 12px;
-    background: rgba(255, 255, 255, 0.01);
 }
 .stats-panel-title {
     font-size: 14px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-main);
     display: inline-flex;
     align-items: center;
@@ -441,7 +393,7 @@ require __DIR__ . '/includes/header.php';
     color: var(--text-muted);
     border-radius: 6px;
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 .geo-tab-btn.active {
     background: var(--bg-surface);
@@ -491,7 +443,7 @@ require __DIR__ . '/includes/header.php';
 }
 .modal-title {
     font-size: 16px;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--text-main);
     display: flex;
     align-items: center;
@@ -517,10 +469,7 @@ require __DIR__ . '/includes/header.php';
     <!-- ── ÜST KONTROL & FİLTRE ÇUBUĞU ── -->
     <div class="stats-header-bar">
         <div class="stats-header-left">
-            <h1 class="stats-page-title">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-                <span><?= e(__a('İstatistikler', 'Statistics')) ?></span>
-            </h1>
+            <h1 class="stats-page-title"><?= e(__a('İstatistikler', 'Statistics')) ?></h1>
             <div class="stats-page-desc">
                 <?= e(__a('Google Analytics 4 API üzerinden portfolyo etkileşimi, coğrafi dağılım ve dönüşüm metrikleri.', 'Portfolio engagement, geographic distribution, and conversion metrics via Google Analytics 4 API.')) ?>
             </div>
@@ -544,7 +493,7 @@ require __DIR__ . '/includes/header.php';
             <!-- API Ayar Modalı Aç -->
             <button type="button" class="btn btn-primary btn-sm" onclick="openConfigModal()">
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                <span><?= e(__a('API Yapılandırması', 'API Configuration')) ?></span>
+                <span><?= e(__a('API yapılandırması', 'API configuration')) ?></span>
             </button>
         </div>
     </div>
@@ -553,24 +502,24 @@ require __DIR__ . '/includes/header.php';
     <div class="stats-status-banner <?= $isLive ? 'is-live' : 'is-demo' ?>">
         <div style="display:flex; align-items:center; gap:10px;">
             <?php if ($isLive): ?>
-                <span class="status-pill-badge live"><?= e(__a('stats_status_live')) ?></span>
+                <span class="status-pill is-on" style="font-size:13px; color:var(--text-main);"><?= e(__a('stats_status_live')) ?></span>
                 <span><?= e(__a('stats_status_live_desc_prefix')) ?> (Property ID: <strong><?= e($data['property_id']) ?></strong>).</span>
             <?php else: ?>
-                <span class="status-pill-badge demo"><?= e(__a('stats_status_demo')) ?></span>
+                <span class="status-pill is-warn" style="font-size:13px;"><?= e(__a('stats_status_demo')) ?></span>
                 <span><?= e(__a('stats_status_demo_desc')) ?></span>
             <?php endif; ?>
         </div>
         <div style="display:flex; align-items:center; gap:12px; font-size:12px; color:var(--text-sub);">
-            <span><?= e(__a('Son Senkron', 'Last Synced')) ?>: <strong><?= e($data['cached_at_fmt']) ?></strong></span>
+            <span><?= e(__a('Son senkron', 'Last synced')) ?>: <strong><?= e($data['cached_at_fmt']) ?></strong></span>
             <?php if (!$isLive): ?>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="openConfigModal()"><?= e(__a('Google\'a Bağlan →', 'Connect Google →')) ?></button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="openConfigModal()"><?= e(__a('Google\'a bağlan', 'Connect Google')) ?></button>
             <?php endif; ?>
         </div>
     </div>
 
     <?php if (!empty($data['api_error'])): ?>
         <div class="alert alert-danger" style="margin:0; font-size:12px;">
-            <strong><?= e(__a('Google Analytics API Hatası:', 'Google Analytics API Error:')) ?></strong> <?= e($data['api_error']) ?>
+            <strong><?= e(__a('Google Analytics API hatası:', 'Google Analytics API error:')) ?></strong> <?= e($data['api_error']) ?>
         </div>
     <?php endif; ?>
 
@@ -580,9 +529,6 @@ require __DIR__ . '/includes/header.php';
         <div class="kpi-card">
             <div class="kpi-card-header">
                 <span class="kpi-card-title"><?= e(__a('stats_kpi_active_users', 'Aktif Kullanıcı')) ?></span>
-                <div class="kpi-card-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </div>
             </div>
             <div class="kpi-card-val"><?= number_format($data['active_users'], 0, ',', '.') ?></div>
             <div class="kpi-card-footer">
@@ -594,13 +540,9 @@ require __DIR__ . '/includes/header.php';
         <div class="kpi-card">
             <div class="kpi-card-header">
                 <span class="kpi-card-title"><?= e(__a('stats_kpi_avg_duration', 'Ort. Etkileşim Süresi')) ?></span>
-                <div class="kpi-card-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </div>
             </div>
             <div class="kpi-card-val"><?= e($data['avg_duration_fmt']) ?></div>
             <div class="kpi-card-footer">
-                <span style="color:var(--success-text); font-weight:600;"><?= e(__a('Yüksek İlgi & Derinlik', 'High Depth & Engagement')) ?></span>
                 <span><?= e(__a('Fotoğraf okuma süresi', 'Photo reading time')) ?></span>
             </div>
         </div>
@@ -608,14 +550,11 @@ require __DIR__ . '/includes/header.php';
         <!-- 3. Sayfa & Fotoğraf Görüntüleme (screenPageViews) -->
         <div class="kpi-card">
             <div class="kpi-card-header">
-                <span class="kpi-card-title"><?= e(__a('Görüntüleme Sayısı', 'Page Views')) ?></span>
-                <div class="kpi-card-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                </div>
+                <span class="kpi-card-title"><?= e(__a('Görüntüleme sayısı', 'Page views')) ?></span>
             </div>
             <div class="kpi-card-val"><?= number_format($data['pageviews'], 0, ',', '.') ?></div>
             <div class="kpi-card-footer">
-                <span><?= e(__a('Portfolyo & Hikayeler', 'Portfolio & Stories')) ?></span>
+                <span><?= e(__a('Portfolyo & hikayeler', 'Portfolio & stories')) ?></span>
                 <span><?= e(__a('Kullanıcı başına', 'Per user')) ?> ~<?= round($data['pageviews'] / max(1, $data['active_users']), 1) ?> <?= e(__a('sayfa', 'pages')) ?></span>
             </div>
         </div>
@@ -623,14 +562,11 @@ require __DIR__ . '/includes/header.php';
         <!-- 4. Toplam Oturum (sessions) -->
         <div class="kpi-card">
             <div class="kpi-card-header">
-                <span class="kpi-card-title"><?= e(__a('Toplam Oturum', 'Total Sessions')) ?></span>
-                <div class="kpi-card-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-                </div>
+                <span class="kpi-card-title"><?= e(__a('Toplam oturum', 'Total sessions')) ?></span>
             </div>
             <div class="kpi-card-val"><?= number_format($data['sessions'], 0, ',', '.') ?></div>
             <div class="kpi-card-footer">
-                <span><?= e(__a('Hemen Çıkma', 'Bounce Rate')) ?>: <strong>%<?= $data['bounce_rate'] ?></strong></span>
+                <span><?= e(__a('Hemen çıkma', 'Bounce rate')) ?>: <strong>%<?= $data['bounce_rate'] ?></strong></span>
                 <span><?= e(__a('Tekil ziyaretler', 'Unique visits')) ?></span>
             </div>
         </div>
@@ -641,54 +577,45 @@ require __DIR__ . '/includes/header.php';
         <!-- Masaüstü (Editoryal / Küratör) -->
         <div class="kpi-card">
             <div class="kpi-card-header">
-                <span class="kpi-card-title"><?= e(__a('Masaüstü (Editoryal / Jüri)', 'Desktop (Editorial / Jury)')) ?></span>
-                <div class="kpi-card-icon" style="background:rgba(245, 158, 11, 0.14); color:var(--warning-text);">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-                </div>
+                <span class="kpi-card-title"><?= e(__a('Masaüstü (editoryal / jüri)', 'Desktop (editorial / jury)')) ?></span>
             </div>
             <div style="display:flex; align-items:baseline; gap:8px;">
                 <span class="kpi-card-val" style="font-size:26px;">%<?= $data['devices']['desktop']['pct'] ?? 0 ?></span>
                 <span style="font-size:12px; color:var(--text-sub); font-family:var(--font-mono);">(<?= number_format($data['devices']['desktop']['users'] ?? 0) ?> <?= e(__a('Ziyaretçi', 'Visitors')) ?>)</span>
             </div>
             <div class="kpi-card-footer" style="margin-top:4px;">
-                <span style="color:var(--success-text); font-weight:600;"><?= e(__a('Ort.', 'Avg.')) ?> <?= e($data['devices']['desktop']['duration_fmt'] ?? '—') ?></span>
-                <span title="<?= e(__a('Küratör, jüri ve editörler büyük ekranlardan inceler', 'Curators, jury, and editors review on large displays')) ?>"><?= e(__a('Büyük Ekran İncelemesi', 'Large Display Review')) ?></span>
+                <span><?= e(__a('Ort.', 'Avg.')) ?> <?= e($data['devices']['desktop']['duration_fmt'] ?? '—') ?></span>
+                <span title="<?= e(__a('Küratör, jüri ve editörler büyük ekranlardan inceler', 'Curators, jury, and editors review on large displays')) ?>"><?= e(__a('Büyük ekran incelemesi', 'Large display review')) ?></span>
             </div>
         </div>
 
         <!-- Mobil (Sosyal Medya / Hızlı Keşif) -->
         <div class="kpi-card">
             <div class="kpi-card-header">
-                <span class="kpi-card-title"><?= e(__a('Mobil (Sosyal Medya Keşfi)', 'Mobile (Social Discovery)')) ?></span>
-                <div class="kpi-card-icon" style="background:rgba(56, 189, 248, 0.12); color:#38bdf8;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
-                </div>
+                <span class="kpi-card-title"><?= e(__a('Mobil (sosyal medya keşfi)', 'Mobile (social discovery)')) ?></span>
             </div>
             <div style="display:flex; align-items:baseline; gap:8px;">
                 <span class="kpi-card-val" style="font-size:26px;">%<?= $data['devices']['mobile']['pct'] ?? 0 ?></span>
                 <span style="font-size:12px; color:var(--text-sub); font-family:var(--font-mono);">(<?= number_format($data['devices']['mobile']['users'] ?? 0) ?> <?= e(__a('Ziyaretçi', 'Visitors')) ?>)</span>
             </div>
             <div class="kpi-card-footer" style="margin-top:4px;">
-                <span style="color:#38bdf8; font-weight:600;"><?= e(__a('Ort.', 'Avg.')) ?> <?= e($data['devices']['mobile']['duration_fmt'] ?? '—') ?></span>
-                <span><?= e(__a('Instagram & X Girişleri', 'Instagram & X Entrances')) ?></span>
+                <span><?= e(__a('Ort.', 'Avg.')) ?> <?= e($data['devices']['mobile']['duration_fmt'] ?? '—') ?></span>
+                <span><?= e(__a('Instagram & X girişleri', 'Instagram & X entrances')) ?></span>
             </div>
         </div>
 
         <!-- Görsel Odaklanma & Hikaye Tamamlama -->
         <div class="kpi-card">
             <div class="kpi-card-header">
-                <span class="kpi-card-title"><?= e(__a('Hikaye & Kare Etkileşimi', 'Story & Frame Engagement')) ?></span>
-                <div class="kpi-card-icon" style="background:rgba(16, 185, 129, 0.12); color:var(--success-text);">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
-                </div>
+                <span class="kpi-card-title"><?= e(__a('Hikaye & kare etkileşimi', 'Story & frame engagement')) ?></span>
             </div>
             <div style="display:flex; align-items:baseline; gap:8px;">
                 <span class="kpi-card-val" style="font-size:26px;"><?php $ev_by = array_column($data['events'] ?? [], 'count', 'event'); // olayları adıyla eşle (ilk satır page_view olabilir) ?><?= number_format((int)($ev_by['photo_zoom'] ?? 0)) ?></span>
-                <span style="font-size:12px; color:var(--text-sub);"><?= e(__a('Kare Büyütme', 'Frame Zoom-In')) ?></span>
+                <span style="font-size:12px; color:var(--text-sub);"><?= e(__a('Kare büyütme', 'Frame zoom-in')) ?></span>
             </div>
             <div class="kpi-card-footer" style="margin-top:4px;">
-                <span style="color:var(--success-text); font-weight:600;"><?= number_format((int)($ev_by['story_complete'] ?? 0)) ?> <?= e(__a('Hikaye Tamamlama', 'Story Completion')) ?></span>
-                <span><?= e(__a('%80+ Okunan Seriler', '80%+ Read Series')) ?></span>
+                <span><?= number_format((int)($ev_by['story_complete'] ?? 0)) ?> <?= e(__a('Hikaye tamamlama', 'Story completion')) ?></span>
+                <span><?= e(__a('%80+ okunan seriler', '80%+ read series')) ?></span>
             </div>
         </div>
     </div>
@@ -698,9 +625,9 @@ require __DIR__ . '/includes/header.php';
         <div class="stats-panel-header">
             <span class="stats-panel-title">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-                <span><?= e(__a('Ziyaretçi Akışı & Günlük Etkileşim Trendi', 'Visitor Traffic & Daily Engagement Trend')) ?></span>
+                <span><?= e(__a('Ziyaretçi akışı & günlük etkileşim trendi', 'Visitor traffic & daily engagement trend')) ?></span>
             </span>
-            <span style="font-size:12px; color:var(--text-sub);"><?= e(['7d' => __a('Son 7 Gün', 'Last 7 Days'), '90d' => __a('Son 90 Gün', 'Last 90 Days'), '365d' => __a('Son 1 Yıl', 'Last Year')][$range] ?? __a('Son 30 Gün', 'Last 30 Days')) ?></span>
+            <span style="font-size:12px; color:var(--text-sub);"><?= e(['7d' => __a('Son 7 gün', 'Last 7 days'), '90d' => __a('Son 90 gün', 'Last 90 days'), '365d' => __a('Son 1 yıl', 'Last year')][$range] ?? __a('Son 30 gün', 'Last 30 days')) ?></span>
         </div>
         <div class="stats-panel-body" style="height: 240px; position:relative;">
             <canvas id="trendChart"></canvas>
@@ -715,7 +642,7 @@ require __DIR__ . '/includes/header.php';
             <div class="stats-panel-header">
                 <span class="stats-panel-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
-                    <span><?= e(__a('Edinim: Trafik Kaynağı & Mecra', 'Acquisition: Traffic Source & Medium')) ?></span>
+                    <span><?= e(__a('Edinim: Trafik kaynağı & mecra', 'Acquisition: Traffic source & medium')) ?></span>
                 </span>
                 <span style="font-size:12px; color:var(--text-sub);">sessionSource / sessionMedium</span>
             </div>
@@ -748,7 +675,7 @@ require __DIR__ . '/includes/header.php';
             <div class="stats-panel-header">
                 <span class="stats-panel-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-                    <span><?= e(__a('Dönüşüm & Aksiyonlar (Events)', 'Conversions & Actions (Events)')) ?></span>
+                    <span><?= e(__a('Dönüşüm & aksiyonlar (events)', 'Conversions & actions (events)')) ?></span>
                 </span>
                 <span style="font-size:12px; color:var(--text-sub);">conversions / eventName</span>
             </div>
@@ -767,7 +694,7 @@ require __DIR__ . '/includes/header.php';
             <div class="stats-panel-header">
                 <span class="stats-panel-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    <span><?= e(__a('En Çok Gezilen Portfolyolar (İlk 10)', 'Most Viewed Portfolios (Top 10)')) ?></span>
+                    <span><?= e(__a('En çok gezilen portfolyolar (ilk 10)', 'Most viewed portfolios (top 10)')) ?></span>
                 </span>
                 <span style="font-size:12px; color:var(--text-sub);">screenPageViews</span>
             </div>
@@ -794,7 +721,7 @@ require __DIR__ . '/includes/header.php';
                                     <div style="font-weight:600; color:var(--text-main);"><?= e($p['title']) ?></div>
                                     <div style="font-size:12px; color:var(--text-muted); font-family:var(--font-mono);"><?= e($p['path']) ?></div>
                                 </td>
-                                <td style="text-align:right; font-weight:700; font-family:var(--font-mono);"><?= number_format($p['views'], 0, ',', '.') ?></td>
+                                <td style="text-align:right; font-family:var(--font-mono); font-variant-numeric:tabular-nums;"><?= number_format($p['views'], 0, ',', '.') ?></td>
                                 <td style="text-align:right; font-family:var(--font-mono); color:var(--text-sub);"><?= number_format($p['users'], 0, ',', '.') ?></td>
                                 <td style="text-align:right;">
                                     <div class="stats-progress-wrap" style="width:100%;">
@@ -813,11 +740,11 @@ require __DIR__ . '/includes/header.php';
             <div class="stats-panel-header">
                 <span class="stats-panel-title">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
-                    <span><?= e(__a('Coğrafi Analiz (Ülke & Şehir)', 'Geographic Analysis (Country & City)')) ?></span>
+                    <span><?= e(__a('Coğrafi analiz (ülke & şehir)', 'Geographic analysis (country & city)')) ?></span>
                 </span>
                 <div class="geo-tab-btns">
-                    <button type="button" class="geo-tab-btn active" id="btnTabGeoList" onclick="switchGeoTab('list')"><?= e(__a('Sıralı Liste', 'Ranked List')) ?></button>
-                    <button type="button" class="geo-tab-btn" id="btnTabGeoMap" onclick="switchGeoTab('map')"><?= e(__a('Dünya Haritası', 'World Map')) ?></button>
+                    <button type="button" class="geo-tab-btn active" id="btnTabGeoList" onclick="switchGeoTab('list')"><?= e(__a('Sıralı liste', 'Ranked list')) ?></button>
+                    <button type="button" class="geo-tab-btn" id="btnTabGeoMap" onclick="switchGeoTab('map')"><?= e(__a('Dünya haritası', 'World map')) ?></button>
                 </div>
             </div>
             <div class="stats-panel-body" style="padding:0;">
@@ -847,7 +774,7 @@ require __DIR__ . '/includes/header.php';
                                             </div>
                                         </div>
                                     </td>
-                                    <td style="text-align:right; font-weight:700; font-family:var(--font-mono);">
+                                    <td style="text-align:right; font-family:var(--font-mono); font-variant-numeric:tabular-nums;">
                                         <?= number_format($g['users'], 0, ',', '.') ?>
                                     </td>
                                     <td style="text-align:right;">
@@ -884,7 +811,7 @@ require __DIR__ . '/includes/header.php';
             <div class="modal-header">
                 <span class="modal-title">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                    <span><?= e(__a('Google Analytics 4 API Yapılandırması', 'Google Analytics 4 API Configuration')) ?></span>
+                    <span><?= e(__a('Google Analytics 4 API yapılandırması', 'Google Analytics 4 API configuration')) ?></span>
                 </span>
                 <button type="button" class="btn-close" onclick="closeConfigModal()" style="background:none; border:none; color:var(--text-sub); font-size:18px; cursor:pointer;">&times;</button>
             </div>
@@ -893,18 +820,18 @@ require __DIR__ . '/includes/header.php';
                 <!-- GA4 Property ID -->
                 <div>
                     <label class="form-label" style="display:block; font-weight:600; margin-bottom:6px; font-size:13px;">
-                        <?= e(__a('GA4 Property (Mülk) ID', 'GA4 Property ID')) ?> <span style="color:var(--danger); font-weight:700;">*</span>
+                        <?= e(__a('GA4 property (mülk) ID', 'GA4 property ID')) ?> <span style="color:var(--danger);">*</span>
                     </label>
                     <input type="text" name="property_id" id="inputPropertyId" class="form-control" value="<?= e(get_ga_property_id()) ?>" placeholder="<?= e(__a('Örn: 123456789', 'e.g. 123456789')) ?>" required style="width:100%; font-family:var(--font-mono);">
                     <div style="font-size:12px; color:var(--text-sub); margin-top:4px;">
-                        <?= e(__a('Google Analytics panelinizdeki Mülk Kimliğidir (Örn: <code>123456789</code>).', 'The Property ID from your Google Analytics dashboard (e.g. <code>123456789</code>).')) ?>
+                        <?= e(__a('Google Analytics panelinizdeki mülk kimliğidir (örn: <code>123456789</code>).', 'The Property ID from your Google Analytics dashboard (e.g. <code>123456789</code>).')) ?>
                     </div>
                 </div>
 
                 <!-- Google Service Account JSON -->
                 <div>
                     <label class="form-label" style="display:block; font-weight:600; margin-bottom:6px; font-size:13px;">
-                        <?= e(__a('Google Cloud Service Account JSON Anahtarı', 'Google Cloud Service Account JSON Key')) ?>
+                        <?= e(__a('Google Cloud Service Account JSON anahtarı', 'Google Cloud Service Account JSON key')) ?>
                     </label>
                     <textarea name="service_account_json" id="inputSaJson" class="form-control" rows="6" placeholder='{"type": "service_account", "project_id": "...", "private_key": "...", ...}' style="width:100%; font-family:var(--font-mono); font-size:12px;"></textarea>
                     
@@ -919,7 +846,7 @@ require __DIR__ . '/includes/header.php';
 
                 <!-- Adım Adım Entegrasyon Rehberi -->
                 <div style="background:var(--bg-body); padding:14px; border-radius:6px; border:1px solid var(--border-color); font-size:12px; line-height:1.5;">
-                    <strong style="color:var(--text-main); display:block; margin-bottom:6px;"><?= e(__a('Canlı Veriyi Aktif Etme Adımları:', 'Steps to Enable Live Data:')) ?></strong>
+                    <strong style="color:var(--text-main); display:block; margin-bottom:6px;"><?= e(__a('Canlı veriyi aktif etme adımları:', 'Steps to enable live data:')) ?></strong>
                     <ol style="margin:0; padding-left:18px; color:var(--text-sub);">
                         <li><?= e(__a('Google Cloud Console\'a gidin ve Google Analytics Data API servisini etkinleştirin.', 'Go to Google Cloud Console and enable the Google Analytics Data API service.')) ?></li>
                         <li><?= e(__a('Service Accounts sekmesinden bir hesap oluşturup JSON Anahtarını indirin.', 'Create a service account under Service Accounts and download the JSON key.')) ?></li>
@@ -931,7 +858,7 @@ require __DIR__ . '/includes/header.php';
 
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" onclick="runConnectionTest()" id="btnTestConn">
-                    <?= e(__a('Bağlantıyı Test Et', 'Test Connection')) ?>
+                    <?= e(__a('Bağlantıyı test et', 'Test connection')) ?>
                 </button>
                 <button type="submit" class="btn btn-primary">
                     <?= e(__a('Kaydet', 'Save')) ?>
@@ -957,6 +884,14 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 // ── 1. Ziyaretçi Akışı & Trend Grafiği (Line Chart) ──
+// Grafik renkleri panelin değişkenlerinden: tek vurgu, gerisi nötr
+var CV = (function () {
+    var cs = getComputedStyle(document.documentElement);
+    function v(n, f) { return (cs.getPropertyValue(n) || '').trim() || f; }
+    return { accent: v('--accent-blue', '#2563eb'), sub: v('--text-sub', '#475467'), muted: v('--text-muted', '#667085'), light: v('--text-light', '#98a2b3'), grid: v('--border-subtle', 'rgba(0,0,0,.06)'), surface: v('--bg-surface', '#fff'), font: getComputedStyle(document.body).fontFamily };
+})();
+function cvAlpha(c, a) { var m = /^#([0-9a-f]{6})$/i.exec(c); if (!m) return c; var n = parseInt(m[1], 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; }
+
 function initTrendChart() {
     var ctx = document.getElementById('trendChart');
     if (!ctx) return;
@@ -971,29 +906,29 @@ function initTrendChart() {
             labels: labels,
             datasets: [
                 {
-                    label: <?= json_encode(__a('Aktif Kullanıcılar', 'Active Users')) ?>,
+                    label: <?= json_encode(__a('Aktif kullanıcılar', 'Active users')) ?>,
                     data: users,
-                    borderColor: '#f59e0b',
-                    backgroundColor: 'rgba(245, 158, 11, 0.1)',
+                    borderColor: CV.accent,
+                    backgroundColor: cvAlpha(CV.accent, 0.08),
                     tension: 0.35,
                     fill: true,
-                    borderWidth: 2.5,
-                    pointRadius: 3,
-                    pointHoverRadius: 6,
-                    pointBackgroundColor: '#f59e0b'
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    pointBackgroundColor: CV.accent
                 },
                 {
-                    label: <?= json_encode(__a('Sayfa Görüntülemeleri', 'Page Views')) ?>,
+                    label: <?= json_encode(__a('Sayfa görüntülemeleri', 'Page views')) ?>,
                     data: pageviews,
-                    borderColor: '#38bdf8',
-                    backgroundColor: 'rgba(56, 189, 248, 0.05)',
+                    borderColor: CV.light,
+                    backgroundColor: 'transparent',
                     tension: 0.35,
-                    fill: true,
-                    borderWidth: 1.8,
+                    fill: false,
+                    borderWidth: 1.5,
                     borderDash: [4, 4],
-                    pointRadius: 2,
-                    pointHoverRadius: 5,
-                    pointBackgroundColor: '#38bdf8'
+                    pointRadius: 0,
+                    pointHoverRadius: 4,
+                    pointBackgroundColor: CV.light
                 }
             ]
         },
@@ -1008,8 +943,8 @@ function initTrendChart() {
                 legend: {
                     position: 'top',
                     labels: {
-                        color: '#94a3b8',
-                        font: { size: 11, family: "'Space Grotesk', sans-serif" },
+                        color: CV.muted,
+                        font: { size: 12, family: CV.font },
                         boxWidth: 12
                     }
                 },
@@ -1024,12 +959,12 @@ function initTrendChart() {
             },
             scales: {
                 x: {
-                    grid: { color: 'rgba(255, 255, 255, 0.04)' },
-                    ticks: { color: '#64748b', font: { size: 10 } }
+                    grid: { color: CV.grid },
+                    ticks: { color: CV.muted, font: { size: 11, family: CV.font } }
                 },
                 y: {
-                    grid: { color: 'rgba(255, 255, 255, 0.04)' },
-                    ticks: { color: '#64748b', font: { size: 10 } }
+                    grid: { color: CV.grid },
+                    ticks: { color: CV.muted, font: { size: 11, family: CV.font } }
                 }
             }
         }
@@ -1043,7 +978,7 @@ function initSourcePieChart() {
 
     var labels = sourcesData.map(function(s) { return s.label; });
     var data = sourcesData.map(function(s) { return s.sessions; });
-    var colors = ['#f59e0b', '#38bdf8', '#a855f7', '#ec4899', '#10b981', '#64748b', '#94a3b8'];
+    var colors = [CV.accent, CV.sub, CV.muted, CV.light, cvAlpha(CV.light, 0.6), cvAlpha(CV.light, 0.4), cvAlpha(CV.light, 0.25)];
 
     new Chart(ctx, {
         type: 'doughnut',
@@ -1052,7 +987,7 @@ function initSourcePieChart() {
             datasets: [{
                 data: data,
                 backgroundColor: colors.slice(0, data.length),
-                borderColor: '#1e293b',
+                borderColor: CV.surface,
                 borderWidth: 2,
                 hoverOffset: 4
             }]
@@ -1093,11 +1028,11 @@ function initEventsBarChart() {
         data: {
             labels: labels,
             datasets: [{
-                label: <?= json_encode(__a('Aksiyon Adedi', 'Action Count')) ?>,
+                label: <?= json_encode(__a('Aksiyon adedi', 'Action count')) ?>,
                 data: data,
-                backgroundColor: 'rgba(245, 158, 11, 0.75)',
-                hoverBackgroundColor: '#f59e0b',
-                borderRadius: 6
+                backgroundColor: cvAlpha(CV.accent, 0.8),
+                hoverBackgroundColor: CV.accent,
+                borderRadius: 4
             }]
         },
         options: {
@@ -1116,12 +1051,12 @@ function initEventsBarChart() {
             },
             scales: {
                 x: {
-                    grid: { color: 'rgba(255, 255, 255, 0.04)' },
-                    ticks: { color: '#64748b', font: { size: 10 } }
+                    grid: { color: CV.grid },
+                    ticks: { color: CV.muted, font: { size: 11, family: CV.font } }
                 },
                 y: {
                     grid: { display: false },
-                    ticks: { color: '#cbd5e1', font: { size: 11 } }
+                    ticks: { color: CV.sub, font: { size: 12, family: CV.font } }
                 }
             }
         }
@@ -1174,7 +1109,7 @@ function initOrUpdateGeoMap() {
     geoData.forEach(function(g) {
         if (g.lat && g.lng) {
             var size = Math.min(Math.max(Math.round(Math.sqrt(g.users) * 5) + 16, 20), 40);
-            var pinHtml = '<div style="background:#f59e0b; color:#000; font-weight:800; border-radius:50%; width:' + size + 'px; height:' + size + 'px; display:flex; align-items:center; justify-content:center; font-size:12px; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.4);">' + g.users + '</div>';
+            var pinHtml = '<div style="background:var(--accent-blue); color:#fff; font-weight:600; border-radius:50%; width:' + size + 'px; height:' + size + 'px; display:flex; align-items:center; justify-content:center; font-size:12px; border:2px solid #fff; box-shadow:0 2px 6px rgba(0,0,0,0.4);">' + g.users + '</div>';
 
             var icon = L.divIcon({
                 html: pinHtml,
@@ -1185,9 +1120,9 @@ function initOrUpdateGeoMap() {
 
             var marker = L.marker([g.lat, g.lng], { icon: icon }).addTo(leafletGeoMap);
             marker.bindPopup(
-                '<div style="font-family:\'Space Grotesk\', sans-serif; font-size:12px;">' +
-                    '<h4 style="margin:0 0 4px 0; font-size:13px; font-weight:700;">' + g.flag + ' ' + g.city + ', ' + g.country + '</h4>' +
-                    '<div style="color:var(--warning-text); font-weight:700;">' + g.users + <?= json_encode(__a(' Aktif Ziyaretçi', ' Active Visitors')) ?> + '</div>' +
+                '<div style="font-size:12px;">' +
+                    '<h4 style="margin:0 0 4px 0; font-size:13px; font-weight:600;">' + g.city + ', ' + g.country + '</h4>' +
+                    '<div style="font-family:var(--font-mono); color:var(--text-muted);">' + g.users + <?= json_encode(__a(' Aktif ziyaretçi', ' Active visitors')) ?> + '</div>' +
                 '</div>'
             );
             bounds.push([g.lat, g.lng]);
@@ -1220,7 +1155,7 @@ function runConnectionTest() {
     var box = document.getElementById('testResultBox');
 
     if (!propId) {
-        alert(<?= json_encode(__a('Lütfen GA4 Property ID giriniz.', 'Please enter the GA4 Property ID.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
+        alert(<?= json_encode(__a('Lütfen GA4 property ID giriniz.', 'Please enter the GA4 Property ID.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>);
         return;
     }
     if (!saJson) {
@@ -1241,28 +1176,28 @@ function runConnectionTest() {
     fetch('stats.php', { method: 'POST', body: fd })
         .then(function(res) { return res.json(); })
         .then(function(res) {
-            btn.innerText = <?= json_encode(__a('Bağlantıyı Test Et', 'Test Connection'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+            btn.innerText = <?= json_encode(__a('Bağlantıyı test et', 'Test connection'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
             btn.disabled = false;
             box.style.display = 'block';
 
             if (res.success) {
-                box.style.background = 'rgba(16, 185, 129, 0.15)';
-                box.style.color = '#10b981';
-                box.style.border = '1px solid rgba(16, 185, 129, 0.3)';
-                box.innerHTML = '<strong>' + <?= json_encode(__a('Başarılı!', 'Success!'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</strong> ' + <?= json_encode(__a('Google Analytics 4 API bağlantısı doğrulandı.', 'Google Analytics 4 API connection verified.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ' (' + res.message + ')';
+                box.style.background = 'var(--success-soft)';
+                box.style.color = 'var(--success-text)';
+                box.style.border = '1px solid var(--success-border)';
+                box.innerHTML = '<strong>' + <?= json_encode(__a('Bağlantı kuruldu', 'Connected'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + '</strong> ' + <?= json_encode(__a('Google Analytics 4 API bağlantısı doğrulandı.', 'Google Analytics 4 API connection verified.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ' (' + res.message + ')';
             } else {
-                box.style.background = 'rgba(239, 68, 68, 0.15)';
-                box.style.color = '#ef4444';
-                box.style.border = '1px solid rgba(239, 68, 68, 0.3)';
-                box.innerHTML = '<strong>Hata:</strong> ' + res.message;
+                box.style.background = 'var(--danger-soft)';
+                box.style.color = 'var(--danger-text)';
+                box.style.border = '1px solid var(--danger-border)';
+                box.innerHTML = '<strong>' + <?= json_encode(__a('Hata', 'Error'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?> + ':</strong> ' + res.message;
             }
         })
         .catch(function(err) {
-            btn.innerText = <?= json_encode(__a('Bağlantıyı Test Et', 'Test Connection'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
+            btn.innerText = <?= json_encode(__a('Bağlantıyı test et', 'Test connection'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
             btn.disabled = false;
             box.style.display = 'block';
-            box.style.background = 'rgba(239, 68, 68, 0.15)';
-            box.style.color = '#ef4444';
+            box.style.background = 'var(--danger-soft)';
+            box.style.color = 'var(--danger-text)';
             box.innerHTML = <?= json_encode(__a('Sunucuyla bağlantı hatası oluştu.', 'A server connection error occurred.'), JSON_UNESCAPED_UNICODE | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;
         });
 }

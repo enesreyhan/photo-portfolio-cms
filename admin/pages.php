@@ -444,13 +444,15 @@ foreach ($items_by_type as $type => $list) {
     }
 }
 // Ana sayfa: ağacın en üstünde; seçki homepage.php'de, görünüm Temalar › Ana Sayfa'da düzenlenir
-$nodes['static-home'] = ['kind' => 'static', 'menuId' => 0, 'active' => true, 'label' => __a('Ana Sayfa', 'Homepage'), 'preview' => url($lang . '/'), 'edit' => 'homepage.php', 'design' => 'home'];
+$nodes['static-home'] = ['kind' => 'static', 'menuId' => 0, 'active' => true, 'label' => __a('Ana sayfa', 'Homepage'), 'preview' => url($lang . '/'), 'edit' => 'homepage.php', 'design' => 'home'];
 $first_key = $tree_menu[0] ?? ($tree_off[0] ?? '');
 
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/image_modal.php';
 
 /** Bir ağaç satırı */
+const PG_LOCK_ICON = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
 function pages_row(string $key, array $nodes, bool $sortable): string {
     $n = $nodes[$key];
     $icon = [
@@ -464,7 +466,7 @@ function pages_row(string $key, array $nodes, bool $sortable): string {
     if ($n['kind'] === 'item' && $n['status'] !== 'published') {
         $badge = '<span class="pg-badge pg-badge-' . e($n['status']) . '">' . e($n['status'] === 'draft' ? __a('Taslak', 'Draft') : __a('Gizli bağlantı', 'Unlisted')) . '</span>';
     }
-    if ($n['kind'] === 'item' && !empty($n['locked'])) $badge .= '<span class="pg-badge" title="' . e(__a('Parolalı', 'Password protected')) . '">🔒</span>';
+    if ($n['kind'] === 'item' && !empty($n['locked'])) $badge .= '<span class="pg-badge" title="' . e(__a('Parolalı', 'Password protected')) . '">' . PG_LOCK_ICON . '</span>';
     if (!empty($n['missing'])) {
         foreach ($n['missing'] as $mc) $badge .= '<span class="pg-badge pg-badge-lang" title="' . e(sprintf(__a('%s çevirisi eksik', '%s translation missing'), strtoupper($mc))) . '">' . e(strtoupper($mc)) . '</span>';
     }
@@ -491,9 +493,9 @@ function pages_table_rows(array $keys, array $nodes, string $parent = ''): strin
     foreach ($keys as $key) {
         $n = $nodes[$key] ?? null;
         if (!$n || in_array($n['kind'], ['link', 'separator'], true)) continue;
-        if ($n['kind'] === 'category')   [$type, $tcls] = [__a('Liste sayfası', 'List page'), 'badge-info'];
+        if ($n['kind'] === 'category')   [$type, $tcls] = [__a('Liste sayfası', 'List page'), 'badge-neutral'];
         elseif ($n['kind'] === 'static') [$type, $tcls] = [__a('Sabit sayfa', 'Fixed page'), 'badge-neutral'];
-        elseif (!empty($n['standalone'])) [$type, $tcls] = [__a('Bağımsız sayfa', 'Standalone page'), 'badge-violet'];
+        elseif (!empty($n['standalone'])) [$type, $tcls] = [__a('Bağımsız sayfa', 'Standalone page'), 'badge-neutral'];
         elseif ($parent !== '')          [$type, $tcls] = [$parent, 'badge-neutral'];
         else                             [$type, $tcls] = [__a('Listeye bağlı değil', 'Not in a list'), 'badge-warning'];
         $status = $n['status'] ?? 'published';
@@ -504,14 +506,14 @@ function pages_table_rows(array $keys, array $nodes, string $parent = ''): strin
         ][$status] ?? [$status, 'badge-neutral'];
         $in_menu = !empty($n['menuId']) && !empty($n['active']);
         $menu_cell = ($key === 'static-home' || $parent !== '') ? '<span class="pg-t-muted">—</span>'
-            : ($in_menu ? '<span class="badge badge-success">' . e(__a('Menüde', 'In menu')) . '</span>' : '<span class="badge badge-neutral">' . e(__a('Menüde değil', 'Not in menu')) . '</span>');
+            : ($in_menu ? '<span class="badge badge-success">' . e(__a('Menüde', 'In menu')) . '</span>' : '<span class="pg-t-muted">' . e(__a('Menüde değil', 'Not in menu')) . '</span>');
         $path = preg_replace('#^https?://[^/]+#', '', (string)($n['preview'] ?? ''));
         $thumb = !empty($n['cover'])
             ? '<img src="' . e($n['cover']) . '" width="56" height="38" loading="lazy" decoding="async" alt="">'
             : '<span aria-hidden="true">' . ($n['kind'] === 'category' ? '▤' : '¶') . '</span>';
         $chips = '';
         foreach ($n['missing'] ?? [] as $mc) $chips .= '<span class="badge badge-warning pg-t-chip" title="' . e(sprintf(__a('%s çevirisi eksik', '%s translation missing'), strtoupper($mc))) . '">' . e(strtoupper($mc)) . '</span>';
-        if (!empty($n['locked'])) $chips .= '<span class="badge badge-neutral pg-t-chip" title="' . e(__a('Parolalı', 'Password protected')) . '">🔒</span>';
+        if (!empty($n['locked'])) $chips .= '<span class="badge badge-neutral pg-t-chip" title="' . e(__a('Parolalı', 'Password protected')) . '">' . PG_LOCK_ICON . '</span>';
 
         $html .= '<tr data-key="' . e($key) . '"' . ($parent !== '' ? ' class="is-child"' : '') . '>';
         $html .= '<td class="pg-t-thumb"><span class="pg-t-cover">' . $thumb . '</span></td>';
@@ -549,13 +551,12 @@ function pages_table_rows(array $keys, array $nodes, string $parent = ''): strin
 .admin-table tr.is-child:hover td { background:var(--bg-hover); }
 /* ── Sayfalar ekranı ── */
 .pg-langs { display:flex; gap:4px; flex-wrap:wrap; margin:0 0 14px; padding:3px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-canvas-subtle, transparent); }
-.pg-lang { position:relative; flex:1 1 auto; padding:6px 10px; border:0; border-radius:6px; background:transparent; color:var(--text-sub); font:600 12px/1.2 var(--font-mono, monospace); cursor:pointer; }
+.pg-lang { position:relative; flex:1 1 auto; padding:6px 10px; border:0; border-radius:6px; background:transparent; color:var(--text-sub); font:500 12px/1.2 var(--font-mono, monospace); cursor:pointer; }
 .pg-lang.is-on { background:var(--bg-surface); color:var(--text-main); box-shadow:0 1px 3px rgba(15,23,42,.12); }
-.pg-lang:focus-visible { outline:2px solid #2563eb; outline-offset:1px; }
-.pg-lang-dot { position:absolute; top:5px; right:6px; width:6px; height:6px; border-radius:50%; background:#f59e0b; }
+.pg-lang:focus-visible { outline:2px solid var(--focus-ring); outline-offset:1px; }
+.pg-lang-dot { position:absolute; top:5px; right:6px; width:6px; height:6px; border-radius:50%; background:var(--warning); }
 .pg-lpane[hidden] { display:none !important; }
-.pg-badge-lang { font-family:var(--font-mono, monospace); background:var(--warning-soft) !important; color:var(--warning-text) !important; }
-[data-theme="dark"] .pg-badge-lang { background:rgba(245,158,11,.18) !important; color:#fcd34d !important; }
+.pg-badge-lang { font-family:var(--font-mono, monospace); font-weight:400; color:var(--warning-text) !important; }
 .pg-wrap { display:flex; height:calc(100vh - 120px); min-height:560px; border:1px solid var(--border-card); border-radius:10px; overflow:hidden; background:var(--bg-surface); }
 .pg-side { width:380px; flex-shrink:0; border-right:1px solid var(--border-card); display:flex; flex-direction:column; min-height:0; }
 .pg-side-top { padding:14px 16px; border-bottom:1px solid var(--border-card); display:flex; gap:8px; align-items:center; }
@@ -563,7 +564,7 @@ function pages_table_rows(array $keys, array $nodes, string $parent = ''): strin
 .pg-side-top .btn { flex:1; justify-content:center; }
 .pg-scroll { flex:1; overflow-y:auto; padding:6px 0 24px; }
 .pg-scroll[hidden] { display:none; }
-.pg-part { margin:16px 16px 6px; font:600 12px/1 var(--font-mono, monospace); letter-spacing:.09em; text-transform:uppercase; color:var(--text-muted); }
+.pg-part { margin:16px 16px 8px; font-size:12px; line-height:16px; font-weight:500; color:var(--text-muted); }
 .pg-tree, .pg-children { list-style:none; margin:0; padding:0; }
 .pg-tree { margin:0 10px; border:1px solid var(--border-card); border-radius:10px; overflow:hidden; }
 .pg-children { border-top:1px solid var(--border-card); background:var(--bg-surface-2, rgba(0,0,0,.02)); }
@@ -583,13 +584,13 @@ function pages_table_rows(array $keys, array $nodes, string $parent = ''): strin
 .pg-select svg { flex-shrink:0; color:var(--text-muted); }
 .pg-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .pg-kind-separator .pg-label { color:var(--text-muted); font-style:italic; }
-.pg-badge { flex-shrink:0; font-size:12px; font-weight:700; padding:1px 7px; border-radius:999px; background:var(--bg-surface-2, #eee); color:var(--text-muted); }
-.pg-badge-draft { background:rgba(245,158,11,.15); color:var(--warning-text); }
-.pg-badge-unlisted { background:rgba(37,99,235,.12); color:var(--accent-blue); }
+.pg-badge { flex-shrink:0; display:inline-flex; align-items:center; font-size:12px; line-height:16px; font-weight:500; padding:1px 6px; border-radius:6px; background:var(--bg-surface-2); color:var(--text-muted); }
+.pg-badge-draft { color:var(--warning-text); }
+.pg-badge-unlisted { color:var(--accent-blue); }
 .pg-count { flex-shrink:0; font-size:12px; color:var(--text-muted); }
 .pg-actions { display:flex; gap:4px; opacity:0; transition:opacity .12s; }
 .pg-row:hover .pg-actions, .pg-row:focus-within .pg-actions, .pg-node.is-selected > .pg-row .pg-actions { opacity:1; }
-.pg-act { all:unset; cursor:pointer; font-size:12px; font-weight:600; padding:4px 8px; border:1px solid var(--border-card); border-radius:6px; background:var(--bg-surface); color:var(--text-main); }
+.pg-act { all:unset; cursor:pointer; font-size:12px; font-weight:500; padding:4px 8px; border:1px solid var(--border-card); border-radius:6px; background:var(--bg-surface); color:var(--text-main); }
 .pg-more { font-size:14px; line-height:1; padding:3px 7px; }
 .pg-node.is-dragging { opacity:.4; }
 .pg-node.drop-before > .pg-row { box-shadow:inset 0 2px 0 var(--accent-blue, #2563eb); }
@@ -615,7 +616,7 @@ function pages_table_rows(array $keys, array $nodes, string $parent = ''): strin
 .pg-in { width:100%; box-sizing:border-box; padding:8px 10px; border:1px solid var(--border-card); border-radius:6px; background:var(--bg-surface); color:var(--text-main); font:inherit; font-size:14px; }
 textarea.pg-in { min-height:74px; resize:vertical; }
 .pg-in:focus { outline:2px solid var(--accent-blue); outline-offset:0; border-color:transparent; }
-.pg-in.is-invalid, .pg-url.is-invalid { border-color:#dc2626; }
+.pg-in.is-invalid, .pg-url.is-invalid { border-color:var(--danger); }
 .pg-two { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
 .pg-url { display:flex; align-items:center; border:1px solid var(--border-card); border-radius:6px; overflow:hidden; background:var(--bg-surface); }
 .pg-url span { padding:8px 0 8px 10px; font-size:13px; color:var(--text-muted); white-space:nowrap; font-family:var(--font-mono, monospace); }
@@ -793,8 +794,8 @@ textarea.pg-in { min-height:74px; resize:vertical; }
         'passwordSetHelp' => __a('Parola güvenli biçimde (hash) saklanır, sonradan görüntülenemez.', 'The password is stored hashed and cannot be shown again.'),
         'removePassword' => __a('Parolayı kaldır', 'Remove password'),
         'address' => __a('Adres', 'Address'), 'addressHelp' => __a('Adresi değiştirirseniz eski adres kendiliğinden yeni adrese yönlendirilir; paylaşılmış bağlantılar kırılmaz.', 'If you change the address, the old one redirects to the new one automatically, so shared links keep working.'),
-        'listAddressHelp' => __a('Liste sayfalarının adresi URL Yönetimi’nden değiştirilir; menü bağlantıları da birlikte güncellenir.', 'List page addresses are changed in URL Management, which also updates the menu links.'),
-        'urlManage' => __a('URL Yönetimi', 'URL Management'),
+        'listAddressHelp' => __a('Liste sayfalarının adresi URL yönetiminden değiştirilir; menü bağlantıları da birlikte güncellenir.', 'List page addresses are changed in URL management, which also updates the menu links.'),
+        'urlManage' => __a('URL yönetimi', 'URL management'),
         'desc' => __a('Kısa açıklama', 'Short description'), 'descHelp' => __a('Sayfada kısa açıklama olarak ve arama sonuçlarında görünür. 160 karakterin altında tutun.', 'Shown as the short description and in search results. Keep it under 160 characters.'),
         'listDescHelp' => __a('Liste sayfasının üstünde gösterilen kısa giriş yazısı.', 'A short intro shown at the top of the list page.'),
         'serp' => __a('Arama sonucu önizlemesi', 'Search result preview'), 'serpEmpty' => __a('Açıklama yok: arama motorları sitenin genel açıklamasını gösterir.', 'No description: search engines will show the site’s general description.'),
@@ -1059,7 +1060,7 @@ textarea.pg-in { min-height:74px; resize:vertical; }
                 if (n.kind === 'item') {
                     row.querySelectorAll('.pg-badge').forEach(function (b) { b.remove(); });
                     if (n.status !== 'published') row.insertAdjacentHTML('beforeend', '<span class="pg-badge pg-badge-' + n.status + '">' + esc(n.status === 'draft' ? T.draft : T.unlisted) + '</span>');
-                    if (n.locked) row.insertAdjacentHTML('beforeend', '<span class="pg-badge">🔒</span>');
+                    if (n.locked) row.insertAdjacentHTML('beforeend', '<span class="pg-badge">' + <?= json_encode(PG_LOCK_ICON) ?> + '</span>');
                 }
             }
             settings.querySelector('h2').textContent = n.label;

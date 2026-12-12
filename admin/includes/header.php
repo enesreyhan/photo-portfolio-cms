@@ -414,11 +414,11 @@ if (document.documentElement.classList.contains('sidebar-collapsed')) {
             ];
         } elseif (in_array($current_script, ['media.php', 'convert-images.php'], true)) {
             $subnav = [
-                'media.php'          => __a('Medya Kütüphanesi', 'Media Library'),
-                'convert-images.php' => __a('Görsel Dönüştürücü (AVIF / WebP)', 'Image Converter (AVIF / WebP)'),
+                'media.php'          => __a('Medya kütüphanesi', 'Media library'),
+                'convert-images.php' => __a('Görsel dönüştürücü (AVIF / WebP)', 'Image converter (AVIF / WebP)'),
             ];
         } elseif ($current_script === 'legal.php') {
-            $subnav = ['settings.php#gizlilik' => '← ' . __a('Gizlilik & KVKK Ayarları', 'Privacy & KVKK Settings')];
+            $subnav = ['settings.php#gizlilik' => '← ' . __a('Gizlilik & KVKK ayarları', 'Privacy & KVKK settings')];
         }
         ?>
         <?php if ($subnav): ?>

@@ -867,7 +867,7 @@ dialog.lang-edit-dialog::backdrop {
                 </div>
             </div>
 
-            <p class="form-hint" style="margin:12px 0;"><?= e(__a('Bu dildeki sayfa adları ve URL uzantıları', 'Page names and URL slugs for this language are managed in')) ?> <a href="page-names.php"><?= e(__a('Ayarlar › URL Yönetimi', 'Settings › URL Management')) ?></a><?= e(__a(' ekranından yönetilir.', '.')) ?></p>
+            <p class="form-hint" style="margin:12px 0;"><?= e(__a('Bu dildeki sayfa adları ve URL uzantıları', 'Page names and URL slugs for this language are managed in')) ?> <a href="page-names.php"><?= e(__a('Ayarlar › URL yönetimi', 'Settings › URL management')) ?></a><?= e(__a(' ekranından yönetilir.', '.')) ?></p>
 
             <div style="margin:12px 0; padding:12px 16px; background:var(--bg-surface-2); border:1px solid var(--border-subtle); border-radius:8px;">
                 <div style="font-weight:500; font-size:13px; margin-bottom:8px;"><?= e(__a('Arayüz metinlerini özelleştir (isteğe bağlı)', 'Customize interface labels (optional)')) ?></div>

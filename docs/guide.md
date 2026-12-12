@@ -65,7 +65,7 @@ Each photo has its own caption and focal point, and can be made the cover. The g
 
 When you rename a work, add its previous address under **Old addresses (redirect here)**, for example `/en/old-name/`. Visitors and search engines that open the old address are sent to the new one with a permanent (301) redirect, so links and rankings are kept.
 
-Page and category names, and their addresses in every language, are edited under **Site settings › URL Management**.
+Page and category names, and their addresses in every language, are edited under **Site settings › URL management**.
 
 ## Homepage
 
@@ -95,7 +95,7 @@ Automatic translation uses Google Translate's free service, with MyMemory as a f
 
 ## Blog, About and Contact
 
-- **Blog:** turn it on under **Site settings › Pages & Features**. Posts have a title, address, excerpt, topic or place, body, cover with focal point, status (published, unlisted, draft), date and order. The look of the blog is set in the design editor.
+- **Blog:** turn it on under **Site settings › Pages & features**. Posts have a title, address, excerpt, topic or place, body, cover with focal point, status (published, unlisted, draft), date and order. The look of the blog is set in the design editor.
 - **About:** biography, portrait and a timeline of exhibitions, magazines, books, press, TV and awards, with year, link and venue for each entry.
 - **Contact:** the form saves every message to **Messages** and emails it to the contact address from **Site settings › General**. Mail is sent with PHP `mail()`, so your server must be able to send mail; on a local machine nothing is sent. Spam is filtered without a CAPTCHA: hidden trap fields, a time check, a link limit and a per-address limit (5 messages in 10 minutes, 15 a day). A map can be shown on the contact page with a Google Maps API key (**Integrations**).
 
@@ -104,7 +104,7 @@ Automatic translation uses Google Translate's free service, with MyMemory as a f
 - Drag files into the library to upload many at once. Every upload is converted to AVIF and WebP, and its EXIF data (camera, lens, aperture, shutter, ISO, date) is read.
 - Folders, search and filters (country, city, year, camera…) help with large archives. Press `/` to jump to the search box.
 - Before you delete a photo, the library shows where it is used.
-- **Site settings › Pages & Features** sets how photos are viewed on the site: full-screen viewer, its buttons (counter, slideshow, zoom, camera and EXIF info) and right-click/drag protection.
+- **Site settings › Pages & features** sets how photos are viewed on the site: full-screen viewer, its buttons (counter, slideshow, zoom, camera and EXIF info) and right-click/drag protection.
 
 ## Statistics
 
@@ -129,7 +129,7 @@ Both are under **Site settings › General**:
 
 ## Backup
 
-**Site settings › Account & Backup › Database Backup & Download** downloads the whole database (`site.db`). Photos are not in it: back up the `uploads/` folder separately (`processed_images/` can be rebuilt from the originals). To restore, put the downloaded file back in place of `site.db` on the server.
+**Site settings › Account & backup › Database backup & download** downloads the whole database (`site.db`). Photos are not in it: back up the `uploads/` folder separately (`processed_images/` can be rebuilt from the originals). To restore, put the downloaded file back in place of `site.db` on the server.
 
 The same tab changes the admin password (at least 10 characters). If you cannot log in, see [Forgot your password?](../README.md#forgot-your-password) in the README.
 
@@ -178,4 +178,4 @@ Run them from the site folder with `php scripts/<name>.php`.
 | `/rss.xml`, `/atom.xml` | Feeds of the latest works |
 | `/robots.txt` | Allows everything except `/admin/` and points to the sitemap |
 
-Pages carry Open Graph and Schema.org data. The image shown when a page is shared is set under **Site settings › Logo › Social Share Preview Image**; a work uses its own cover.
+Pages carry Open Graph and Schema.org data. The image shown when a page is shared is set under **Site settings › Logo › Social share preview image**; a work uses its own cover.
