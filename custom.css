@@ -7955,7 +7955,7 @@ html:is(.dark, .hp-surface-dark, [data-surface-theme="dark"], .full-image-page) 
     background: var(--dd-bg);
     color: var(--dd-fg);
     border: 1px solid var(--dd-line);
-    border-radius: 12px;
+    border-radius: var(--om-pop-r, 12px); /* menü kutusunun köşe ayarı */
     box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
     text-align: start;
 }
@@ -8018,7 +8018,7 @@ a.om-lang-dd-item {
     display: block;
     padding: 8px 12px;
     border: 0 !important;
-    border-radius: 8px;
+    border-radius: max(0px, calc(var(--om-pop-r, 12px) - 4px)); /* listenin köşesinden 4 px az */
     background: transparent;
     color: var(--dd-fg) !important;
     font-size: 14px;
