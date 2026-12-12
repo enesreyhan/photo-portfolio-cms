@@ -11070,7 +11070,7 @@ html.hp-page.hp-surface-paper .hp-mono-container:is(.hp-fit-contain, .hp-fit-fra
     -webkit-backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.18);
     padding: 6px 14px;
-    border-radius: 20px;
+    border-radius: var(--om-page-ctl-r, 20px); /* hamburger menünün köşe ayarı */
     pointer-events: none;
 }
 html.hp-page.hp-surface-paper .hp-frame-counter {
@@ -13249,7 +13249,7 @@ html.gallery-white:not(.hp-page) .story-nav-arrow {
     vertical-align: middle;
     line-height: 0;
 }
-.hp-autoplay-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; border-radius: 50%; }
+.hp-autoplay-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; border-radius: var(--om-page-ctl-r, 50%); }
 .hp-autoplay-toggle .hp-ic-play,
 .hp-autoplay-toggle[aria-pressed="true"] .hp-ic-pause { display: none; }
 .hp-autoplay-toggle[aria-pressed="true"] .hp-ic-play { display: inline; }

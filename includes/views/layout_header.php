@@ -742,6 +742,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
     $h_drawer_shape     = get_setting('header_drawer_shape', 'rounded'); // pill | rounded | square: ☰ düğmesi, kart ve içindeki düğmeler
     $h_drawer_radius    = ['pill' => '22px', 'rounded' => '10px', 'square' => '0px'][$h_drawer_shape] ?? '10px';
     $h_drawer_ctl_radius = ['pill' => '999px', 'rounded' => '4px', 'square' => '0px'][$h_drawer_shape] ?? '4px';
+    $h_page_ctl_radius  = ['pill' => '999px', 'rounded' => '6px', 'square' => '0px'][$h_drawer_shape] ?? '6px'; // sayfadaki küçük düğmeler (slayt sayacı)
     $h_hb_radius        = ['pill' => $h_hb_style === 'pill_label' ? '999px' : '50%', 'rounded' => '10px', 'square' => '0px'][$h_drawer_shape] ?? '10px';
     $h_drawer_bg        = get_setting('header_drawer_bg', '#fdd000');
     $h_drawer_text      = get_setting('header_drawer_text', '#0f0f0e');
@@ -973,6 +974,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             --om-nav-gap: <?= $h_nav_gap ?>px;
             --om-drawer-fs: <?= $h_drawer_fs ?>;
             --om-drawer-fs-full: <?= $h_drawer_fs_full ?>;
+            --om-page-ctl-r: <?= $h_page_ctl_radius ?>;
             --om-blur: <?= $h_blur_px ?>px;
             --om-custom-bg: <?= e($custom_rgba) ?>;
         }
