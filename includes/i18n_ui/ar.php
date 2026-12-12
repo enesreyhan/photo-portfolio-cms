@@ -3411,4 +3411,6 @@ return [
     'Settings › URL management' => 'الإعدادات › إدارة الروابط',
     'Media library' => 'مكتبة الوسائط',
     'Privacy & KVKK settings' => 'إعدادات الخصوصية و KVKK',
+    'Frosted glass in the open menu' => 'زجاج مصنفر في القائمة المفتوحة',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'تصبح القائمة شبه شفافة وتظهر الصفحة خلفها ضبابية. يأتي لونها من الألوان › خلفية القائمة المفتوحة.',
 ];

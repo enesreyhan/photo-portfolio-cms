@@ -3408,4 +3408,6 @@ return [
     'Settings › URL management' => 'Կարգաւորումներ › URL-ներու կառավարում',
     'Media library' => 'Մետիայի գրադարան',
     'Privacy & KVKK settings' => 'Գաղտնիութեան եւ KVKK կարգաւորումներ',
+    'Frosted glass in the open menu' => 'Աղօտ ապակի բացուած մենիւին մէջ',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'Մենիւն կը դառնայ կիսաթափանցիկ, իսկ ետեւի էջը՝ աղօտ։ Երանգը կու գայ Գոյներ › Բացուած մենիւի ետնանկար կարգաւորումէն։',
 ];

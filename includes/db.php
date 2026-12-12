@@ -415,6 +415,25 @@ class DB {
                     $pdo->exec(($is_sqlite ? "INSERT OR IGNORE" : "INSERT IGNORE") . " INTO `settings` (`key_name`, `key_value`) VALUES ('inner_surface_switcher_removed_v1', '1');");
                 }
             } catch (\Throwable $e) {}
+
+            // "Menü" yazısı menü düğmesi biçiminden ayrı bir anahtar oldu: eski pill_label = renkli düğme + yazı
+            try {
+                $hb_label_done = $pdo->query("SELECT `key_value` FROM `settings` WHERE `key_name` = 'hamburger_label_split_v1'")->fetchColumn();
+                if (!$hb_label_done) {
+                    $ins = $pdo->prepare(($is_sqlite ? "INSERT OR REPLACE" : "REPLACE") . " INTO `settings` (`key_name`, `key_value`) VALUES (?, '1')");
+                    foreach ($pdo->query("SELECT `key_name` FROM `settings` WHERE (`key_name` = 'header_hamburger_style' OR `key_name` LIKE 'header_hamburger_style@%') AND `key_value` = 'pill_label'")->fetchAll(PDO::FETCH_COLUMN) as $k) {
+                        $ins->execute([str_replace('header_hamburger_style', 'header_hamburger_label', $k)]);
+                    }
+                    $pdo->exec("UPDATE `settings` SET `key_value` = 'yellow_circle' WHERE (`key_name` = 'header_hamburger_style' OR `key_name` LIKE 'header_hamburger_style@%') AND `key_value` = 'pill_label'");
+                    $draft = json_decode((string)$pdo->query("SELECT `key_value` FROM `settings` WHERE `key_name` = 'design_draft'")->fetchColumn(), true);
+                    if (($draft['values']['header_hamburger_style'] ?? '') === 'pill_label') {
+                        $draft['values']['header_hamburger_style'] = 'yellow_circle';
+                        $draft['values']['header_hamburger_label'] = '1';
+                        $pdo->prepare("UPDATE `settings` SET `key_value` = ? WHERE `key_name` = 'design_draft'")->execute([json_encode($draft, JSON_UNESCAPED_UNICODE)]);
+                    }
+                    $pdo->exec(($is_sqlite ? "INSERT OR IGNORE" : "INSERT IGNORE") . " INTO `settings` (`key_name`, `key_value`) VALUES ('hamburger_label_split_v1', '1');");
+                }
+            } catch (\Throwable $e) {}
         } catch (\Throwable $e) {}
     }
 }

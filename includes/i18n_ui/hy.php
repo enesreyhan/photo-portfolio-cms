@@ -3409,4 +3409,6 @@ return [
     'Settings › URL management' => 'Կարգավորումներ › URL-ների կառավարում',
     'Media library' => 'Մեդիա գրադարան',
     'Privacy & KVKK settings' => 'Գաղտնիության և KVKK կարգավորումներ',
+    'Frosted glass in the open menu' => 'Փայլատ ապակի բացված մենյուում',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'Մենյուն դառնում է կիսաթափանցիկ, իսկ հետևի էջը՝ աղոտ։ Երանգը գալիս է Գույներ › Բացված մենյուի ֆոն կարգավորումից։',
 ];

@@ -3411,4 +3411,6 @@ return [
     'Settings › URL management' => 'Tetapan › Pengurusan URL',
     'Media library' => 'Pustaka media',
     'Privacy & KVKK settings' => 'Tetapan privasi & KVKK',
+    'Frosted glass in the open menu' => 'Kaca kabur dalam menu terbuka',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'Menu menjadi lut cahaya dan halaman di belakangnya kelihatan kabur. Warnanya datang daripada Warna › Latar menu terbuka.',
 ];

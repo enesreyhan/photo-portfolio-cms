@@ -3411,4 +3411,6 @@ return [
     'Settings › URL management' => 'सेटिंग्स › URL प्रबंधन',
     'Media library' => 'मीडिया लाइब्रेरी',
     'Privacy & KVKK settings' => 'गोपनीयता और KVKK सेटिंग्स',
+    'Frosted glass in the open menu' => 'खुले मेनू में फ़्रॉस्टेड ग्लास',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'मेनू पारभासी हो जाता है और उसके पीछे का पेज धुंधला दिखता है। उसका रंग रंग › खुले मेनू की पृष्ठभूमि से आता है।',
 ];

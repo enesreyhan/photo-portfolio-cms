@@ -736,15 +736,17 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         $h_cta_url = url($h_cta_url);
     }
 
-    $h_hb_style         = get_setting('header_hamburger_style', 'yellow_circle'); // yellow_circle | dark_circle | glass_circle | minimal_lines | pill_label
+    $h_hb_style         = get_setting('header_hamburger_style', 'yellow_circle'); // yellow_circle | dark_circle | glass_circle | minimal_lines
+    $h_hb_label         = get_setting('header_hamburger_label', '0') === '1'; // ☰ yanında "Menü" yazısı
     $h_accent_color     = get_setting('header_accent_color', '#fdd000');
     $h_drawer_style     = get_setting('header_drawer_style', 'card_top_right'); // card_top_right | drawer_right | fullscreen
     $h_drawer_shape     = get_setting('header_drawer_shape', 'rounded'); // pill | rounded | square: ☰ düğmesi, kart ve içindeki düğmeler
     $h_drawer_radius    = ['pill' => '22px', 'rounded' => '10px', 'square' => '0px'][$h_drawer_shape] ?? '10px';
     $h_drawer_ctl_radius = ['pill' => '999px', 'rounded' => '4px', 'square' => '0px'][$h_drawer_shape] ?? '4px';
     $h_page_ctl_radius  = ['pill' => '999px', 'rounded' => '6px', 'square' => '0px'][$h_drawer_shape] ?? '6px'; // sayfadaki küçük düğmeler (slayt sayacı)
-    $h_hb_radius        = ['pill' => $h_hb_style === 'pill_label' ? '999px' : '50%', 'rounded' => '10px', 'square' => '0px'][$h_drawer_shape] ?? '10px';
+    $h_hb_radius        = ['pill' => $h_hb_label ? '999px' : '50%', 'rounded' => '10px', 'square' => '0px'][$h_drawer_shape] ?? '10px';
     $h_drawer_bg        = get_setting('header_drawer_bg', '#fdd000');
+    $h_drawer_glass     = get_setting('header_drawer_glass', '0') === '1';
     $h_drawer_text      = get_setting('header_drawer_text', '#0f0f0e');
     $h_drawer_surface   = (int)get_setting('header_drawer_show_surface', 1);
     $h_drawer_lang      = (int)get_setting('header_drawer_show_lang', 1);
@@ -944,7 +946,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
                 <?php endif; ?>
 
                 <button type="button" id="om-menu-toggle" class="om-hamburger-btn" onclick="window.toggleHidokmehMenu && window.toggleHidokmehMenu(event)" aria-label="<?= site_t('Menüyü Aç', 'Open Menu') ?>" aria-expanded="false" aria-controls="hidokmeh-menu-drawer">
-                    <?php if ($h_hb_style === 'pill_label'): ?>
+                    <?php if ($h_hb_label): ?>
                         <span class="om-hamburger-label"><?= site_t('MENÜ', 'MENU') ?></span>
                     <?php endif; ?>
                     <span class="om-hamburger-box" aria-hidden="true">
@@ -2040,9 +2042,9 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             position: relative !important;
             top: auto !important;
             right: auto !important;
-            width: <?= $h_hb_style === 'pill_label' ? 'auto' : '48px' ?> !important;
+            width: <?= $h_hb_label ? 'auto' : '48px' ?> !important;
             height: 48px !important;
-            padding: <?= $h_hb_style === 'pill_label' ? '0 18px' : '0' ?> !important;
+            padding: <?= $h_hb_label ? '0 18px' : '0' ?> !important;
             border-radius: <?= $h_hb_radius ?> !important;
             display: inline-flex !important;
             align-items: center !important;
@@ -2154,7 +2156,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             }
             #om-site-header .om-hamburger-btn,
             #om-site-header #om-menu-toggle {
-                width: <?= $h_hb_style === 'pill_label' ? 'auto' : '40px' ?> !important;
+                width: <?= $h_hb_label ? 'auto' : '40px' ?> !important;
                 height: 40px !important;
             }
         }
@@ -2166,6 +2168,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             background-color: var(--om-drawer-bg) !important;
             color: var(--om-drawer-text) !important;
             box-shadow: 0 16px 40px rgba(0,0,0,0.35) !important;
+            box-sizing: border-box !important; /* tam ekran ve çekmecede dolgu 100vw'ye eklenip taşmasın */
             <?php if ($h_drawer_style === 'fullscreen'): ?>
             top: 0 !important;
             right: 0 !important;
@@ -2200,6 +2203,12 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             max-width: calc(100vw - 28px) !important;
             border-radius: <?= $h_drawer_radius ?> !important;
             overflow: hidden !important;
+            <?php endif; ?>
+            <?php if ($h_drawer_glass): ?>
+            /* Buzlu cam: seçilen zemin rengiyle tonlanır */
+            background-color: color-mix(in srgb, var(--om-drawer-bg) 62%, transparent) !important;
+            backdrop-filter: blur(24px) saturate(1.5) !important;
+            -webkit-backdrop-filter: blur(24px) saturate(1.5) !important;
             <?php endif; ?>
         }
         <?php if ($h_drawer_style === 'drawer_right'): ?>

@@ -3411,4 +3411,6 @@ return [
     'Settings › URL management' => 'Настройки › Управление URL',
     'Media library' => 'Медиатека',
     'Privacy & KVKK settings' => 'Настройки конфиденциальности и KVKK',
+    'Frosted glass in the open menu' => 'Матовое стекло в открытом меню',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'Меню становится полупрозрачным, страница за ним размывается. Оттенок задаётся в разделе Цвета › Фон открытого меню.',
 ];

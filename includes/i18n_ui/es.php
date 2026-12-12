@@ -3411,4 +3411,6 @@ return [
     'Settings › URL management' => 'Ajustes › Gestión de URL',
     'Media library' => 'Biblioteca de medios',
     'Privacy & KVKK settings' => 'Ajustes de privacidad y KVKK',
+    'Frosted glass in the open menu' => 'Vidrio esmerilado en el menú abierto',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'El menú se vuelve translúcido y la página de detrás se ve desenfocada. El tono viene de Colores › Fondo del menú abierto.',
 ];

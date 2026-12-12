@@ -7619,7 +7619,6 @@ html.project-split-page .om-hamburger-btn:hover,
     width: 22px;
     height: 2px;
     background-color: #111111 !important;
-    color: #111111 !important;
     border-radius: 2px;
     display: block;
     transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), 

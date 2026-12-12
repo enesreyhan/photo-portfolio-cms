@@ -318,12 +318,21 @@ function design_editor_fields_base(): array {
             'section' => 'menu', 'sub' => 'drawer', 'type' => 'choice', 'default' => 'yellow_circle',
             'tr' => 'Menü düğmesi', 'en' => 'Menu button',
             'help_tr' => 'Hamburger menüde ve telefonda görünen ☰ düğmesi.', 'help_en' => 'The ☰ button shown for the hamburger menu and on phones.',
-            'choices' => ['yellow_circle' => ['tr' => 'Renkli daire', 'en' => 'Colour circle'], 'dark_circle' => ['tr' => 'Koyu daire', 'en' => 'Dark circle'], 'glass_circle' => ['tr' => 'Buzlu daire', 'en' => 'Frosted circle'], 'minimal_lines' => ['tr' => 'Yalnızca çizgiler', 'en' => 'Lines only'], 'pill_label' => ['tr' => '“Menü” yazılı', 'en' => '“Menu” label']],
+            'choices' => ['yellow_circle' => ['tr' => 'Renkli daire', 'en' => 'Colour circle'], 'dark_circle' => ['tr' => 'Koyu daire', 'en' => 'Dark circle'], 'glass_circle' => ['tr' => 'Buzlu daire', 'en' => 'Frosted circle'], 'minimal_lines' => ['tr' => 'Yalnızca çizgiler', 'en' => 'Lines only']],
+        ],
+        'header_hamburger_label' => [
+            'section' => 'menu', 'sub' => 'drawer', 'type' => 'toggle', 'default' => '0',
+            'tr' => '“Menü” yazılı', 'en' => '“Menu” label',
         ],
         'header_drawer_style' => [
             'section' => 'menu', 'sub' => 'drawer', 'type' => 'choice', 'default' => 'card_top_right',
             'tr' => 'Menü nasıl açılsın', 'en' => 'How the menu opens',
             'choices' => ['card_top_right' => ['tr' => 'Köşede kart', 'en' => 'Corner card'], 'drawer_right' => ['tr' => 'Yandan çekmece', 'en' => 'Side drawer'], 'fullscreen' => ['tr' => 'Tam ekran', 'en' => 'Fullscreen']],
+        ],
+        'header_drawer_glass' => [
+            'section' => 'menu', 'sub' => 'drawer', 'type' => 'toggle', 'default' => '0',
+            'tr' => 'Açılan menüde buzlu cam', 'en' => 'Frosted glass in the open menu',
+            'help_tr' => 'Menü yarı saydam olur, arkasındaki sayfa bulanık görünür. Rengini Renkler › Açılan menü zemini belirler.', 'help_en' => 'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.',
         ],
         'header_drawer_shape' => [
             'section' => 'menu', 'sub' => 'drawer', 'type' => 'choice', 'default' => 'rounded',

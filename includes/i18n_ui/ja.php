@@ -3411,4 +3411,6 @@ return [
     'Settings › URL management' => '設定 › URL 管理',
     'Media library' => 'メディアライブラリ',
     'Privacy & KVKK settings' => 'プライバシー・KVKK 設定',
+    'Frosted glass in the open menu' => '開いたメニューをすりガラスにする',
+    'The menu turns see-through with the page blurred behind it. Its tint comes from Colours › Open menu background.' => 'メニューが半透明になり、背後のページがぼやけて見えます。色はカラー › 開いたメニューの背景で決まります。',
 ];
