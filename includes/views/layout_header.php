@@ -283,7 +283,6 @@ foreach ($active_site_langs as $asl) {
 ?>
     <style id="er-design-tokens"><?= implode("\n", $dz_css) ?></style>
 <?php endif; ?>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css" />
     <?php if (!empty($html_class) && strpos($html_class, 'field-map') !== false): ?>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
     <?php endif; ?>

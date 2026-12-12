@@ -136,7 +136,7 @@ if (!in_array($admin_theme, ['dark', 'light'], true)) {
     </script>
 
     <!-- Tipografi ve Fontlar -->
-    <link rel="stylesheet" href="<?= url('fonts.css') ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('fonts.css')) ?>">
     
     <style>
         :root {

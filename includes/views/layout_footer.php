@@ -415,7 +415,7 @@ $lb_show_fullscreen  = get_setting('lightbox_show_fullscreen', '1') === '1';
 $lb_show_exif        = get_setting('lightbox_show_exif', '1') === '1';
 ?>
 <?php if ($enable_lightbox): ?>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/css/glightbox.min.css" media="print" onload="this.media='all'" />
 <style>
 /* GLightbox Belgesel Toolbar & Gelişmiş Kontroller (B4) */
 .gcustom-toolbar {
@@ -511,7 +511,7 @@ $lb_show_exif        = get_setting('lightbox_show_exif', '1') === '1';
     }
 }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/glightbox/3.3.0/js/glightbox.min.js" defer></script>
 <?php endif; ?>
 <script>
     // Scroll to top button visibility

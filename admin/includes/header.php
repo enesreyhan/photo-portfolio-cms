@@ -123,7 +123,7 @@ $admin_dir = $admin_lang_info['direction'] ?? (in_array($admin_lang, ['ar', 'ur'
     })();
     </script>
     <!-- Sitede kullanılan orijinal fontlar (ZedDisplay, ZedText, Space Grotesk, JetBrains Mono) -->
-    <link rel="stylesheet" href="<?= url('fonts.css') ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('fonts.css')) ?>">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/easymde/dist/easymde.min.css">
     
     <link rel="stylesheet" href="<?= url('admin/assets/admin.css') ?>?v=<?= (int)@filemtime(__DIR__ . '/../assets/admin.css') ?>">

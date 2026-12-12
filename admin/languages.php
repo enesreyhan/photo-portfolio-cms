@@ -903,7 +903,7 @@ dialog.lang-edit-dialog::backdrop {
     </form>
 </dialog>
 
-<script src="<?= url('js/Sortable.min.js') ?>"></script>
+<script src="<?= e(asset_url('js/Sortable.min.js')) ?>"></script>
 <script>
 // 1. Sitede Aktif / Pasif Anlık AJAX Değiştirici
 function toggleSiteLanguage(id, checkboxEl) {

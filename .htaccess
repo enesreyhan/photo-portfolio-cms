@@ -21,6 +21,10 @@ DirectoryIndex index.php index.html
     <FilesMatch "\.svg$">
         Header set Content-Security-Policy "default-src 'none'; style-src 'unsafe-inline'; sandbox"
     </FilesMatch>
+    # CSS/JS adresleri asset_url() ile ?v=<mtime> taşır, değişince adres değişir; sunucunun 1 saatlik varsayılanını ezer
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
 </IfModule>
 
 # Hassas Dosyaları Dışarıdan Doğrudan Erişime Kapat

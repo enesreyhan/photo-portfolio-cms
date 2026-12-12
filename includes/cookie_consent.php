@@ -321,7 +321,9 @@ function render_cookie_consent_head(string $lang, string $ga_id): void {
             if (t) { e.preventDefault(); show(true); }
         });
 
-        function init() { if (!C.decided) show(false); }
+        function init() { if (!C.decided && !root) show(false); }
+        // İlk karede ekle: DOMContentLoaded'ı beklerse mobilde geç boyanan en büyük öğe (LCP) oluyordu
+        (function early() { if (root || C.decided) return; if (document.body) init(); else requestAnimationFrame(early); })();
         if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
     })();
     </script>
