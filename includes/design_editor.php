@@ -325,6 +325,12 @@ function design_editor_fields_base(): array {
             'tr' => 'Menü nasıl açılsın', 'en' => 'How the menu opens',
             'choices' => ['card_top_right' => ['tr' => 'Köşede kart', 'en' => 'Corner card'], 'drawer_right' => ['tr' => 'Yandan çekmece', 'en' => 'Side drawer'], 'fullscreen' => ['tr' => 'Tam ekran', 'en' => 'Fullscreen']],
         ],
+        'header_drawer_shape' => [
+            'section' => 'menu', 'sub' => 'drawer', 'type' => 'choice', 'default' => 'rounded',
+            'tr' => 'Kutunun köşeleri', 'en' => 'Box corners',
+            'choices' => ['pill' => ['tr' => 'Yuvarlak', 'en' => 'Round'], 'rounded' => ['tr' => 'Hafif yuvarlak', 'en' => 'Rounded'], 'square' => ['tr' => 'Köşeli', 'en' => 'Sharp']],
+            'show_if' => ['header_drawer_style' => ['card_top_right']],
+        ],
         'header_drawer_font_size' => [
             'section' => 'menu', 'sub' => 'drawer', 'type' => 'choice', 'default' => 'normal',
             'tr' => 'Açılan menüde yazı boyutu', 'en' => 'Text size in the open menu',
