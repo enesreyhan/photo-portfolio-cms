@@ -7924,7 +7924,7 @@ html:is(.dark, .hp-surface-dark, [data-surface-theme="dark"], .full-image-page) 
     margin: 0;
     padding: 0 6px 0 7px;
     border: 1px solid var(--om-border-col, currentColor);
-    border-radius: 999px;
+    border-radius: var(--om-ctl-r, 999px);
     background: transparent;
     color: var(--om-fg, currentColor);
     cursor: pointer;

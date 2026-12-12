@@ -644,7 +644,9 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
     $h_top_shade        = (int)get_setting('header_top_shade', 1);
     if (!$h_top_shade && $h_bg_style === 'gradient') $h_bg_style = 'transparent';
     $h_panel            = get_setting('header_menu_panel', 'none'); // none | glass | color
-    $h_panel_radius     = ['pill' => '999px', 'rounded' => '10px', 'square' => '0px'][get_setting('header_menu_panel_shape', 'pill')] ?? '999px';
+    $h_panel_shape      = get_setting('header_menu_panel_shape', 'pill');
+    $h_panel_radius     = ['pill' => '999px', 'rounded' => '10px', 'square' => '0px'][$h_panel_shape] ?? '999px';
+    $h_panel_ctl_radius = ['pill' => '999px', 'rounded' => '6px', 'square' => '0px'][$h_panel_shape] ?? '999px'; // kutu içindeki düğmeler
     $h_panel_color      = get_setting('header_menu_panel_color', '#111111');
     if (!preg_match('/^#[0-9a-fA-F]{6}$/', $h_panel_color)) $h_panel_color = '#111111';
     $h_panel_light      = (0.299 * hexdec(substr($h_panel_color, 1, 2)) + 0.587 * hexdec(substr($h_panel_color, 3, 2)) + 0.114 * hexdec(substr($h_panel_color, 5, 2))) > 145;
@@ -736,6 +738,9 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
     $h_hb_style         = get_setting('header_hamburger_style', 'yellow_circle'); // yellow_circle | dark_circle | glass_circle | minimal_lines | pill_label
     $h_accent_color     = get_setting('header_accent_color', '#fdd000');
     $h_drawer_style     = get_setting('header_drawer_style', 'card_top_right'); // card_top_right | drawer_right | fullscreen
+    $h_drawer_shape     = $h_drawer_style === 'card_top_right' ? get_setting('header_drawer_shape', 'rounded') : 'rounded'; // pill | rounded | square
+    $h_drawer_radius    = ['pill' => '22px', 'rounded' => '10px', 'square' => '0px'][$h_drawer_shape] ?? '10px';
+    $h_drawer_ctl_radius = ['pill' => '999px', 'rounded' => '4px', 'square' => '0px'][$h_drawer_shape] ?? '4px';
     $h_drawer_bg        = get_setting('header_drawer_bg', '#fdd000');
     $h_drawer_text      = get_setting('header_drawer_text', '#0f0f0e');
     $h_drawer_surface   = (int)get_setting('header_drawer_show_surface', 1);
@@ -1772,6 +1777,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header.om-panel .om-horiz-nav,
         #om-site-header.om-panel .om-horiz-tools {
             --om-panel-r: <?= $h_panel_radius ?>;
+            --om-ctl-r: <?= $h_panel_ctl_radius ?>;
             padding: 6px 14px !important;
             border-radius: var(--om-panel-r) !important;
             border: 0 !important;
@@ -1835,7 +1841,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
 
         #om-site-header.om-hover-pill a.om-horiz-link {
             padding: 5px 11px !important;
-            border-radius: 999px !important;
+            border-radius: var(--om-ctl-r, 999px) !important;
         }
         #om-site-header.om-hover-pill a.om-horiz-link:hover {
             color: var(--om-fg) !important;
@@ -1866,7 +1872,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header .om-bar-surface-btn {
             width: 52px !important;
             height: 28px !important;
-            border-radius: 999px !important;
+            border-radius: var(--om-ctl-r, 999px) !important;
             border: 1px solid var(--om-border-col) !important;
             background: transparent !important;
             color: var(--om-fg) !important;
@@ -1997,7 +2003,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             align-items: center !important;
             justify-content: center !important;
             padding: 7px 15px !important;
-            border-radius: 999px !important;
+            border-radius: var(--om-ctl-r, 999px) !important;
             background: var(--om-accent) !important;
             color: var(--om-accent-fg) !important;
             font-size: 12px !important;
@@ -2187,7 +2193,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             right: 36px !important;
             width: 300px !important;
             max-width: calc(100vw - 28px) !important;
-            border-radius: 4px !important;
+            border-radius: <?= $h_drawer_radius ?> !important;
             overflow: hidden !important;
             <?php endif; ?>
         }
@@ -2277,7 +2283,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #hidokmeh-menu-drawer.om-hover-pill a.hidokmeh-menu-item {
             padding: 0 12px !important;
             margin-left: -12px !important;
-            border-radius: 999px !important;
+            border-radius: <?= $h_drawer_style === 'card_top_right' ? $h_drawer_ctl_radius : '999px' ?> !important;
             transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1) var(--item-delay, 0ms), background-color 0.2s ease !important;
         }
         #hidokmeh-menu-drawer.om-hover-pill a.hidokmeh-menu-item:hover {
@@ -2319,6 +2325,10 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #hidokmeh-menu-drawer .hidokmeh-lang-pipe {
             color: var(--om-drawer-text) !important;
             opacity: 0.38 !important;
+        }
+        #hidokmeh-menu-drawer a.hidokmeh-lang-link,
+        #hidokmeh-menu-drawer button.hidokmeh-theme-pill {
+            border-radius: <?= $h_drawer_ctl_radius ?> !important;
         }
         #hidokmeh-menu-drawer a.hidokmeh-lang-link.is-active,
         #hidokmeh-menu-drawer button.hidokmeh-theme-pill.is-active {
