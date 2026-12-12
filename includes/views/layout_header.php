@@ -647,6 +647,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
     $h_panel_shape      = get_setting('header_menu_panel_shape', 'pill');
     $h_panel_radius     = ['pill' => '999px', 'rounded' => '10px', 'square' => '0px'][$h_panel_shape] ?? '999px';
     $h_panel_ctl_radius = ['pill' => '999px', 'rounded' => '6px', 'square' => '0px'][$h_panel_shape] ?? '999px'; // kutu içindeki düğmeler
+    $h_panel_pop_radius = ['pill' => '12px', 'rounded' => '10px', 'square' => '0px'][$h_panel_shape] ?? '12px'; // dil listesi
     $h_panel_color      = get_setting('header_menu_panel_color', '#111111');
     if (!preg_match('/^#[0-9a-fA-F]{6}$/', $h_panel_color)) $h_panel_color = '#111111';
     $h_panel_light      = (0.299 * hexdec(substr($h_panel_color, 1, 2)) + 0.587 * hexdec(substr($h_panel_color, 3, 2)) + 0.114 * hexdec(substr($h_panel_color, 5, 2))) > 145;
@@ -1779,6 +1780,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header.om-panel .om-horiz-tools {
             --om-panel-r: <?= $h_panel_radius ?>;
             --om-ctl-r: <?= $h_panel_ctl_radius ?>;
+            --om-pop-r: <?= $h_panel_pop_radius ?>;
             padding: 6px 14px !important;
             border-radius: var(--om-panel-r) !important;
             border: 0 !important;
@@ -1925,7 +1927,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             opacity: 0.68 !important;
             text-decoration: none !important;
             padding: 2px 5px !important;
-            border-radius: 3px !important;
+            border-radius: var(--om-ctl-r, 3px) !important;
             border: none !important;
             background: transparent !important;
             transition: opacity 0.2s ease, background-color 0.2s ease !important;
