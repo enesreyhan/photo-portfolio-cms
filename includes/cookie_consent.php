@@ -58,8 +58,8 @@ function cookie_consent_fields(): array {
     return [
         'title'        => ['Çerez Tercihleri', 'Cookie Preferences'],
         'message'      => [
-            'Sitemizin çalışması için zorunlu çerezler kullanıyoruz. Ziyaretçi istatistiklerini ölçmek için analitik çerezleri ise yalnızca onay vermeniz halinde kullanırız. Tercihinizi dilediğiniz zaman değiştirebilirsiniz.',
-            'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.',
+            'Sitenin düzgün çalışması için zorunlu çerezleri kullanıyorum. Ziyaretçi istatistiklerini tutan analitik çerezleri ise yalnızca onay verirseniz etkinleştiriyorum. Tercihinizi dilediğiniz zaman değiştirebilirsiniz.',
+            'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.',
         ],
         'accept'       => ['Kabul Et', 'Accept All'],
         'reject'       => ['Reddet', 'Reject'],

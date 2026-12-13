@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => 'Terkini',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'Pilihan Kuki',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => 'Kami menggunakan kuki yang benar-benar diperlukan untuk mengendalikan laman ini. Kuki analitik, yang membantu kami mengukur statistik pelawat, hanya digunakan dengan persetujuan anda. Anda boleh menukar pilihan anda pada bila-bila masa.',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'Saya menggunakan kuki yang benar-benar diperlukan supaya laman ini berfungsi dengan betul. Kuki analitik, yang merekodkan statistik pelawat, hanya saya aktifkan jika anda memberikan persetujuan. Anda boleh menukar pilihan anda pada bila-bila masa.',
     'Accept All' => 'Terima Semua',
     'Reject' => 'Tolak',
     'Manage Preferences' => 'Urus Pilihan',

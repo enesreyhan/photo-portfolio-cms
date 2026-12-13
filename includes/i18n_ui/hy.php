@@ -1312,7 +1312,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => '🕒 Վերբեռնման Ամսաթիվ (Նորերը Նախ)',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'Թխուկների կարգավորումներ',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => 'Մենք օգտագործում ենք խիստ անհրաժեշտ թխուկներ կայքի աշխատանքի համար։ Վերլուծական թխուկները, որոնք օգնում են չափել այցելությունների վիճակագրությունը, օգտագործվում են միայն ձեր համաձայնությամբ։ Դուք կարող եք ցանկացած պահի փոխել ձեր ընտրությունը։',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'Կայքի պատշաճ աշխատանքի համար օգտագործում եմ խիստ անհրաժեշտ թխուկներ։ Այցելությունների վիճակագրությունը գրանցող վերլուծական թխուկները միացնում եմ միայն ձեր համաձայնությամբ։ Դուք կարող եք ցանկացած պահի փոխել ձեր ընտրությունը։',
     'Accept All' => 'Ընդունել բոլորը',
     'Reject' => 'Մերժել',
     'Manage Preferences' => 'Կառավարել կարգավորումները',

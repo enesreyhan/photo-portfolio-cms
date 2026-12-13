@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => '최신순',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => '쿠키 설정',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => '이 사이트 운영에 반드시 필요한 쿠키를 사용합니다. 방문자 통계 측정에 도움이 되는 분석 쿠키는 귀하의 동의가 있을 때만 사용됩니다. 언제든지 선택을 변경할 수 있습니다.',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => '사이트가 제대로 작동하도록 반드시 필요한 쿠키를 사용합니다. 방문자 통계를 기록하는 분석 쿠키는 동의하신 경우에만 활성화합니다. 언제든지 선택을 변경할 수 있습니다.',
     'Accept All' => '모두 허용',
     'Reject' => '거부',
     'Manage Preferences' => '설정 관리',

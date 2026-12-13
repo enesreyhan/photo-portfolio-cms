@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => '最新上传',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'Cookie 偏好设置',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => '我们使用运行本网站所必需的 Cookie。用于统计访问数据的分析类 Cookie 仅在您同意后才会使用。您可以随时更改您的选择。',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => '我使用确保网站正常运行所必需的 Cookie。用于记录访问统计的分析类 Cookie，只有在您同意后我才会启用。您可以随时更改您的选择。',
     'Accept All' => '全部接受',
     'Reject' => '拒绝',
     'Manage Preferences' => '管理偏好',

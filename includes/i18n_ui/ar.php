@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => 'الأحدث',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'تفضيلات ملفات تعريف الارتباط',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => 'نستخدم ملفات تعريف الارتباط الضرورية لتشغيل هذا الموقع. أما ملفات تعريف الارتباط التحليلية التي تساعدنا على قياس إحصاءات الزوار فلا نستخدمها إلا بموافقتك. يمكنك تغيير اختيارك في أي وقت.',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'أستخدم ملفات تعريف الارتباط الضرورية لكي يعمل الموقع بشكل سليم. أما ملفات تعريف الارتباط التحليلية التي تسجّل إحصاءات الزوار، فلا أفعّلها إلا إذا وافقت على ذلك. يمكنك تغيير اختيارك في أي وقت.',
     'Accept All' => 'قبول الكل',
     'Reject' => 'رفض',
     'Manage Preferences' => 'إدارة التفضيلات',

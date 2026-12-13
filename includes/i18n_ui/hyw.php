@@ -1311,7 +1311,7 @@ return [
     '🕒 Yükleme Tarihi (İlk Eklenenler)' => '🕒 Վերբեռնման թուական (Հիները նախ)',
     '🕒 Yükleme Tarihi (Son Eklenenler)' => '🕒 Վերբեռնման թուական (Նորերը նախ)',
     'Cookie Preferences' => 'Թխուածքաբլիթներու կարգաւորումներ',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => 'Կայքին աշխատանքին համար կը գործածենք խստօրէն անհրաժեշտ թխուածքաբլիթներ։ Վերլուծական թխուածքաբլիթները, որոնք կ՚օգնեն չափելու այցելութիւններու վիճակագրութիւնը, կը գործածուին միայն ձեր համաձայնութեամբ։ Կրնաք ձեր ընտրութիւնը փոխել որեւէ պահու։',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'Կայքին պատշաճ աշխատանքին համար կը գործածեմ խստօրէն անհրաժեշտ թխուածքաբլիթներ։ Այցելութիւններու վիճակագրութիւնը արձանագրող վերլուծական թխուածքաբլիթները կը գործարկեմ միայն ձեր համաձայնութեամբ։ Կրնաք ձեր ընտրութիւնը փոխել որեւէ պահու։',
     'Accept All' => 'Ընդունիլ բոլորը',
     'Reject' => 'Մերժել',
     'Manage Preferences' => 'Կառավարել կարգաւորումները',

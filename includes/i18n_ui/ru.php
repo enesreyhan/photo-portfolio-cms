@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => 'Сначала новые',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'Настройки cookie',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => 'Мы используем строго необходимые файлы cookie для работы сайта. Аналитические cookie, которые помогают нам измерять статистику посещений, используются только с вашего согласия. Вы можете изменить свой выбор в любое время.',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'Я использую строго необходимые файлы cookie, чтобы сайт работал корректно. Аналитические cookie, которые собирают статистику посещений, я включаю только с вашего согласия. Вы можете изменить свой выбор в любое время.',
     'Accept All' => 'Принять все',
     'Reject' => 'Отклонить',
     'Manage Preferences' => 'Управлять настройками',

@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => '最新',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'Cookie の設定',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => '当サイトの運営に必要不可欠な Cookie を使用しています。訪問者数の計測に役立つ分析 Cookie は、お客様の同意がある場合にのみ使用します。選択はいつでも変更できます。',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'サイトを正しく動作させるため、必要不可欠な Cookie を使用しています。訪問者の統計を記録する分析 Cookie は、同意いただいた場合にのみ有効にします。選択はいつでも変更できます。',
     'Accept All' => 'すべて許可',
     'Reject' => '拒否',
     'Manage Preferences' => '設定を管理',

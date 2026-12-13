@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => 'تازہ ترین',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'کوکی ترجیحات',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => 'ہم اس سائٹ کو چلانے کے لیے صرف لازمی کوکیز استعمال کرتے ہیں۔ تجزیاتی کوکیز، جو وزیٹرز کے اعداد و شمار ناپنے میں مدد دیتی ہیں، صرف آپ کی رضامندی سے استعمال ہوتی ہیں۔ آپ کسی بھی وقت اپنا انتخاب تبدیل کر سکتے ہیں۔',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'سائٹ کے درست طور پر کام کرنے کے لیے میں صرف لازمی کوکیز استعمال کرتا ہوں۔ وزیٹرز کے اعداد و شمار محفوظ کرنے والی تجزیاتی کوکیز میں صرف آپ کی رضامندی کی صورت میں فعال کرتا ہوں۔ آپ کسی بھی وقت اپنا انتخاب تبدیل کر سکتے ہیں۔',
     'Accept All' => 'سب قبول کریں',
     'Reject' => 'مسترد کریں',
     'Manage Preferences' => 'ترجیحات کا انتظام کریں',

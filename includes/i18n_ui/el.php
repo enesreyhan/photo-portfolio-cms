@@ -1350,7 +1350,7 @@ return [
     '🕒 Yükleme Tarihi (Son Eklenenler)' => 'Νεότερα',
     // Çerez onayı (KVKK / GDPR)
     'Cookie Preferences' => 'Προτιμήσεις cookies',
-    'We use strictly necessary cookies to run this site. Analytics cookies, which help us measure visitor statistics, are used only with your consent. You can change your choice at any time.' => 'Χρησιμοποιούμε απολύτως απαραίτητα cookies για τη λειτουργία του ιστότοπου. Τα cookies ανάλυσης, που μας βοηθούν να μετράμε τα στατιστικά επισκεψιμότητας, χρησιμοποιούνται μόνο με τη συγκατάθεσή σας. Μπορείτε να αλλάξετε την επιλογή σας ανά πάσα στιγμή.',
+    'I use strictly necessary cookies so the site works properly. I only enable analytics cookies, which record visitor statistics, if you give your consent. You can change your preference at any time.' => 'Χρησιμοποιώ απολύτως απαραίτητα cookies για να λειτουργεί σωστά ο ιστότοπος. Τα cookies ανάλυσης, που καταγράφουν τα στατιστικά επισκεψιμότητας, τα ενεργοποιώ μόνο αν δώσετε τη συγκατάθεσή σας. Μπορείτε να αλλάξετε την επιλογή σας ανά πάσα στιγμή.',
     'Accept All' => 'Αποδοχή όλων',
     'Reject' => 'Απόρριψη',
     'Manage Preferences' => 'Διαχείριση προτιμήσεων',
