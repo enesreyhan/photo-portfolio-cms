@@ -314,10 +314,6 @@ foreach ($active_site_langs as $asl) {
             direction: rtl;
             text-align: right;
         }
-        /* Üst menü RTL'de aynalanmaz: logo solda, araçlar sağda kalır (diğer dillerle aynı düzen) */
-        html[dir="rtl"] #om-site-header {
-            direction: ltr;
-        }
     </style>
     <?php endif; ?>
     <?php if ($native_digits !== null): ?>
@@ -1267,28 +1263,28 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         <?php elseif ($h_style === 'horizontal_left'): ?>
         @media (min-width: 961px) {
             #om-site-header .om-horiz-nav {
-                margin-left: clamp(24px, 3.5vw, 44px) !important;
-                margin-right: auto !important;
+                margin-inline-start: clamp(24px, 3.5vw, 44px) !important;
+                margin-inline-end: auto !important;
             }
             #om-site-header .om-right-nav {
-                margin-left: auto !important;
+                margin-inline-start: auto !important;
             }
         }
         <?php elseif ($h_style === 'horizontal_left_logo_right'): ?>
         @media (min-width: 961px) {
             #om-site-header .om-horiz-nav {
                 order: 1 !important;
-                margin-left: 0 !important;
-                margin-right: auto !important;
+                margin-inline-start: 0 !important;
+                margin-inline-end: auto !important;
             }
             #om-site-header .om-left-nav {
                 order: 2 !important;
-                margin-left: auto !important;
-                margin-right: 0 !important;
+                margin-inline-start: auto !important;
+                margin-inline-end: 0 !important;
             }
             #om-site-header .om-right-nav {
                 order: 3 !important;
-                margin-left: 18px !important;
+                margin-inline-start: 18px !important;
             }
         }
         <?php elseif ($h_style === 'stacked_center'): ?>
@@ -1312,7 +1308,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             }
             #om-site-header .om-right-nav {
                 position: absolute !important;
-                right: 0 !important;
+                inset-inline-end: 0 !important;
                 top: 50% !important;
                 transform: translateY(-50%) !important;
             }
@@ -1769,14 +1765,14 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             gap: var(--om-nav-gap) !important;
             pointer-events: auto !important;
             <?php if ($h_style === 'horizontal'): ?>
-            margin-left: auto !important;
-            margin-right: 12px !important;
+            margin-inline-start: auto !important;
+            margin-inline-end: 12px !important;
             <?php elseif ($h_style === 'horizontal_left'): ?>
-            margin-left: clamp(24px, 3.5vw, 44px) !important;
-            margin-right: auto !important;
+            margin-inline-start: clamp(24px, 3.5vw, 44px) !important;
+            margin-inline-end: auto !important;
             <?php elseif ($h_style === 'horizontal_left_logo_right'): ?>
-            margin-left: 0 !important;
-            margin-right: auto !important;
+            margin-inline-start: 0 !important;
+            margin-inline-end: auto !important;
             <?php elseif ($h_style === 'horizontal_center' || $h_style === 'minimal_pill' || $h_style === 'hybrid' || $h_style === 'stacked_center'): ?>
             margin: 0 auto !important;
             <?php endif; ?>
@@ -1809,7 +1805,7 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         #om-site-header.om-hover-underline a.om-horiz-link::after {
             content: '' !important;
             position: absolute !important;
-            left: 0 !important;
+            inset-inline-start: 0 !important;
             bottom: 0 !important;
             width: 0 !important;
             height: 2px !important;
@@ -1872,17 +1868,20 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         <?php if ($h_style === 'horizontal'): ?>
         /* Yan yana duran menü ve araçlar tek bir kapsül gibi birleşir */
         @media (min-width: 961px) {
+            /* Mantıksal kenarlar: sağdan sola dillerde birleşme yeri aynalanır */
             #om-site-header.om-panel .om-horiz-nav {
-                margin-right: 0 !important;
-                padding-right: calc(var(--om-nav-gap) / 2) !important;
-                border-right: 0 !important;
-                border-radius: var(--om-panel-r) 0 0 var(--om-panel-r) !important;
+                margin-inline-end: 0 !important;
+                padding-inline-end: calc(var(--om-nav-gap) / 2) !important;
+                border-inline-end: 0 !important;
+                border-start-end-radius: 0 !important;
+                border-end-end-radius: 0 !important;
             }
             #om-site-header.om-panel .om-right-nav { gap: 0 !important; }
             #om-site-header.om-panel .om-horiz-tools {
-                padding-left: calc(var(--om-nav-gap) / 2) !important;
-                border-left: 0 !important;
-                border-radius: 0 var(--om-panel-r) var(--om-panel-r) 0 !important;
+                padding-inline-start: calc(var(--om-nav-gap) / 2) !important;
+                border-inline-start: 0 !important;
+                border-start-start-radius: 0 !important;
+                border-end-start-radius: 0 !important;
             }
             #om-site-header.om-panel nav.site-nav { column-gap: 0 !important; }
         }
@@ -2228,9 +2227,9 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             padding: 24px 36px !important;
             <?php elseif ($h_drawer_style === 'drawer_right'): ?>
             top: 0 !important;
-            right: 0 !important;
+            inset-inline-end: 0 !important; /* sağdan sola dillerde soldan açılır */
             bottom: 0 !important;
-            left: auto !important;
+            inset-inline-start: auto !important;
             width: 360px !important;
             max-width: 88vw !important;
             height: 100dvh !important;
@@ -2242,7 +2241,8 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             transform: translateX(100%) !important;
             <?php else: ?>
             top: 28px !important;
-            right: 36px !important;
+            inset-inline-end: 36px !important; /* sağdan sola dillerde sol köşede, düğmenin yanında */
+            inset-inline-start: auto !important;
             width: 300px !important;
             max-width: calc(100vw - 28px) !important;
             border-radius: <?= $h_drawer_radius ?> !important;
@@ -2256,6 +2256,9 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
             <?php endif; ?>
         }
         <?php if ($h_drawer_style === 'drawer_right'): ?>
+        html[dir="rtl"] #hidokmeh-menu-drawer:not(.is-open) {
+            transform: translateX(-100%) !important;
+        }
         #hidokmeh-menu-drawer.is-open {
             transform: translateX(0) !important;
         }
@@ -2407,8 +2410,8 @@ function render_site_navigation(string $lang, string $en_path, string $tr_path, 
         @media (max-width: 768px) {
             #hidokmeh-menu-drawer {
                 top: 16px !important;
-                right: 18px !important;
-                left: auto !important;
+                inset-inline-end: 18px !important;
+                inset-inline-start: auto !important;
                 width: 300px !important;
                 max-width: calc(100vw - 36px) !important;
             }
