@@ -21,6 +21,31 @@ if (!is_logged_in()) {
 $pdo = DB::getConnection();
 $base_dir = dirname(__DIR__);
 
+/**
+ * Klasör → kategori: klasör, fotoğraflarını kullanan çalışmanın kategorisine aittir (kapak ve içerikteki görsel yolları).
+ * Kategorisi değişen çalışmanın fotoğrafları eski yolda (ör. content/series/…) kalsa da yeni kategorisinde sayılır.
+ * Hiçbir çalışmanın kullanmadığı klasörler listede yoktur; onlar yol önekine ve dosya adındaki koda göre yerleşir.
+ */
+function media_folder_categories(PDO $pdo): array {
+    $cat_keys = array_flip($pdo->query("SELECT `key_slug` FROM `categories`")->fetchAll(PDO::FETCH_COLUMN));
+    $votes = [];
+    foreach ($pdo->query("SELECT `type`, `cover_image`, `content_en`, `content_tr` FROM `items`")->fetchAll(PDO::FETCH_ASSOC) as $it) {
+        if (!isset($cat_keys[$it['type']])) continue;
+        $blob = str_replace('\\/', '/', ($it['cover_image'] ?? '') . "\n" . ($it['content_en'] ?? '') . "\n" . ($it['content_tr'] ?? ''));
+        if (!preg_match_all('#content/[^"\'\s<>()]+?\.(?:jpe?g|png|webp|avif|gif|tiff?)#i', $blob, $mm)) continue;
+        foreach ($mm[0] as $p) {
+            $dir = dirname($p);
+            $votes[$dir][$it['type']] = ($votes[$dir][$it['type']] ?? 0) + 1;
+        }
+    }
+    $out = [];
+    foreach ($votes as $dir => $v) {
+        arsort($v);
+        $out[$dir] = array_key_first($v);
+    }
+    return $out;
+}
+
 // ── 1. Tekil Görsel Detay İsteği (Varyantlar ve Canlı EXIF) ──
 if (($_GET['action'] ?? '') === 'details' && !empty($_GET['id'])) {
     $id = (int)$_GET['id'];
@@ -36,6 +61,14 @@ if (($_GET['action'] ?? '') === 'details' && !empty($_GET['id'])) {
     $req_lang = $_GET['admin_lang'] ?? ($_SESSION['admin_lang'] ?? (($_COOKIE['admin_lang'] ?? 'tr') === 'en' ? 'en' : 'tr'));
     $variants = find_photo_variants($base_dir, $m['file_path'], $req_lang);
     $parsed = parse_media_filename($m['filename']);
+    // Dosya adındaki kod (S-/P-) eski kategoriyi gösterebilir; klasörü kullanan çalışmanın kategorisi esas
+    $eff_type = media_folder_categories($pdo)[$m['folder']] ?? '';
+    if ($eff_type !== '' && $eff_type !== $parsed['item_type']) {
+        $parsed['item_type'] = $eff_type;
+        $parsed['type_label'] = $eff_type === 'project' ? 'Proje' : get_category_localized_name($eff_type, $req_lang);
+        $badge_prefix = $eff_type === 'project' ? 'PROJE' : mb_strtoupper($parsed['type_label'], 'UTF-8');
+        $parsed['badge'] = $badge_prefix . ($parsed['project_title'] !== '' ? ': ' . $parsed['project_title'] : '');
+    }
     $exif = read_photo_exif($base_dir . '/' . $m['file_path']);
 
     // Silmeden önce uyarmak için: görselin kullanıldığı çalışma/sayfa/slayt/ayarlar (dosya adı kökü ile aranır)
@@ -138,10 +171,17 @@ foreach ($custom_cat_rows as $cr) {
 }
 $categories['other'] = ['label' => __a('Diğer Klasörler', 'Other Folders'), 'folders' => []];
 
+$folder_cat = media_folder_categories($pdo);
+
 foreach ($raw_folders as $f) {
     $folder_path = $f['folder'];
     $cnt = (int)$f['photo_count'];
     $basename = basename($folder_path);
+
+    if (isset($folder_cat[$folder_path])) {
+        $categories[$folder_cat[$folder_path]]['folders'][] = ['path' => $folder_path, 'name' => $basename, 'count' => $cnt];
+        continue;
+    }
 
     $matched_custom = false;
     foreach ($custom_cat_map as $ck => $clabel) {
@@ -161,6 +201,11 @@ foreach ($raw_folders as $f) {
         $categories['other']['folders'][] = ['path' => $folder_path, 'name' => $basename, 'count' => $cnt];
     }
 }
+// Farklı yollardan gelen klasörler bir kategoride karışık sırada kalmasın
+foreach ($categories as &$cat) {
+    usort($cat['folders'], fn($a, $b) => strnatcasecmp($a['name'], $b['name']));
+}
+unset($cat);
 
 // ── 4. Filtre Parametreleri ──
 $selected_folder = trim($_GET['folder'] ?? '');
@@ -205,9 +250,23 @@ if ($filter_city !== '' && $filter_city !== 'all') {
 }
 
 // Kategori / Tür filtresi (project, series, single)
+// Bir çalışmanın kullandığı klasördeki fotoğraflar o çalışmanın kategorisinde sayılır (dosya adındaki S-/P- kodu eski kalsa da)
 if ($filter_type !== '' && $filter_type !== 'all') {
-    $where[] = "`item_type` = ?";
-    $params[] = strtolower($filter_type);
+    $ft = strtolower($filter_type);
+    $mapped_dirs = array_keys($folder_cat);
+    $cat_dirs = array_keys($folder_cat, $ft, true);
+    $type_cond = "`item_type` = ?";
+    $type_params = [$ft];
+    if ($mapped_dirs) {
+        $type_cond = "(`item_type` = ? AND `folder` NOT IN (" . implode(',', array_fill(0, count($mapped_dirs), '?')) . "))";
+        $type_params = array_merge($type_params, $mapped_dirs);
+    }
+    if ($cat_dirs) {
+        $type_cond = "(" . $type_cond . " OR `folder` IN (" . implode(',', array_fill(0, count($cat_dirs), '?')) . "))";
+        $type_params = array_merge($type_params, $cat_dirs);
+    }
+    $where[] = $type_cond;
+    $params = array_merge($params, $type_params);
 }
 
 // Proje / Seri Kodu filtresi
@@ -365,13 +424,14 @@ $agg_cameras = $pdo->query("
     ORDER BY cnt DESC
 ")->fetchAll(PDO::FETCH_ASSOC);
 
-$agg_types = $pdo->query("
-    SELECT item_type, COUNT(*) as cnt 
-    FROM `media` 
-    WHERE item_type != '' 
-    GROUP BY item_type 
-    ORDER BY cnt DESC
-")->fetchAll(PDO::FETCH_ASSOC);
+$type_counts = [];
+foreach ($pdo->query("SELECT folder, item_type, COUNT(*) as cnt FROM `media` WHERE item_type != '' GROUP BY folder, item_type")->fetchAll(PDO::FETCH_ASSOC) as $tr) {
+    $t = $folder_cat[$tr['folder']] ?? $tr['item_type'];
+    $type_counts[$t] = ($type_counts[$t] ?? 0) + (int)$tr['cnt'];
+}
+arsort($type_counts);
+$agg_types = [];
+foreach ($type_counts as $t => $c) $agg_types[] = ['item_type' => $t, 'cnt' => $c];
 
 $agg_projects = $pdo->query("
     SELECT project_code, item_type, COUNT(*) as cnt 
@@ -464,8 +524,9 @@ foreach ($rows as $m) {
     $lookup_key = ($c_code === 'ET' && $city_c === 'ADA') ? 'ADD' : $city_c;
     $city_info = MEDIA_CITIES[$lookup_key] ?? MEDIA_CITIES[$city_c] ?? ['name' => $city_c];
 
+    $eff_type = $folder_cat[$m['folder']] ?? $m['item_type'];
     $p_code = $m['project_code'];
-    $p_title = MEDIA_PROJECTS[$p_code] ?? MEDIA_SERIES[$p_code] ?? ($m['item_type'] === 'single' ? get_category_localized_name('single', $admin_lang) : $p_code);
+    $p_title = MEDIA_PROJECTS[$p_code] ?? MEDIA_SERIES[$p_code] ?? ($eff_type === 'single' ? get_category_localized_name('single', $admin_lang) : $p_code);
 
     $type_labels = array_merge([
         'project' => get_category_localized_name('project', $admin_lang),
@@ -497,8 +558,8 @@ foreach ($rows as $m) {
         'country_flag'  => $c_info['flag'],
         'city_code'     => $city_c,
         'city_name'     => $city_info['name'],
-        'item_type'     => $m['item_type'],
-        'type_label'    => $type_labels[$m['item_type']] ?? 'Diğer',
+        'item_type'     => $eff_type,
+        'type_label'    => $type_labels[$eff_type] ?? 'Diğer',
         'project_code'  => $p_code,
         'project_title' => $p_title,
         'shot_date'     => $m['shot_date'],

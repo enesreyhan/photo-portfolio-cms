@@ -64,7 +64,16 @@ if (($id > 0 && isset($item) && ($item['type'] ?? '') === 'blog') || ($id === 0 
 $curr_type = $item['type'] ?? $default_type;
 $curr_slug = $item['slug'] ?? '';
 $project_folder = '';
-if ($curr_slug !== '') {
+// Çalışmanın kendi klasörü başka bir tür dizinindeyse (ör. kategorisi sonradan değişmiş, fotoğraflar content/series/… altında kalmış)
+// yükleme ve medya penceresi o klasörü kullanır; yoksa aynı adla ikinci bir klasör açılırdı.
+$existing_folder = '';
+$cover_dir = dirname((string)($item['cover_image'] ?? ''));
+if ($curr_slug !== '' && strpos($cover_dir, 'content/') === 0 && basename($cover_dir) === slugify($curr_slug) && is_dir(dirname(__DIR__) . '/' . $cover_dir)) {
+    $existing_folder = $cover_dir;
+}
+if ($existing_folder !== '') {
+    $project_folder = $existing_folder;
+} elseif ($curr_slug !== '') {
     $type_plural = ($curr_type === 'project') ? 'projects' : (slugify($curr_type) ?: 'single');
     $project_folder = 'content/' . $type_plural . '/' . $curr_slug;
 }
@@ -1397,10 +1406,13 @@ lang_bar([
 
 <script>
 // ── Proje Klasörünün Dinamik Hesaplanması ──
+var EXISTING_PROJECT_FOLDER = <?= json_encode($existing_folder) ?>;
+
 function getActiveProjectFolder() {
     var slug = document.getElementById('input_slug').value.trim();
     var type = document.getElementById('select_type').value;
     if (!slug) return 'uploads';
+    if (EXISTING_PROJECT_FOLDER && EXISTING_PROJECT_FOLDER.split('/').pop() === slugifyText(slug)) return EXISTING_PROJECT_FOLDER;
     var typePlural = (type === 'project') ? 'projects' : (slugifyText(type) || 'single');
     return 'content/' + typePlural + '/' + slugifyText(slug);
 }
