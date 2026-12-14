@@ -86,8 +86,8 @@ foreach ($cc_langs as $l) { $cc_preview[$l['code']] = url($l['code'] . '/' . get
         </div>
     </div>
 
+    <?php lang_bar(['scope' => '#contactLangCard', 'panes' => ['.cc-lang-pane', '#cc_pane_{lang}'], 'preview' => $cc_preview]); ?>
     <div class="card" id="contactLangCard">
-        <?php lang_bar(['scope' => '#contactLangCard', 'panes' => ['.cc-lang-pane', '#cc_pane_{lang}'], 'preview' => $cc_preview]); ?>
         <div class="card-body">
             <?php foreach ($cc_langs as $l):
                 $lc = $l['code'];
